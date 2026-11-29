@@ -1,270 +1,276 @@
-/**
- * VORTEX HUB - Mini Games
- */
+(function () {
+  var area = null;
+  var panel = null;
+  function show(html) {
+    panel.classList.add('active');
+    document.getElementById('gameMenu').style.display = 'none';
+    area.innerHTML = html;
+  }
+  function back() {
+    panel.classList.remove('active');
+    document.getElementById('gameMenu').style.display = 'grid';
+    area.innerHTML = '';
+  }
 
-const Games = {
-  init() {
-    this.showFromHash();
-    window.addEventListener('hashchange', () => this.showFromHash());
-    this.initTicTacToe();
-    this.initRPS();
-    this.initGuess();
-    this.initReaction();
-    this.initMemory();
-    this.initSnake();
-  },
-
-  showFromHash() {
-    const hash = window.location.hash.slice(1) || 'tictactoe';
-    document.querySelectorAll('.tool-sidebar a').forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === '#' + hash);
-    });
-    document.querySelectorAll('.game-panel').forEach(p => {
-      p.classList.toggle('hidden', p.id !== 'panel-' + hash);
-    });
-  },
-
-  // Tic Tac Toe
-  ttt: { board: Array(9).fill(''), turn: 'X', over: false },
-  
-  initTicTacToe() {
-    const cells = document.querySelectorAll('.ttt-cell');
-    if (!cells.length) return;
-    
-    cells.forEach((cell, i) => {
-      cell.addEventListener('click', () => {
-        if (this.ttt.board[i] || this.ttt.over) return;
-        this.ttt.board[i] = this.ttt.turn;
-        cell.textContent = this.ttt.turn;
-        cell.style.color = this.ttt.turn === 'X' ? 'var(--accent)' : 'var(--success)';
-        
-        if (this.checkWin(this.ttt.board, this.ttt.turn)) {
-          document.getElementById('ttt-status').textContent = `${this.ttt.turn} Menang!`;
-          this.ttt.over = true;
-          return;
-        }
-        if (this.ttt.board.every(c => c)) {
-          document.getElementById('ttt-status').textContent = 'Seri!';
-          this.ttt.over = true;
-          return;
-        }
-        this.ttt.turn = this.ttt.turn === 'X' ? 'O' : 'X';
-        document.getElementById('ttt-status').textContent = `Giliran: ${this.ttt.turn}`;
-      });
-    });
-
-    document.getElementById('ttt-reset')?.addEventListener('click', () => {
-      this.ttt = { board: Array(9).fill(''), turn: 'X', over: false };
-      cells.forEach(c => { c.textContent = ''; });
-      document.getElementById('ttt-status').textContent = 'Giliran: X';
-    });
-  },
-
-  checkWin(board, p) {
-    const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-    return wins.some(([a,b,c]) => board[a] === p && board[b] === p && board[c] === p);
-  },
-
-  // Rock Paper Scissors
-  initRPS() {
-    document.querySelectorAll('.rps-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const choices = ['✊', '✋', '✌️'];
-        const names = ['Batu', 'Kertas', 'Gunting'];
-        const player = parseInt(btn.dataset.choice);
-        const cpu = Math.floor(Math.random() * 3);
-        let result = '';
-        if (player === cpu) result = 'Seri!';
-        else if ((player === 0 && cpu === 2) || (player === 1 && cpu === 0) || (player === 2 && cpu === 1)) result = 'Kamu Menang! 🎉';
-        else result = 'CPU Menang!';
-        
-        document.getElementById('rps-result').innerHTML = `
-          Kamu: ${choices[player]} (${names[player]})<br>
-          CPU: ${choices[cpu]} (${names[cpu]})<br>
-          <strong style="font-size:1.2rem">${result}</strong>
-        `;
-      });
-    });
-  },
-
-  // Number Guessing
-  guess: { target: 0, tries: 0 },
-  
-  initGuess() {
-    this.guess.target = Math.floor(Math.random() * 100) + 1;
-    document.getElementById('btn-guess')?.addEventListener('click', () => {
-      const val = parseInt(document.getElementById('guess-input').value);
-      if (isNaN(val)) return Toast.show('Masukkan angka', 'warning');
-      this.guess.tries++;
-      let msg = '';
-      if (val === this.guess.target) {
-        msg = `Benar! Angkanya ${this.guess.target}. Kamu butuh ${this.guess.tries} percobaan.`;
-        this.guess.target = Math.floor(Math.random() * 100) + 1;
-        this.guess.tries = 0;
-      } else if (val < this.guess.target) msg = 'Terlalu kecil! Coba lagi.';
-      else msg = 'Terlalu besar! Coba lagi.';
-      document.getElementById('guess-status').textContent = msg;
-    });
-  },
-
-  // Reaction Test
-  reaction: { start: 0, waiting: false },
-  
-  initReaction() {
-    const area = document.getElementById('reaction-area');
-    if (!area) return;
-    
-    area.addEventListener('click', () => {
-      if (!this.reaction.waiting) {
-        area.style.background = 'var(--warning)';
-        area.textContent = 'Tunggu hijau...';
-        this.reaction.waiting = true;
-        const delay = 1500 + Math.random() * 3000;
-        setTimeout(() => {
-          if (this.reaction.waiting) {
-            area.style.background = 'var(--success)';
-            area.textContent = 'KLIK SEKARANG!';
-            this.reaction.start = Date.now();
-          }
-        }, delay);
-      } else if (this.reaction.start) {
-        const time = Date.now() - this.reaction.start;
-        area.style.background = 'var(--accent)';
-        area.textContent = `Waktu reaksi: ${time} ms`;
-        this.reaction.waiting = false;
-        this.reaction.start = 0;
-      } else {
-        area.style.background = 'var(--danger)';
-        area.textContent = 'Terlalu cepat! Coba lagi.';
-        this.reaction.waiting = false;
+  // ===== CHESS (simplified) =====
+  var pieces = {
+    wK:'♔',wQ:'♕',wR:'♖',wB:'♗',wN:'♘',wP:'♙',
+    bK:'♚',bQ:'♛',bR:'♜',bB:'♝',bN:'♞',bP:'♟'
+  };
+  function startChess(mode) {
+    // mode: bot | local
+    var board = [
+      ['bR','bN','bB','bQ','bK','bB','bN','bR'],
+      ['bP','bP','bP','bP','bP','bP','bP','bP'],
+      [null,null,null,null,null,null,null,null],
+      [null,null,null,null,null,null,null,null],
+      [null,null,null,null,null,null,null,null],
+      [null,null,null,null,null,null,null,null],
+      ['wP','wP','wP','wP','wP','wP','wP','wP'],
+      ['wR','wN','wB','wQ','wK','wB','wN','wR']
+    ];
+    var turn = 'w';
+    var sel = null;
+    function draw() {
+      var html = '<p style="text-align:center;color:#8aa0b8;font-size:12px;">Mode: '+(mode==='bot'?'Lawan Bot':'2 pemain 1 HP')+' · Giliran: <b style="color:#FFC107">'+(turn==='w'?'Putih':'Hitam')+'</b></p>';
+      html += '<div class="chess-board">';
+      for (var r=0;r<8;r++) for (var c=0;c<8;c++) {
+        var light = (r+c)%2===0;
+        var p = board[r][c];
+        var cls = 'chess-cell '+(light?'light':'dark');
+        if (sel && sel.r===r && sel.c===c) cls += ' sel';
+        html += '<div class="'+cls+'" data-r="'+r+'" data-c="'+c+'">'+(p?pieces[p]:'')+'</div>';
       }
-    });
-  },
-
-  // Memory Game
-  memory: { cards: [], flipped: [], locked: false, matches: 0 },
-  
-  initMemory() {
-    const board = document.getElementById('memory-board');
-    if (!board) return;
-    
-    const emojis = ['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼'];
-    const cards = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
-    this.memory = { cards, flipped: [], locked: false, matches: 0 };
-    
-    board.innerHTML = cards.map((e, i) => 
-      `<div class="game-cell memory-card" data-i="${i}" style="width:70px;height:70px;font-size:1.8rem">❓</div>`
-    ).join('');
-    
-    board.querySelectorAll('.memory-card').forEach(card => {
-      card.addEventListener('click', () => {
-        const i = parseInt(card.dataset.i);
-        if (this.memory.locked || this.memory.flipped.includes(i) || card.textContent !== '❓') return;
-        
-        card.textContent = this.memory.cards[i];
-        this.memory.flipped.push(i);
-        
-        if (this.memory.flipped.length === 2) {
-          this.memory.locked = true;
-          const [a, b] = this.memory.flipped;
-          if (this.memory.cards[a] === this.memory.cards[b]) {
-            this.memory.matches++;
-            this.memory.flipped = [];
-            this.memory.locked = false;
-            if (this.memory.matches === 8) {
-              document.getElementById('memory-status').textContent = 'Selesai! 🎉';
+      html += '</div><p style="text-align:center;font-size:11px;color:#6b7a90;margin-top:8px;">Tap bidak lalu kotak tujuan. Catur sederhana (tanpa cek aturan penuh).</p>';
+      area.innerHTML = html;
+      area.querySelectorAll('.chess-cell').forEach(function(cell){
+        cell.onclick = function(){
+          var r = +cell.getAttribute('data-r'), c = +cell.getAttribute('data-c');
+          var p = board[r][c];
+          if (sel) {
+            if (sel.r===r && sel.c===c) { sel=null; draw(); return; }
+            var moving = board[sel.r][sel.c];
+            if (moving && moving.charAt(0)===turn) {
+              board[r][c] = moving;
+              board[sel.r][sel.c] = null;
+              turn = turn==='w'?'b':'w';
+              sel = null;
+              draw();
+              if (mode==='bot' && turn==='b') setTimeout(botMove, 400);
+              return;
             }
-          } else {
-            setTimeout(() => {
-              board.querySelector(`[data-i="${a}"]`).textContent = '❓';
-              board.querySelector(`[data-i="${b}"]`).textContent = '❓';
-              this.memory.flipped = [];
-              this.memory.locked = false;
-            }, 700);
+          }
+          if (p && p.charAt(0)===turn) { sel={r:r,c:c}; draw(); }
+        };
+      });
+    }
+    function botMove() {
+      var moves = [];
+      for (var r=0;r<8;r++) for (var c=0;c<8;c++) {
+        if (board[r][c] && board[r][c].charAt(0)==='b') {
+          for (var tr=0;tr<8;tr++) for (var tc=0;tc<8;tc++) {
+            if (!board[tr][tc] || board[tr][tc].charAt(0)==='w')
+              moves.push({fr:r,fc:c,tr:tr,tc:tc});
           }
         }
-      });
-    });
-  },
-
-  // Snake (simple canvas)
-  snake: null,
-  
-  initSnake() {
-    const canvas = document.getElementById('snake-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const size = 15;
-    let snake = [{x: 10, y: 10}];
-    let dir = {x: 1, y: 0};
-    let food = {x: 15, y: 15};
-    let score = 0;
-    let running = false;
-    let interval;
-
-    const draw = () => {
-      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg-tertiary').trim() || '#1e293b';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      
-      ctx.fillStyle = '#10b981';
-      snake.forEach(s => ctx.fillRect(s.x * size, s.y * size, size - 1, size - 1));
-      
-      ctx.fillStyle = '#ef4444';
-      ctx.fillRect(food.x * size, food.y * size, size - 1, size - 1);
-    };
-
-    const move = () => {
-      const head = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
-      if (head.x < 0 || head.x >= 20 || head.y < 0 || head.y >= 20 || snake.some(s => s.x === head.x && s.y === head.y)) {
-        clearInterval(interval);
-        running = false;
-        document.getElementById('snake-status').textContent = `Game Over! Skor: ${score}`;
-        return;
       }
-      snake.unshift(head);
-      if (head.x === food.x && head.y === food.y) {
-        score++;
-        document.getElementById('snake-status').textContent = `Skor: ${score}`;
-        food = {x: Math.floor(Math.random() * 20), y: Math.floor(Math.random() * 20)};
-      } else {
-        snake.pop();
-      }
+      if (!moves.length) return;
+      var m = moves[Math.floor(Math.random()*moves.length)];
+      board[m.tr][m.tc] = board[m.fr][m.fc];
+      board[m.fr][m.fc] = null;
+      turn = 'w';
       draw();
-    };
-
-    document.getElementById('snake-start')?.addEventListener('click', () => {
-      if (running) return;
-      snake = [{x: 10, y: 10}];
-      dir = {x: 1, y: 0};
-      score = 0;
-      running = true;
-      document.getElementById('snake-status').textContent = 'Skor: 0';
-      interval = setInterval(move, 150);
-      draw();
-    });
-
-    document.addEventListener('keydown', e => {
-      if (!running) return;
-      if (e.key === 'ArrowUp' && dir.y === 0) dir = {x: 0, y: -1};
-      if (e.key === 'ArrowDown' && dir.y === 0) dir = {x: 0, y: 1};
-      if (e.key === 'ArrowLeft' && dir.x === 0) dir = {x: -1, y: 0};
-      if (e.key === 'ArrowRight' && dir.x === 0) dir = {x: 1, y: 0};
-    });
-
-    // Touch controls
-    document.querySelectorAll('[data-snake]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (!running) return;
-        const d = btn.dataset.snake;
-        if (d === 'up' && dir.y === 0) dir = {x: 0, y: -1};
-        if (d === 'down' && dir.y === 0) dir = {x: 0, y: 1};
-        if (d === 'left' && dir.x === 0) dir = {x: -1, y: 0};
-        if (d === 'right' && dir.x === 0) dir = {x: 1, y: 0};
-      });
-    });
-
+    }
+    show('');
     draw();
   }
-};
 
-window.Games = Games;
+  // ===== BLOCK BLAST =====
+  function startBlast() {
+    var last = parseInt(localStorage.getItem('nd_blast_last')||'0',10);
+    var best = parseInt(localStorage.getItem('nd_blast_best')||'0',10);
+    var score = 0;
+    var grid = [];
+    for (var i=0;i<64;i++) grid.push(Math.random()>0.7 ? (1+Math.floor(Math.random()*4)) : 0);
+    var colors = ['','#FFC107','#69f0ae','#40c4ff','#ff8a80','#ce93d8'];
+    function save() {
+      localStorage.setItem('nd_blast_last', String(score));
+      if (score > best) { best = score; localStorage.setItem('nd_blast_best', String(best)); }
+    }
+    function draw() {
+      var html = '<div style="text-align:center;margin-bottom:10px;color:#cfd8dc;font-size:13px;">Skor: <b style="color:#FFC107">'+score+'</b> · Terakhir: '+last+' · Best: '+best+'</div>';
+      html += '<div class="bb-grid">';
+      for (var i=0;i<64;i++) {
+        html += '<div class="bb-cell" data-i="'+i+'" style="background:'+(grid[i]?colors[grid[i]]:'#1a2740')+'"></div>';
+      }
+      html += '</div><p style="text-align:center;font-size:11px;color:#8aa0b8;margin-top:8px;">Tap blok sewarna yang nyambung untuk hancurkan.</p>';
+      html += '<button type="button" class="btn-pesan" id="bbReset" style="width:100%;margin-top:10px;">Reset papan</button>';
+      area.innerHTML = html;
+      area.querySelectorAll('.bb-cell').forEach(function(cell){
+        cell.onclick = function(){
+          var i = +cell.getAttribute('data-i');
+          var col = grid[i];
+          if (!col) return;
+          var stack = [i], seen = {}, list = [];
+          while (stack.length) {
+            var x = stack.pop();
+            if (seen[x] || grid[x]!==col) continue;
+            seen[x]=1; list.push(x);
+            var r=Math.floor(x/8), c=x%8;
+            if (c>0) stack.push(x-1);
+            if (c<7) stack.push(x+1);
+            if (r>0) stack.push(x-8);
+            if (r<7) stack.push(x+8);
+          }
+          if (list.length < 2) return;
+          list.forEach(function(x){ grid[x]=0; });
+          score += list.length * list.length;
+          save();
+          draw();
+        };
+      });
+      document.getElementById('bbReset').onclick = function(){
+        for (var i=0;i<64;i++) grid[i]=Math.random()>0.7?(1+Math.floor(Math.random()*4)):0;
+        draw();
+      };
+    }
+    show('');
+    draw();
+  }
+
+  // ===== TEBAK KATA =====
+  function startKata() {
+    var words = ['NAILONG','DIGITAL','WHATSAPP','JOKI','TOKO','SALDO','ANIME','KOMIK','CATUR','BLAST','PAIRING','CHANNEL'];
+    var word = words[Math.floor(Math.random()*words.length)];
+    var hide = word.split('').map(function(ch,i){ return i%2===0 ? ch : '_'; }).join(' ');
+    show(
+      '<p style="text-align:center;color:#8aa0b8;font-size:12px;">Tebak kata Indonesia / tema Nailong</p>'+
+      '<div style="text-align:center;font-size:28px;letter-spacing:4px;color:#FFC107;margin:16px 0;font-weight:800;">'+hide+'</div>'+
+      '<input type="text" id="kataIn" class="form-input" placeholder="Ketik jawaban" autocomplete="off">'+
+      '<button type="button" class="btn-pesan" id="kataCek" style="width:100%;margin-top:10px;">Cek</button>'+
+      '<p id="kataMsg" style="text-align:center;margin-top:10px;font-size:13px;"></p>'
+    );
+    document.getElementById('kataCek').onclick = function(){
+      var v = (document.getElementById('kataIn').value||'').trim().toUpperCase();
+      var msg = document.getElementById('kataMsg');
+      if (v === word) msg.innerHTML = '<span style="color:#69f0ae">Benar! '+word+'</span>';
+      else msg.innerHTML = '<span style="color:#ff8a80">Salah, coba lagi</span>';
+    };
+  }
+
+  // ===== QUIZ HERO (gambar dari web) =====
+  var QUIZ = {
+    ff: [
+      { name:'Alok', img:'https://static.wikia.nocookie.net/freefire/images/8/8e/Alok.png' },
+      { name:'Chrono', img:'https://static.wikia.nocookie.net/freefire/images/3/3a/Chrono.png' },
+      { name:'Kelly', img:'https://static.wikia.nocookie.net/freefire/images/4/4e/Kelly.png' },
+      { name:'Hayato', img:'https://static.wikia.nocookie.net/freefire/images/9/9a/Hayato.png' }
+    ],
+    ml: [
+      { name:'Fanny', img:'https://static.wikia.nocookie.net/mobile-legends/images/f/f9/Hero011-portrait.png' },
+      { name:'Gusion', img:'https://static.wikia.nocookie.net/mobile-legends/images/0/0a/Hero071-portrait.png' },
+      { name:'Lancelot', img:'https://static.wikia.nocookie.net/mobile-legends/images/5/5e/Hero057-portrait.png' },
+      { name:'Kagura', img:'https://static.wikia.nocookie.net/mobile-legends/images/8/8e/Hero032-portrait.png' }
+    ],
+    pubg: [
+      { name:'M416', img:'https://static.wikia.nocookie.net/pubg/images/8/8e/Icon_weapon_M416.png' },
+      { name:'AKM', img:'https://static.wikia.nocookie.net/pubg/images/8/8a/Icon_weapon_AKM.png' },
+      { name:'AWM', img:'https://static.wikia.nocookie.net/pubg/images/2/2a/Icon_weapon_AWM.png' },
+      { name:'UMP45', img:'https://static.wikia.nocookie.net/pubg/images/4/4e/Icon_weapon_UMP45.png' }
+    ]
+  };
+  function startQuiz(type) {
+    var pool = QUIZ[type] || QUIZ.ff;
+    var item = pool[Math.floor(Math.random()*pool.length)];
+    var opts = pool.map(function(x){ return x.name; }).sort(function(){ return Math.random()-0.5; });
+    show(
+      '<p style="text-align:center;color:#8aa0b8;font-size:12px;">Gambar dari web · tebak namanya</p>'+
+      '<img class="quiz-img" src="'+item.img+'" alt="quiz" onerror="this.src=\'https://via.placeholder.com/300x180?text=Gambar+Web\'">'+
+      '<div class="quiz-opts" id="qOpts"></div><p id="qMsg" style="text-align:center;margin-top:10px;"></p>'
+    );
+    var box = document.getElementById('qOpts');
+    opts.forEach(function(name){
+      var b = document.createElement('button');
+      b.type='button'; b.textContent = name;
+      b.onclick = function(){
+        var msg = document.getElementById('qMsg');
+        if (name === item.name) msg.innerHTML = '<span style="color:#69f0ae">Benar! '+item.name+'</span>';
+        else msg.innerHTML = '<span style="color:#ff8a80">Salah. Jawaban: '+item.name+'</span>';
+      };
+      box.appendChild(b);
+    });
+  }
+
+  function startAngka() {
+    var n = 1 + Math.floor(Math.random()*100);
+    show(
+      '<p style="text-align:center;color:#8aa0b8;">Tebak angka 1–100</p>'+
+      '<input type="number" id="angIn" class="form-input" min="1" max="100" placeholder="Angka">'+
+      '<button type="button" class="btn-pesan" id="angCek" style="width:100%;margin-top:10px;">Cek</button>'+
+      '<p id="angMsg" style="text-align:center;margin-top:10px;"></p>'
+    );
+    document.getElementById('angCek').onclick = function(){
+      var v = parseInt(document.getElementById('angIn').value,10);
+      var msg = document.getElementById('angMsg');
+      if (v===n) msg.innerHTML='<span style="color:#69f0ae">Benar! '+n+'</span>';
+      else if (v<n) msg.textContent='Terlalu kecil';
+      else msg.textContent='Terlalu besar';
+    };
+  }
+
+  function startMemory() {
+    var icons = ['🎮','🔥','⭐','💎','🚀','🐱','🎯','⚡'];
+    var cards = icons.concat(icons).sort(function(){ return Math.random()-0.5; });
+    var open = [], done = {}, moves = 0;
+    function draw() {
+      var html = '<p style="text-align:center;color:#8aa0b8;font-size:12px;">Gerakan: '+moves+'</p><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">';
+      cards.forEach(function(ic,i){
+        var showC = done[i] || open.indexOf(i)>=0;
+        html += '<div data-i="'+i+'" style="aspect-ratio:1;border-radius:10px;background:#1a2740;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;border:1px solid rgba(255,193,7,0.2);">'+(showC?ic:'❓')+'</div>';
+      });
+      html += '</div>';
+      area.innerHTML = html;
+      area.querySelectorAll('[data-i]').forEach(function(el){
+        el.onclick = function(){
+          var i = +el.getAttribute('data-i');
+          if (done[i] || open.indexOf(i)>=0) return;
+          open.push(i);
+          if (open.length===2) {
+            moves++;
+            if (cards[open[0]]===cards[open[1]]) { done[open[0]]=1; done[open[1]]=1; open=[]; }
+            else { var keep=open.slice(); open=[]; setTimeout(function(){ draw(); }, 500); return; }
+          }
+          draw();
+        };
+      });
+    }
+    show('');
+    draw();
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    area = document.getElementById('gameArea');
+    panel = document.getElementById('panel');
+    document.getElementById('btnBack').onclick = back;
+    document.querySelectorAll('.game-card').forEach(function(c){
+      c.onclick = function(){
+        var g = c.getAttribute('data-g');
+        if (g==='chess') {
+          show('<div style="display:flex;gap:8px;flex-direction:column;">'+
+            '<button type="button" class="btn-pesan" id="chBot">Lawan Bot</button>'+
+            '<button type="button" class="btn-topup" id="chLocal">2 Pemain (1 HP)</button>'+
+            '<p style="font-size:11px;color:#8aa0b8;">Cari lawan online butuh server realtime — sementara bot &amp; lokal.</p></div>');
+          document.getElementById('chBot').onclick = function(){ startChess('bot'); };
+          document.getElementById('chLocal').onclick = function(){ startChess('local'); };
+        }
+        else if (g==='blast') startBlast();
+        else if (g==='kata') startKata();
+        else if (g==='ff') startQuiz('ff');
+        else if (g==='ml') startQuiz('ml');
+        else if (g==='pubg') startQuiz('pubg');
+        else if (g==='angka') startAngka();
+        else if (g==='memory') startMemory();
+      };
+    });
+  });
+})();

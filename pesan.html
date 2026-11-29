@@ -1,16 +1,31 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <script src="iframe-nav.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Pesan Paket - Doxy Joki</title>
+  <title>Nailong Digital</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta name="description" content="Nailong Digital — Botwa, Joki, Produk Digital & Jasweb. Order online, bayar QRIS atau saldo.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nailong Digital">
+  <meta property="og:title" content="Nailong Digital | Botwa, Joki & Produk Digital">
+  <meta property="og:description" content="Nailong Digital menyediakan Botwa, Joki, Produk Digital & Jasweb terpercaya. Order online, bayar QRIS atau saldo, cek riwayat pesanan.">
+  <meta property="og:image" content="/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nailong Digital">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nailong Digital">
+  <meta name="twitter:description" content="Pusat layanan Nailong Digital. Order online, bayar QRIS atau saldo.">
+  <meta name="twitter:image" content="/og-banner.jpg">
+  <link rel="icon" href="nd-logo-gold.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="nd-logo-gold.jpg">
   <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
   <style>
     .jaspost-notice {
       background: #2a2200;
-      border: 1px solid #2196f355;
+      border: 1px solid #FFC10755;
       border-radius: 10px;
       padding: 12px;
       margin: 12px 0;
@@ -19,7 +34,7 @@
       line-height: 1.5;
     }
     .jaspost-notice .title {
-      color: #2196f3;
+      color: #FFC107;
       font-weight: 700;
       margin-bottom: 6px;
       display: block;
@@ -43,28 +58,13 @@
   </style>
 </head>
 <body>
-
-  <audio id="bgMusic" loop preload="auto">
-    <source src="music.m4a" type="audio/mp4">
-  </audio>
-
-  <header class="header">
-    <div class="brand">
-      <img src="logo.jpg" alt="Doxy Joki" class="logo"  >
-      <div>
-        <h1>Doxy Joki <i class="fa-solid fa-circle-check verified"></i></h1>
-        <p>Form Pemesanan</p>
-      </div>
+  <header class="header header-logo-only">
+    <div class="brand brand-centered">
+    <div class="logo-text-wrap">
+      <img src="nd-logo-glass.jpg" alt="ND" class="logo-full">
+      <div class="nd-brand-text">NAILONG<span>DIGITAL</span></div>
     </div>
-  
-    <div class="header-right">
-      <div class="music-controls" id="musicControls">
-        <button type="button" class="music-btn" id="musicToggle" title="Pause / Play lagu">
-          <i class="fa-solid fa-pause" id="musicIcon"></i>
-        </button>
-        <span class="music-label">Lagu</span>
-      </div>
-    </div>
+  </div>
   </header>
 
   <div class="top-notif" id="topNotif" style="display:none;"></div>
@@ -73,10 +73,10 @@
     <a href="javascript:history.back()" class="back"><i class="fa-solid fa-arrow-left"></i> Kembali</a>
 
     <div class="order-header" style="margin-bottom:16px;">
-      <img src="logo.jpg" alt="Logo Doxy Joki" class="order-logo"  >
+      <img src="nd-logo-glass.jpg" class="order-logo"  >
       <div>
         <h3 id="paketJudul">Joki Kontak</h3>
-        <p>Doxy Joki · <span class="tag">Proses Cepat</span> · <span class="tag aman">Aman</span></p>
+        <p>Nailong · <span class="tag">Proses Cepat</span> · <span class="tag aman">Aman</span></p>
       </div>
     </div>
 
@@ -90,46 +90,76 @@
     <!-- ========== FORM STANDAR (Joki + Paket Views/Premium) ========== -->
     <div id="formStandar">
       <div class="form-section">
-        <h4><span class="step">1</span> Data Customer</h4>
-        
-        <label>Nama (Store/JB)</label>
-        <input type="text" id="nama" placeholder="Nama Store kamu" required>
+        <h4><span class="step">1</span> Format Teks Joki</h4>
 
-        <label>Nomor WhatsApp</label>
-        <input type="tel" id="wa" placeholder="08xxxxxxxxxx" required>
+        <!-- Nama & WA disembunyikan untuk joki; tetap ada di DOM untuk kompatibilitas produk digital -->
+        <div id="fieldNamaWa" style="display:none;">
+          <label>Nama (Store/JB)</label>
+          <input type="text" id="nama" placeholder="Nama Store kamu">
+          <label>Nomor WhatsApp</label>
+          <input type="tel" id="wa" placeholder="08xxxxxxxxxx">
+        </div>
 
-        <label>Catatan (Format Teks Push Kontak)</label>
-        <p style="font-size:12px; color:#2196f3; margin:4px 0 8px;">
-          * Tinggal ganti <b>NAMA STORE</b> dan nomor WhatsApp saja. Jangan hapus formatnya.
+        <label>Teks Joki (Format Push Kontak)</label>
+        <p style="font-size:12px; color:#FFC107; margin:4px 0 8px;">
+          * Tinggal ganti <b>NAMA STORE</b> dan nomor di <b>Wa.me/628…</b> saja. Jangan hapus formatnya.
+          Durasi <b id="hintDurasi">[15 jam]</b> otomatis sesuai paket yang kamu pilih.
         </p>
-        <textarea id="catatan" rows="7">SV BUYER FRESH DOXY🔥
+        <textarea id="catatan" rows="9">SV BUYER FRESH 𝗡Λ𝗜𝗟𝗢𝗡𝗚🐣
+
+[15 jam]
 
 SV ; NAMA STORE
 Wa.me/628…
 
-#NAMBAH VIEW SW + KONTAK + SELLER + BUYYER + DLL 🌤️🌈</textarea>
+*#NAMBAH VIEW SW + KONTAK + SELLER + BUYYER + DLL 👾🐥*</textarea>
       </div>
 
-      <div class="form-section" id="addonSection">
-        <h4><span class="step">2</span> Include Paket</h4>
+      <div class="form-section" id="addonSection" style="display:none;">
+        <h4><span class="step">2</span> Tambahan / Prioritas</h4>
+        <div class="addon" onclick="toggleAddon(this, 500)">
+          <span>+ 15 jam</span>
+          <span class="addon-price">+Rp 500</span>
+          <button class="btn-pilih" type="button">Pilih</button>
+        </div>
+        <div class="addon" onclick="toggleAddon(this, 1000)">
+          <span>+ 1 hari</span>
+          <span class="addon-price">+Rp 1.000</span>
+          <button class="btn-pilih" type="button">Pilih</button>
+        </div>
+        <div class="addon" onclick="toggleAddon(this, 2000)">
+          <span>+ 2 hari</span>
+          <span class="addon-price">+Rp 2.000</span>
+          <button class="btn-pilih" type="button">Pilih</button>
+        </div>
+        <div class="addon" onclick="toggleAddon(this, 3000)">
+          <span>+ 3 hari</span>
+          <span class="addon-price">+Rp 3.000</span>
+          <button class="btn-pilih" type="button">Pilih</button>
+        </div>
         <div class="addon" onclick="toggleAddon(this, 5000)">
-          <span>+ 1hari</span>
+          <span>+ 5 hari</span>
           <span class="addon-price">+Rp 5.000</span>
           <button class="btn-pilih" type="button">Pilih</button>
         </div>
-        <div class="addon" onclick="toggleAddon(this, 10000)">
-          <span>+ 2hari</span>
-          <span class="addon-price">+Rp 10.000</span>
+        <div class="addon" onclick="toggleAddon(this, 6000)">
+          <span>+ 6 hari</span>
+          <span class="addon-price">+Rp 6.000</span>
           <button class="btn-pilih" type="button">Pilih</button>
         </div>
-        <div class="addon" onclick="toggleAddon(this, 5000)">
-          <span>+Vidio Rekomendasi</span>
-          <span class="addon-price">+Rp 5.000</span>
+        <div class="addon" onclick="toggleAddon(this, 7000)">
+          <span>+ 1 minggu</span>
+          <span class="addon-price">+Rp 7.000</span>
           <button class="btn-pilih" type="button">Pilih</button>
         </div>
-        <div class="addon" onclick="toggleAddon(this, 35000)">
+        <div class="addon" onclick="toggleAddon(this, 15000)">
+          <span>+ 1 bulan</span>
+          <span class="addon-price">+Rp 15.000</span>
+          <button class="btn-pilih" type="button">Pilih</button>
+        </div>
+        <div class="addon" onclick="toggleAddon(this, 8000)">
           <span>Prioritas Antrian</span>
-          <span class="addon-price">+Rp 35.000</span>
+          <span class="addon-price">+Rp 8.000</span>
           <button class="btn-pilih" type="button">Pilih</button>
         </div>
       </div>
@@ -141,32 +171,42 @@ Wa.me/628…
         <h4><span class="step">1</span> Format Jasa Post</h4>
 
         <div class="jaspost-notice">
-          <span class="title">jasa post by voxy💥</span>
-          <b>Jasa Post Voxy All Produk</b><br>
-          MC: <code>voxy stor</code> (post sini mc sini)
+          <span class="title">🫣 JASA POST FREE/GRATIS PM AJA NAILONG</span>
+          <b>FORMAT JASPOST BY NAILONG</b><br>
+          <code>BUKAN AKUN ADMIN</code>
         </div>
 
-        <label>nama produk👜</label>
-        <input type="text" id="jp_nama_produk" placeholder="Nama produk yang mau di-post" required>
+        <label>JUAL / CARI</label>
+        <input type="text" id="jp_jual_cari" placeholder="Jual / Cari ..." required>
 
-        <label>spek 📈</label>
-        <textarea id="jp_spek" rows="3" placeholder="Spesifikasi produk / akun" required></textarea>
-
-        <label>nomer wa seller</label>
+        <label>NOMER LU</label>
         <input type="tel" id="jp_nomer" placeholder="08xxxxxxxxxx / 62xxxxxxxxxx" required>
 
-        <label>Nama kamu (opsional)</label>
-        <input type="text" id="jp_nama" placeholder="Nama / store kamu">
+        <label>NAMA LU</label>
+        <input type="text" id="jp_nama" placeholder="Nama kamu" required>
 
-        <label>MC</label>
-        <input type="text" id="jp_mc" value="voxy stor (post sini mc sini)" readonly style="background:#0a0e18;color:#2196f3;">
+        <label>ITEM / AKUN</label>
+        <input type="text" id="jp_item" placeholder="Item / akun yang dipost" required>
+
+        <label>LOG</label>
+        <input type="text" id="jp_log" placeholder="Log (opsional)">
+
+        <label>OP</label>
+        <input type="text" id="jp_op" placeholder="OP (opsional)">
+
+        <label>SPEK</label>
+        <textarea id="jp_spek" rows="3" placeholder="Spesifikasi produk / akun" required></textarea>
+
+        <label>Mc / Admin</label>
+        <input type="text" id="jp_mc" value="NAILONG" readonly style="background:#0a0e18;color:#FFC107;">
 
         <div class="jaspost-notice" style="margin-top:14px;">
-          💥 <b>jasa post voxy all produk</b> — GRATIS. Isi lengkap + foto, lalu kirim. Langsung masuk ke bot Telegram.
+          😶 <b>PEMBERITAHUAN</b> : GUNAKAN JASA ADMIN / MC AGAR TERHINDAR DARI PENIPUAN<br><br>
+          Jasa Post <b>GRATIS</b>. Isi lengkap + foto, lalu kirim.
         </div>
 
         <label style="margin-top:14px;">Foto produk / akun (wajib) 📷</label>
-        <p class="field-hint">Wajib upload foto. Data + foto langsung dikirim ke admin Telegram saat kamu tekan <b>Kirim Gratis</b>.</p>
+        <p class="field-hint">Wajib upload foto. Data + foto langsung dikirim ke admin saat kamu tekan <b>Kirim Gratis</b>.</p>
         <input type="file" id="fotoAkun" accept="image/*" required>
         <img id="fotoPreview" class="foto-preview" alt="Preview foto">
       </div>
@@ -182,13 +222,28 @@ Wa.me/628…
 
   <a href="laporan.html" class="floating-laporan"><i class="fa-solid fa-exclamation-circle"></i> Laporan</a>
 
-        <nav class="bottom-nav nav-6">
-    <a href="joki.html" class="nav-item active"><i class="fa-solid fa-shield-halved"></i><span>Joki</span></a>
-    <a href="digital.html" class="nav-item"><i class="fa-solid fa-box"></i><span>Digital</span></a>
-    <a href="home.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
-    <a href="antrian.html" class="nav-item"><i class="fa-solid fa-clock"></i><span>Antrian</span></a>
-    <a href="tentang.html" class="nav-item"><i class="fa-solid fa-circle-info"></i><span>Tentang</span></a>
-    <a href="akun.html" class="nav-item"><i class="fa-solid fa-user"></i><span>Akun</span></a>
+  <nav class="bottom-nav nav-5">
+    <a href="botwa.html" class="nav-item" data-nav="botwa">
+      <span class="nav-icon-wrap"><i class="fa-brands fa-whatsapp"></i></span>
+      <span>Botwa</span>
+    </a>
+    <a href="joki.html" class="nav-item" data-nav="joki">
+      <span class="nav-icon-wrap"><i class="fa-solid fa-shield-halved"></i></span>
+      <span>Joki Kontak</span>
+    </a>
+    <a href="index.html" class="nav-item active" data-nav="home">
+      <span class="nav-icon-wrap"><i class="fa-solid fa-house"></i></span>
+      <span>Home</span>
+    </a>
+    <a href="jasweb.html" class="nav-item" data-nav="jasweb">
+      <span class="nav-icon-wrap"><i class="fa-solid fa-globe"></i></span>
+      <span>JasWeb</span>
+    </a>
+    <a href="akun.html" class="nav-item" data-nav="akun">
+      <span class="nav-icon-wrap"><i class="fa-solid fa-user"></i></span>
+      <span>Akun</span>
+    </a>
+    <div class="nav-indicator" id="navIndicator"></div>
   </nav>
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -198,6 +253,9 @@ Wa.me/628…
   <script src="joki-produk.js"></script>
   <script src="telegram.js"></script>
     <script src="script.js"></script>
+  <script src="auth.js"></script>
+  <script src="auth-guard.js"></script>
+  <script src="account-widget.js"></script>
   <script src="digital-produk.js"></script>
   <script>
     // Preview foto akun
@@ -217,8 +275,6 @@ Wa.me/628…
       const params = new URLSearchParams(window.location.search);
       const type = params.get("type") || "joki";
       const id = parseInt(params.get("id") || "1", 10);
-      const selectedPaketName = params.get("paket") || "";
-      const selectedTotal = parseInt(String(params.get("total") || "").replace(/[^\d]/g, ""), 10) || 0;
 
       window.isJaspost = false;
       window.orderType = "Joki Kontak";
@@ -227,10 +283,10 @@ Wa.me/628…
       if (type === "jaspost") {
         window.isJaspost = true;
         window.orderType = "Jasa Post";
-        window.orderPaketName = "Jasa Post Voxy All Produk";
+        window.orderPaketName = "Jasa Post Free by Nailong";
         baseHarga = 0;
-        document.getElementById("paketJudul").textContent = "Jasa Post by Voxy 💥";
-        document.getElementById("namaPaketRow").textContent = "Jasa Post Voxy All Produk";
+        document.getElementById("paketJudul").textContent = "🫣 Jasa Post Free / Gratis — Nailong";
+        document.getElementById("namaPaketRow").textContent = "Jasa Post Free by Nailong";
         document.getElementById("hargaPaket").textContent = "GRATIS";
         const totalEl = document.getElementById("totalHarga");
         if (totalEl) totalEl.textContent = "GRATIS";
@@ -254,14 +310,12 @@ Wa.me/628…
           window.orderPaketName = item.judul;
           window.orderType = "Produk Digital";
 
-          // Cek apakah ini Jasa Post (id 1,2,3 atau judul mengandung "Jasa Post")
-          const isJasaPost = (id === 1) ||
-            (item.judul && item.judul.toLowerCase().includes("jasa post"));
+          const isJasaPost = (item.judul && item.judul.toLowerCase().includes("jasa post"));
 
           if (isJasaPost) {
             window.isJaspost = true;
             window.orderType = "Jasa Post";
-            window.orderPaketName = "Jasa Post Voxy All Produk";
+            window.orderPaketName = "Jasa Post Free by Nailong";
             baseHarga = 0;
             document.getElementById("formStandar").style.display = "none";
             document.getElementById("formJaspost").style.display = "block";
@@ -272,11 +326,11 @@ Wa.me/628…
             const btn = document.getElementById("btnSubmitOrder");
             if (btn) btn.textContent = "Kirim Gratis";
           } else {
-            // Paket Views + Kontak & Premium Kontak → sama seperti joki
-            // Sembunyikan addon (karena harga fixed)
             const addonSection = document.getElementById("addonSection");
             if (addonSection) addonSection.style.display = "none";
-            // Tombol tetap bisa "Bayar Sekarang"
+            const fn = document.getElementById("fieldNamaWa");
+            if (fn) fn.style.display = "block";
+            window.isJokiOrder = false;
             const btn = document.getElementById("btnSubmitOrder");
             if (btn) btn.textContent = "Bayar Sekarang";
           }
@@ -284,7 +338,7 @@ Wa.me/628…
           if (typeof updateTotal === "function") updateTotal();
         }
       } else {
-        // Joki biasa
+        // Joki biasa — hanya teks joki, tanpa field nama/WA
         if (typeof loadPaketFromStorage === "function") loadPaketFromStorage();
         const paket = (typeof paketJoki !== "undefined") ? paketJoki.find(p => p.id === id) : null;
         if (paket) {
@@ -293,32 +347,82 @@ Wa.me/628…
           document.getElementById("namaPaketRow").textContent = paket.judul;
           document.getElementById("hargaPaket").textContent = "Rp " + Number(paket.harga).toLocaleString("id-ID");
           if (typeof updateTotal === "function") updateTotal();
-          // Simpan identitas paket yang benar sampai pembayaran dan panel admin.
-          window.orderPaketName = selectedPaketName || paket.judul;
+          window.orderPaketName = paket.judul;
           window.orderType = "Joki Kontak";
-          window.orderPaketId = paket.id;
-          if (selectedTotal > 0) baseHarga = selectedTotal;
-          document.getElementById("paketJudul").textContent = window.orderPaketName;
-          document.getElementById("namaPaketRow").textContent = window.orderPaketName;
-          document.getElementById("hargaPaket").textContent = "Rp " + Number(baseHarga).toLocaleString("id-ID");
-          if (typeof updateTotal === "function") updateTotal();
+          window.isJokiOrder = true;
+
+          // Sembunyikan nama & WA; tampilkan addon (prioritas + nambah durasi, tanpa permanen)
+          const fn = document.getElementById("fieldNamaWa");
+          if (fn) fn.style.display = "none";
+          const addon = document.getElementById("addonSection");
+          if (addon) addon.style.display = "block";
+
+          // Durasi di teks sesuai paket
+          const durasiMap = {
+            1: "15 jam",
+            2: "1 hari",
+            3: "2 hari",
+            4: "3 hari",
+            5: "5 hari",
+            6: "6 hari",
+            7: "1 minggu",
+            8: "1 bulan",
+            9: "permanen"
+          };
+          const label = paket.label || "";
+          let durasi = durasiMap[paket.id] || "15 jam";
+          if (/permanen/i.test(label) || /permanen/i.test(paket.judul || "")) durasi = "permanen";
+          else if (/15\s*jam/i.test(label) || /15\s*jam/i.test(paket.judul || "")) durasi = "15 jam";
+          else if (/1\s*minggu/i.test(label) || /1\s*minggu/i.test(paket.judul || "")) durasi = "1 minggu";
+          else if (/1\s*bulan/i.test(label) || /1\s*bulan/i.test(paket.judul || "")) durasi = "1 bulan";
+          else if (/1\s*hari/i.test(label)) durasi = "1 hari";
+          else if (/2\s*hari/i.test(label)) durasi = "2 hari";
+          else if (/3\s*hari/i.test(label)) durasi = "3 hari";
+          else if (/5\s*hari/i.test(label)) durasi = "5 hari";
+          else if (/6\s*hari/i.test(label)) durasi = "6 hari";
+
+          window.jokiDurasi = durasi;
+          const hint = document.getElementById("hintDurasi");
+          if (hint) hint.textContent = "[" + durasi + "]";
+
+          const ta = document.getElementById("catatan");
+          if (ta) {
+            ta.value = `SV BUYER FRESH 𝗡Λ𝗜𝗟𝗢𝗡𝗚🐣
+
+[${durasi}]
+
+SV ; NAMA STORE
+Wa.me/628…
+
+*#NAMBAH VIEW SW + KONTAK + SELLER + BUYYER + DLL 👾🐥*`;
+          }
         }
       }
     });
 
     const originalBuatPesanan = window.buatPesanan;
     window.buatPesanan = async function() {
+      if (window.NailongAuthGuard && typeof window.NailongAuthGuard.requireLogin === "function") {
+        const okLogin = await window.NailongAuthGuard.requireLogin({
+          message: "Sebelum order, kamu wajib login dulu pakai akun Google."
+        });
+        if (!okLogin) return;
+      }
+
       if (window.isJaspost) {
-        const namaProduk = document.getElementById("jp_nama_produk")?.value?.trim() || "";
-        const spek = document.getElementById("jp_spek")?.value?.trim() || "";
+        const jualCari = document.getElementById("jp_jual_cari")?.value?.trim() || "";
         const nomer = document.getElementById("jp_nomer")?.value?.trim() || "";
-        const nama = document.getElementById("jp_nama")?.value?.trim() || namaProduk || "Customer";
-        const mc = document.getElementById("jp_mc")?.value?.trim() || "voxy stor (post sini mc sini)";
+        const nama = document.getElementById("jp_nama")?.value?.trim() || "Customer";
+        const item = document.getElementById("jp_item")?.value?.trim() || "";
+        const log = document.getElementById("jp_log")?.value?.trim() || "-";
+        const op = document.getElementById("jp_op")?.value?.trim() || "-";
+        const spek = document.getElementById("jp_spek")?.value?.trim() || "";
+        const mc = document.getElementById("jp_mc")?.value?.trim() || "NAILONG";
         const fotoInput = document.getElementById("fotoAkun");
         const btn = document.getElementById("btnSubmitOrder");
 
-        if (!namaProduk || !spek || !nomer) {
-          showNiceAlert("Lengkapi field wajib: nama produk, spek, dan nomor WA seller.");
+        if (!jualCari || !nomer || !nama || !item || !spek) {
+          showNiceAlert("Lengkapi field wajib: JUAL/CARI, NOMER LU, NAMA LU, ITEM/AKUN, dan SPEK.");
           return;
         }
         if (!fotoInput || !fotoInput.files || !fotoInput.files[0]) {
@@ -326,18 +430,20 @@ Wa.me/628…
           return;
         }
 
-        const catatan = `jasa post by doxyy💥
+        const catatan = `🫣_JASA POST FREE/GRATIS PM AJA NAILONG_
+*FORMAT JASPOST BY NAILONG*
+\`BUKAN AKUN ADMIN\`
+- *JUAL/CARI*: ${jualCari}
+- *NOMER LU* : ${nomer}
+- *NAMA LU*    : ${nama}
+- *ITEM/AKUN* : ${item}
+- *LOG* : ${log}
+- *OP* : ${op}
+- *SPEK* : ${spek}
+- *Mc/Admin* : ${mc}
+😶PEMBERITAHUAN : GUNAKAN JASA ADMIN / MC AGAR TERHINDAR DARI PENIPUAN`;
 
-nama produk👜: ${namaProduk}
-spek 📈: ${spek}
-nomer wa seller: ${nomer}
-mc: ${mc}
-
-jasa post voxy all produk`;
-
-        const rand = Math.floor(1000 + Math.random() * 9000);
-        const timePart = String(Date.now()).slice(-3);
-        const kode = `DJ-2026-${rand}${timePart}`;
+        const kode = (typeof generateOrderCode === "function" ? generateOrderCode() : ("ND-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000) + String(Date.now()).slice(-3)));
 
         if (btn) {
           btn.disabled = true;
@@ -345,31 +451,37 @@ jasa post voxy all produk`;
         }
 
         const pesan = `
-📣 <b>JASA POST GRATIS - DOXYY</b>
+📣 <b>JASA POST GRATIS - NAILONG</b>
 
 🆔 Kode: <code>${kode}</code>
+🛒 Jual/Cari: <b>${jualCari}</b>
 👤 Nama: <b>${nama}</b>
-👜 Produk: <b>${namaProduk}</b>
+📦 Item/Akun: <b>${item}</b>
+📱 Nomer: <b>${nomer}</b>
+📋 Log: ${log}
+⚙️ OP: ${op}
 📈 Spek: ${spek}
-📱 WA Seller: <b>${nomer}</b>
-🏷️ MC: ${mc}
+🏷️ Mc/Admin: ${mc}
 💰 Biaya: <b>GRATIS</b>
 📊 Status: <b>Masuk Antrian</b>
 ⏰ ${new Date().toLocaleString("id-ID")}
         `.trim();
 
+        // Kompres foto + simpan ke panel admin (Firebase), bukan Telegram
+        let photoData = null;
         try {
-          if (typeof kirimTelegram === "function") {
-            await kirimTelegram(pesan);
-          }
-          if (typeof kirimFotoTelegram === "function" && fotoInput.files[0]) {
-            await kirimFotoTelegram(
-              fotoInput.files[0],
-              `Foto Jasa Post - ${kode}\n${namaProduk}\n${nomer}`
-            );
+          if (fotoInput.files[0] && window.VoxyyOrders && typeof window.VoxyyOrders.compressImageFile === "function") {
+            photoData = await window.VoxyyOrders.compressImageFile(fotoInput.files[0], 900, 0.72);
+          } else if (fotoInput.files[0]) {
+            photoData = await new Promise((resolve, reject) => {
+              const r = new FileReader();
+              r.onload = () => resolve(r.result);
+              r.onerror = reject;
+              r.readAsDataURL(fotoInput.files[0]);
+            });
           }
         } catch (e) {
-          console.warn("Gagal kirim Telegram jasa post:", e);
+          console.warn("Gagal kompres foto jasa post:", e);
         }
 
         const order = {
@@ -378,7 +490,7 @@ jasa post voxy all produk`;
           wa: nomer,
           catatan,
           total: "GRATIS",
-          paket: window.orderPaketName || "Jasa Post Voxy All Produk",
+          paket: window.orderPaketName || "Jasa Post Free by Nailong",
           status: "Proses",
           waktu: new Date().toLocaleString("id-ID"),
           isJaspost: true,
@@ -387,7 +499,8 @@ jasa post voxy all produk`;
         };
 
         if (window.VoxyyOrders && typeof window.VoxyyOrders.addOrder === "function") {
-          await window.VoxyyOrders.addOrder(order);
+          await window.VoxyyOrders.addOrder(order); if (window.NailongNotifyChannel) NailongNotifyChannel(order);
+          if (window.NailongNotifyChannel) NailongNotifyChannel(order);
         } else {
           let orders = JSON.parse(localStorage.getItem("voxyy_orders") || "[]");
           orders.unshift(order);
@@ -395,12 +508,37 @@ jasa post voxy all produk`;
         }
         localStorage.setItem("voxyy_saved_kode", kode);
 
+        // Simpan khusus jasa post (teks + foto) ke panel admin
+        try {
+          if (window.VoxyyOrders && typeof window.VoxyyOrders.addJaspost === "function") {
+            await window.VoxyyOrders.addJaspost({
+              kode,
+              nama,
+              wa: nomer,
+              nomer,
+              item,
+              paket: order.paket,
+              teks: catatan,
+              catatan,
+              photos: photoData ? [photoData] : [],
+              waktu: order.waktu,
+              createdAt: order.createdAt
+            });
+          }
+        } catch (e) {
+          console.warn("Gagal simpan jaspost ke admin:", e);
+        }
+
         if (typeof window.showSiteModal === "function") {
-          window.showSiteModal("Jasa post gratis sudah dikirim ke admin Telegram.", "success");
+          window.showSiteModal("Jasa post gratis sudah dikirim ke panel admin.", "success");
         }
 
         setTimeout(function() {
-          window.location.href = "antrian.html";
+          if ((window.orderType || "").toLowerCase().indexOf("joki") >= 0) {
+            window.location.href = "riwayat.html";
+          } else {
+            window.location.href = "antrian.html";
+          }
         }, 900);
         return;
       }
@@ -420,6 +558,16 @@ jasa post voxy all produk`;
       }
     }
   </script>
-<script src="music.js"></script>
+
+  <script src="chat-system.js"></script>
+  <script src="presence.js"></script>
+  <script src="wijayapay.js"></script>
+  <script src="pay-choice.js"></script>
+
+  <script src="ui-enhance.js"></script>
+  <script src="nav.js"></script>
+  <script src="header-bar.js"></script>
+  <script src="nailong-anim.js"></script>
+  <script src="channel.js"></script>
 </body>
 </html>

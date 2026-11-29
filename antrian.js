@@ -45,7 +45,9 @@ function findOrderByKode(orders, kode) {
 }
 
 function loadAntrianFromOrders(orders) {
-  return (orders || []).map((o, i) => ({
+  // Hanya tampilkan yang belum sukses/selesai (yang sukses sudah dihapus / disembunyikan)
+  const active = (orders || []).filter((o) => isStatusBelumSelesai(o && o.status));
+  return active.map((o, i) => ({
     no: i + 1,
     nama:
       (o.nama || "Anonim").length > 8
@@ -53,15 +55,16 @@ function loadAntrianFromOrders(orders) {
         : o.nama || "Anonim",
     jenis: (o.paket || "Joki Kontak") + " · " + (o.status || "Belum Bayar"),
     status:
-      o.status === "Sukses" || o.status === "SELESAI"
-        ? "SELESAI"
-        : o.status === "Proses" || o.status === "PROSES"
+      o.status === "Proses" || o.status === "PROSES"
         ? "PROSES"
         : o.status === "Menunggu Verifikasi"
         ? "PROSES"
         : "MASUK ANTRIAN"
   }));
 }
+
+const ANTRIAN_PER_PAGE = 10;
+let antrianPage = 1;
 
 function escapeHtml(str) {
   return String(str ?? "")
@@ -125,7 +128,7 @@ async function renderAntrian() {
       (orders.length || 0) + ' pesanan · sinkron antar HP</span>';
   } else {
     modeBadge.innerHTML =
-      '<span style="background:#3d2a0d;color:#ffb74d;padding:3px 8px;border-radius:6px;font-weight:600;">⚙️ Setup Firebase</span> <span>Isi FIREBASE_CONFIG di global-orders.js (gratis) agar antar-HP sinkron</span>';
+      '<span style="background:#3d2a0d;color:#ffb74d;padding:3px 8px;border-radius:6px;font-weight:600;">🌐 Mode lokal · data di perangkat ini</span>';
   }
 
   if (data.length === 0) {
@@ -133,13 +136,19 @@ async function renderAntrian() {
       <div class="antrian-empty">
         <div class="antrian-empty-icon">🕒</div>
         <strong>Antrian masih kosong</strong>
-        <small>Belum ada pesanan global. Buat order baru, lalu tarik refresh halaman ini.</small>
+        <small>Belum ada pesanan aktif. Buat order baru, lalu tarik refresh halaman ini.</small>
       </div>
     `;
     return;
   }
 
-  list.innerHTML = data
+  const totalPages = Math.max(1, Math.ceil(data.length / ANTRIAN_PER_PAGE));
+  if (antrianPage > totalPages) antrianPage = totalPages;
+  if (antrianPage < 1) antrianPage = 1;
+  const start = (antrianPage - 1) * ANTRIAN_PER_PAGE;
+  const pageData = data.slice(start, start + ANTRIAN_PER_PAGE);
+
+  const itemsHtml = pageData
     .map(
       (item) => `
     <div class="antrian-item">
@@ -155,6 +164,24 @@ async function renderAntrian() {
   `
     )
     .join("");
+
+  const pagerHtml = totalPages > 1 ? `
+    <div class="antrian-pager" style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap;">
+      <button type="button" class="antrian-page-btn" ${antrianPage <= 1 ? "disabled" : ""} onclick="goAntrianPage(${antrianPage - 1})" style="background:#10182a;border:1px solid #1a2740;color:#FFC107;padding:8px 14px;border-radius:10px;font-size:13px;cursor:pointer;">‹ Prev</button>
+      <span style="font-size:12px;color:#aaa;">Halaman <b style="color:#FFC107;">${antrianPage}</b> / ${totalPages} · ${data.length} antrian</span>
+      <button type="button" class="antrian-page-btn" ${antrianPage >= totalPages ? "disabled" : ""} onclick="goAntrianPage(${antrianPage + 1})" style="background:#10182a;border:1px solid #1a2740;color:#FFC107;padding:8px 14px;border-radius:10px;font-size:13px;cursor:pointer;">Next ›</button>
+    </div>
+  ` : `<p style="text-align:center;font-size:12px;color:#8aa0b8;margin-top:12px;">${data.length} antrian aktif</p>`;
+
+  list.innerHTML = itemsHtml + pagerHtml;
+}
+
+function goAntrianPage(p) {
+  antrianPage = Math.max(1, Number(p) || 1);
+  renderAntrian();
+  try {
+    document.getElementById("antrianList")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (e) {}
 }
 
 function ensureStatusModal() {
@@ -263,7 +290,7 @@ function ensureStatusModal() {
         color: #90caf9;
       }
       .status-row .v.sukses { color: #66bb6a; }
-      .status-row .v.proses { color: #42a5f5; }
+      .status-row .v.proses { color: #FFD54F; }
       .status-row .v.belum { color: #ffb74d; }
       .status-note {
         margin-top: 8px;
@@ -273,7 +300,7 @@ function ensureStatusModal() {
       }
       .status-modal-btn {
         width: 100%;
-        background: linear-gradient(135deg, #2196f3, #1565c0);
+        background: linear-gradient(135deg, #FFC107, #FF8F00);
         color: #fff;
         border: none;
         border-radius: 10px;
@@ -369,7 +396,7 @@ async function cekStatus() {
     showStatusModal(
       "Nomor Order Kosong",
       row("Info", "Masukkan nomor order terlebih dahulu.") +
-        row("Contoh", "<code>DJ-2026-7129517</code>"),
+        row("Contoh", "<code>ND-2026-7129517</code>"),
       "⚠️"
     );
     return;
@@ -422,7 +449,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const inp = document.getElementById("searchOrder");
   if (inp) {
-    inp.placeholder = "DJ-2026-xxxx";
+    inp.placeholder = "ND-2026-xxxx";
     inp.addEventListener("keydown", function (e) {
       if (e.key === "Enter") {
         e.preventDefault();

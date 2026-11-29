@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sewa Bot - Nailong Digital</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" href="nd-logo-gold.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <style>
+    .page-content { padding: 12px 14px 110px; max-width: 520px; margin: 0 auto; }
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,193,7,0.22);
+      color: #FFC107; padding: 8px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; text-decoration: none;
+    }
+    .pkg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    .pkg-card {
+      background: rgba(16,24,42,0.85); border: 1.5px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 14px 12px; cursor: pointer; text-align: center;
+    }
+    .pkg-card.active {
+      border-color: #FFC107;
+      background: linear-gradient(160deg, rgba(255,193,7,0.12), rgba(16,24,42,0.9));
+    }
+    .pkg-card .dur { font-size: 13px; font-weight: 800; color:#111111; }
+    .pkg-card .price { font-size: 16px; font-weight: 900; color: #FFC107; margin-top: 4px; }
+    .type-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .type-row button {
+      flex: 1; min-width: 90px; border: 1.5px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04); color:#555555; border-radius: 12px;
+      padding: 12px 8px; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .type-row button.active { border-color: #FFC107; color: #FFC107; background: rgba(255,193,7,0.1); }
+    .type-row button i { display: block; font-size: 18px; margin-bottom: 4px; }
+    .hint { font-size: 12px; color:#555555; line-height: 1.45; margin: 8px 0; }
+    .num-list input {
+      width: 100%; margin: 6px 0; padding: 12px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1); background: #0d1220; color:#111111; box-sizing: border-box;
+    }
+    .total-bar {
+      position: sticky; bottom: 78px; z-index: 12;
+      background: rgba(10,14,24,0.95); border: 1px solid rgba(255,193,7,0.25);
+      border-radius: 16px; padding: 12px 14px; margin-top: 14px;
+      backdrop-filter: blur(10px);
+    }
+    .total-bar .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .total-bar .sum { font-size: 20px; font-weight: 900; color: #FFC107; }
+    .total-bar .btn-pay {
+      width: 100%; border: none; border-radius: 12px; padding: 14px;
+      background: linear-gradient(90deg,#FFC107,#FF8F00); color: #0a0e18;
+      font-weight: 900; font-size: 14px; cursor: pointer;
+    }
+    .total-bar .btn-pay:disabled { opacity: 0.5; }
+    .pair-card {
+      display: none; margin-top: 14px; padding: 16px;
+      background: rgba(16,42,28,0.35); border: 1px solid rgba(105,240,174,0.3);
+      border-radius: 16px;
+    }
+    .pair-card.show { display: block; }
+    .push-link {
+      display: block; text-align: center; margin-top: 14px; padding: 12px;
+      border-radius: 12px; border: 1px dashed rgba(255,193,7,0.35);
+      color: #FFC107; text-decoration: none; font-weight: 700; font-size: 13px;
+    }
+    .slot-line {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 10px; margin: 4px 0; border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+    }
+  </style>
+</head>
+<body>
+  <header class="header header-logo-only">
+    <div class="brand brand-centered">
+      <div class="logo-text-wrap">
+        <img src="nd-logo-glass.jpg" alt="ND" class="logo-full">
+        <div class="nd-brand-text">NAILONG<span>DIGITAL</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-content">
+    <p style="margin:0 0 10px;"><a href="index.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Kembali</a></p>
+    <div class="badge">SEWA BOT WA</div>
+    <h2 class="page-title"><i class="fa-brands fa-whatsapp"></i> Sewa Bot</h2>
+    <p class="page-desc"></p>
+
+    <div class="api-form-card">
+      <h3 style="margin:0 0 8px;font-size:14px;color:#FFC107;">1. Jenis bot</h3>
+      <div class="type-row" id="typeRow">
+        <button type="button" class="active" data-type="full"><i class="fa-solid fa-robot"></i>Bot Full</button>
+        <button type="button" data-type="jpm"><i class="fa-solid fa-bullhorn"></i>JPM saja</button>
+        <button type="button" data-type="jb"><i class="fa-solid fa-cart-shopping"></i>JB saja</button>
+      </div>
+      <p class="hint" id="typeDesc">Bot Full — JPM + JB + jaga grup dalam satu bot.</p>
+    </div>
+
+    <div class="api-form-card">
+      <h3 style="margin:0 0 8px;font-size:14px;color:#FFC107;">2. Pilih paket sewa</h3>
+      <div class="pkg-grid" id="pkgGrid"></div>
+    </div>
+
+    <div class="api-form-card">
+      <h3 style="margin:0 0 8px;font-size:14px;color:#FFC107;">3. Nomor WhatsApp bot (utama)</h3>
+      <p class="hint">Satu nomor dulu. Setelah online, tambah nomor lain satu per satu (+Rp 1.000) — bot lama tetap jalan.</p>
+      <div class="num-list">
+        <input type="tel" id="mainNum" class="num-input" placeholder="Nomor utama 08… / 628…" inputmode="numeric">
+      </div>
+    </div>
+
+    <div class="api-form-card">
+      <h3 style="margin:0 0 8px;font-size:14px;color:#FFC107;">Cara kerja</h3>
+      <ol class="hint" style="padding-left:18px;margin:0;">
+        <li>Pilih jenis & paket, isi nomor utama, bayar.</li>
+        <li>Salin pairing No.1 → WhatsApp → Perangkat tertaut.</li>
+        <li>Mau tambah nomor: isi → konfirmasi (+Rp 1.000) → pairing No.2 langsung, tanpa restart bot No.1.</li>
+      </ol>
+    </div>
+
+    <div class="pair-card" id="pairCard">
+      <h3 style="margin:0 0 8px;color:#69f0ae;font-size:14px;"><i class="fa-solid fa-link"></i> Pairing per nomor</h3>
+      <div id="pairList"></div>
+
+      <div class="api-form-card" id="addNumBox" style="margin-top:12px;display:none;">
+        <h3 style="margin:0 0 6px;font-size:13px;color:#FFC107;">Tambah nomor bot (+Rp 1.000)</h3>
+        <p class="hint" style="margin-top:0;">Bot yang sudah ONLINE <b>tidak di-restart</b>. Setelah konfirmasi, pairing nomor baru langsung muncul.</p>
+        <input type="tel" id="addNumInput" placeholder="Nomor baru 08… / 628…" inputmode="numeric"
+          style="width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:#0d1220;color:#111111;box-sizing:border-box;">
+        <button type="button" class="btn-pesan" id="btnAddNum" style="width:100%;margin-top:8px;">
+          <i class="fa-solid fa-plus"></i> Konfirmasi tambah nomor
+        </button>
+      </div>
+
+      <div style="margin-top:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <b style="color:#FFC107;font-size:13px;"><i class="fa-solid fa-desktop"></i> Monitor bot</b>
+          <span id="serverPill" style="font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:#7f1d1d;color:#fecaca;">SERVER BOT WA OFFLINE</span>
+        </div>
+        <div id="botSlots"></div>
+        <div id="botMonitor" style="margin-top:10px;max-height:160px;overflow:auto;background:#0a0e18;border-radius:10px;padding:10px;font-size:11px;color:#555555;"></div>
+      </div>
+    </div>
+
+    <div class="total-bar">
+      <div class="row">
+        <div>
+          <div class="hint" style="margin:0;">Total paket</div>
+          <div class="sum" id="totalText">Rp 3.000</div>
+        </div>
+        <div class="hint" id="saldoHint" style="margin:0;">Bayar: QRIS</div>
+      </div>
+      <button type="button" class="btn-pay" id="btnPay"><i class="fa-solid fa-shield-halved"></i> Bayar QRIS & mulai bot</button>
+    </div>
+
+    <a class="push-link" href="push-kontak.html"><i class="fa-solid fa-address-book"></i> Push Kontak (halaman terpisah)</a>
+  </div>
+
+  <nav class="bottom-nav nav-5">
+    <a href="botwa.html" class="nav-item active" data-nav="botwa"><span class="nav-icon-wrap"><i class="fa-brands fa-whatsapp"></i></span><span>Botwa</span></a>
+    <a href="joki.html" class="nav-item" data-nav="joki"><span class="nav-icon-wrap"><i class="fa-solid fa-shield-halved"></i></span><span>Joki</span></a>
+    <a href="index.html" class="nav-item" data-nav="home"><span class="nav-icon-wrap"><i class="fa-solid fa-house"></i></span><span>Home</span></a>
+    <a href="tools.html" class="nav-item" data-nav="tools"><span class="nav-icon-wrap"><i class="fa-solid fa-screwdriver-wrench"></i></span><span>Tools</span></a>
+    <a href="akun.html" class="nav-item" data-nav="akun"><span class="nav-icon-wrap"><i class="fa-solid fa-user"></i></span><span>Akun</span></a>
+    <div class="nav-indicator" id="navIndicator"></div>
+  </nav>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="global-orders.js"></script>
+  <script src="auth.js"></script>
+  <script src="header-bar.js"></script>
+  <script src="nav.js"></script>
+  <script src="ui-enhance.js"></script>
+  <script src="wijayapay.js"></script>
+  <script src="pay-qris.js"></script>
+  <script src="botwa-app.js"></script>
+<script src="auth-guard.js"></script>
+<script src="asset-protect.js"></script>
+</body>
+</html>

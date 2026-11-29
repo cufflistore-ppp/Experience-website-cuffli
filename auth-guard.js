@@ -1,105 +1,117 @@
 /**
- * Wajib login (kecuali login/daftar/index/jasa-link).
- * Cepat restore sesi — jangan delay / jangan blank lama.
+ * Auth guard — login sekali, pindah halaman tanpa login ulang (kecuali logout).
+ * FREE: halaman publik (home, login, register, leaderboard, channel, baca, tema, game/play demo).
+ * Sisanya wajib login.
  */
 (function () {
-  function baseName(p) {
-    p = String(p || "").split("?")[0].split("#")[0];
-    var parts = p.split("/").filter(Boolean);
-    var last = (parts.length ? parts[parts.length - 1] : "index").toLowerCase();
-    if (!last || last === "/") last = "index";
-    if (last.endsWith(".html")) last = last.slice(0, -5);
-    return last;
-  }
+  var FREE = [
+    'login.html', 'register.html', 'index.html',
+    'leaderboard.html', 'channel.html', 'tema.html',
+    'game.html', 'play.html', 'music.html', 'donasi.html', 'tentang.html'
+  ];
+  var path = (location.pathname || '').split('/').pop() || 'index.html';
+  path = path.split('?')[0].toLowerCase();
 
-  var path = baseName(location.pathname || "");
-  var PUBLIC = ["login", "daftar", "index", "jasa-link"];
-  if (PUBLIC.indexOf(path) >= 0) return;
-  if (path === "admin") return;
-
-  var redirected = false;
-  function goLogin() {
-    if (redirected) return;
-    redirected = true;
-    var rawPath = (location.pathname || "/").replace(/^\//, "") || "home";
-    location.replace("login.html?next=" + encodeURIComponent(rawPath + (location.search || "")));
-  }
-
-  function showBody() {
-    try { document.documentElement.style.visibility = ""; } catch (e) {}
-  }
-
-  // Tampilkan segera kalau flag login ada (hindari blank di device lambat)
-  var softOk = false;
-  try {
-    if (localStorage.getItem("voxyy_logged_in") === "1") {
-      softOk = true;
-      showBody();
-    } else {
-      try { document.documentElement.style.visibility = "hidden"; } catch (e) {}
+  function isFree() {
+    if (!path || path === '/' || path === '') return true;
+    for (var i = 0; i < FREE.length; i++) {
+      if (path === FREE[i]) return true;
     }
-  } catch (e) {
-    showBody();
+    if (path.indexOf('.') < 0) return true;
+    return false;
   }
 
-  var settled = false;
-  function allow() {
-    if (settled) return;
-    settled = true;
-    showBody();
-  }
-  function deny() {
-    if (settled) return;
-    if (softOk) {
-      // tetap biarkan browsing; Firebase restore di background
-      settled = true;
-      showBody();
-      return;
-    }
-    settled = true;
-    goLogin();
+  function loggedFlag() {
+    try { return localStorage.getItem('nailong_logged_in') === '1'; } catch (e) { return false; }
   }
 
-  var tries = 0;
-  function tick() {
-    tries++;
-    var auth = null;
+  function currentUser() {
     try {
-      if (window.VoxyyAuth && window.VoxyyAuth.ensureAuth) auth = window.VoxyyAuth.ensureAuth();
-    } catch (e) {}
-    try {
-      if (!auth && typeof firebase !== "undefined" && firebase.auth) {
-        if (window.VoxyyOrders && window.VoxyyOrders.initFirebase) {
-          try { window.VoxyyOrders.initFirebase(); } catch (e) {}
-        }
-        if ((!firebase.apps || !firebase.apps.length) && window.VoxyyOrders && window.VoxyyOrders.FIREBASE_CONFIG) {
-          try { firebase.initializeApp(window.VoxyyOrders.FIREBASE_CONFIG); } catch (e) {}
-        }
-        auth = firebase.auth();
-        try { auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL); } catch (e) {}
+      if (window.VoxyyAuth && VoxyyAuth.getCurrentUser) {
+        var u = VoxyyAuth.getCurrentUser();
+        if (u) return u;
+      }
+      if (typeof firebase !== 'undefined' && firebase.auth) {
+        return firebase.auth().currentUser || null;
       }
     } catch (e) {}
+    return null;
+  }
 
-    if (auth) {
-      if (auth.currentUser) { allow(); return; }
-      var done = false;
-      var unsub = auth.onAuthStateChanged(function (user) {
-        if (done) return;
-        done = true;
-        try { unsub && unsub(); } catch (e) {}
-        if (user) allow();
-        else deny();
-      });
-      // max tunggu 2 detik (bukan 5)
-      setTimeout(function () {
-        if (done || settled) return;
-        if (auth.currentUser) allow();
-        else deny();
-      }, 1500);
+  function markLogged() {
+    try {
+      localStorage.setItem('nailong_logged_in', '1');
+      sessionStorage.removeItem('nailong_login_gate');
+    } catch (e) {}
+  }
+
+  function clearLogged() {
+    try {
+      localStorage.removeItem('nailong_logged_in');
+      sessionStorage.removeItem('nailong_login_gate');
+    } catch (e) {}
+  }
+
+  window.NDAuthGuard = {
+    markLogged: markLogged,
+    clearLogged: clearLogged,
+    isLogged: function () { return !!(loggedFlag() || currentUser()); }
+  };
+
+  function bindAuthWatcher() {
+    function onUser(user) {
+      if (user) markLogged();
+      else {
+        // jangan clear flag di sini kecuali explicit logout — Firebase restore bisa null sebentar
+      }
+    }
+    if (window.VoxyyAuth && VoxyyAuth.onAuthChange) {
+      VoxyyAuth.onAuthChange(onUser);
+      return true;
+    }
+    try {
+      if (typeof firebase !== 'undefined' && firebase.auth) {
+        firebase.auth().onAuthStateChanged(onUser);
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  if (isFree()) {
+    var tries = 0;
+    var t = setInterval(function () {
+      tries++;
+      if (bindAuthWatcher() || tries > 24) clearInterval(t);
+    }, 250);
+    setTimeout(function () { if (currentUser()) markLogged(); }, 600);
+    return;
+  }
+
+  // Protected
+  if (loggedFlag() || currentUser()) {
+    markLogged();
+    bindAuthWatcher();
+    return;
+  }
+
+  var waited = 0;
+  var iv = setInterval(function () {
+    waited++;
+    bindAuthWatcher();
+    if (loggedFlag() || currentUser()) {
+      markLogged();
+      clearInterval(iv);
       return;
     }
-    if (tries < 40) setTimeout(tick, 50);
-    else deny();
-  }
-  tick();
+    if (waited >= 16) {
+      clearInterval(iv);
+      try {
+        if (sessionStorage.getItem('nailong_login_gate') === '1') return;
+        sessionStorage.setItem('nailong_login_gate', '1');
+      } catch (e) {}
+      var next = encodeURIComponent(path || 'index.html');
+      location.replace('login.html?next=' + next);
+    }
+  }, 250);
 })();

@@ -1,5 +1,5 @@
 /**
- * VOXY MARKET - Server Antrian Global
+ * VOXYY JOKI - Server Antrian Global
  * API sederhana, gratis, data tersimpan di server.
  *
  * Endpoint:
