@@ -1,285 +1,289 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Masuk · Nailong Digital</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="icon" href="nailong-digital-logo.png" type="image/png">
-  <link rel="stylesheet" href="style.css">
-  <script src="theme.js"></script>
-  <style>
-    html, body { height: 100%; margin: 0; background: #0a0e18 !important; }
-    body { min-height: 100dvh; }
-    .auth-full {
-      min-height: 100dvh; display: flex; flex-direction: column;
-      align-items: center; justify-content: flex-start;
-      padding: 28px 16px 40px; box-sizing: border-box;
-    }
-    .auth-brand { text-align: center; margin-bottom: 18px; }
-    .auth-brand img {
-      width: 72px; height: auto; display: block; margin: 0 auto 10px;
-      filter: drop-shadow(0 6px 16px rgba(255,193,7,0.25));
-    }
-    .auth-brand h1 {
-      margin: 0; font-size: 22px; font-weight: 800; color:#111111;
-      letter-spacing: 0.5px;
-    }
-    .auth-brand h1 span { color: #FFC107; }
-    .auth-brand p { margin: 6px 0 0; font-size: 13px; color:#555555; }
-    .auth-sheet {
-      width: 100%; max-width: 420px; flex: 1;
-      background: #fff; border-radius: 28px 28px 0 0;
-      padding: 22px 20px 28px; color: #1a1d24;
-      box-shadow: 0 -8px 40px rgba(0,0,0,0.35);
-      margin-top: auto;
-    }
-    .auth-tabs {
-      display: flex; background: #f0f2f5; border-radius: 14px; padding: 4px; margin-bottom: 18px;
-    }
-    .auth-tabs button {
-      flex: 1; border: none; background: transparent; padding: 12px;
-      border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; color: #6b7280;
-    }
-    .auth-tabs button.active { background: #0a0e18; color: #FFC107; }
-    .field { margin-bottom: 12px; }
-    .field label {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 12px; font-weight: 700; color: #b45309; margin-bottom: 6px;
-    }
-    .field label i { color: #FFC107; }
-    .field input, .field select {
-      width: 100%; padding: 14px 14px; border-radius: 14px; border: 1.5px solid #e5e7eb;
-      background: #f8f9fb; font-size: 14px; box-sizing: border-box; color: #1a1d24;
-    }
-    .field input:focus, .field select:focus {
-      outline: none; border-color: #FFC107; background: #fff;
-    }
-    .field .err { font-size: 11px; color: #e11d48; margin-top: 4px; display: none; }
-    .field.bad input { border-color: #e11d48; }
-    .field.bad .err { display: block; }
-    .row-between { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 14px; font-size: 12px; }
-    .row-between label { display: flex; align-items: center; gap: 6px; color: #4b5563; font-weight: 600; }
-    .row-between a { color: #d97706; font-weight: 700; text-decoration: none; }
-    .btn-main {
-      width: 100%; padding: 15px; border: none; border-radius: 14px;
-      background: linear-gradient(90deg, #FFC107, #FF8F00); color: #0a0e18;
-      font-weight: 800; font-size: 15px; cursor: pointer;
-      box-shadow: 0 8px 20px rgba(255,193,7,0.35);
-    }
-    .btn-main:disabled { opacity: 0.6; cursor: wait; }
-    .divider {
-      display: flex; align-items: center; gap: 12px; margin: 18px 0 12px;
-      color: #9ca3af; font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
-    }
-    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: #e5e7eb; }
-    .btn-google {
-      width: 100%; padding: 13px; border-radius: 14px; border: 1.5px solid #e5e7eb;
-      background: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 10px; color: #1a1d24;
-    }
-    .meta-box {
-      display: none; margin-top: 8px; padding-top: 8px;
-      border-top: 1px dashed #e5e7eb;
-    }
-    .meta-box.show { display: block; }
-    .search-country {
-      position: relative;
-    }
-    .country-list {
-      display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 20;
-      max-height: 180px; overflow: auto; background: #fff; border: 1px solid #e5e7eb;
-      border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-    }
-    .country-list button {
-      display: block; width: 100%; text-align: left; padding: 10px 12px;
-      border: none; background: #fff; font-size: 13px; cursor: pointer; color: #1a1d24;
-    }
-    .country-list button:hover { background: #fff8e6; }
-    #msg { margin-top: 10px; font-size: 13px; color: #e11d48; text-align: center; min-height: 18px; }
-  </style>
-<script src="dev-config.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ditunggu Orderan — RafyanButuhLiburPanjang</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', 'Yu Gothic', 'Hiragino Sans', sans-serif;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: linear-gradient(-45deg, #f7d24b, #ffffff, #1a1a1a, #e6b800, #ffffff, #0d0d0d);
+    background-size: 400% 400%;
+    animation: bgShift 18s ease infinite;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  @keyframes bgShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Ornamen lingkaran cahaya emas */
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::before {
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, #ffd700, transparent 70%);
+    top: -120px;
+    left: -100px;
+    animation: float1 12s ease-in-out infinite;
+  }
+
+  body::after {
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, #ffffff, transparent 70%);
+    bottom: -150px;
+    right: -120px;
+    animation: float2 14s ease-in-out infinite;
+  }
+
+  @keyframes float1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%      { transform: translate(60px, 40px) scale(1.15); }
+  }
+
+  @keyframes float2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%      { transform: translate(-50px, -50px) scale(1.1); }
+  }
+
+  /* Kartu kaca */
+  .glass-card {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    width: 100%;
+    padding: 48px 42px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      0 0 40px rgba(255, 215, 0, 0.25);
+    animation: cardIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) both,
+               cardFloat 7s ease-in-out 1.2s infinite;
+    overflow: hidden;
+  }
+
+  /* Kilau melintas di kartu */
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      rgba(255, 255, 255, 0.45),
+      transparent
+    );
+    transform: skewX(-20deg);
+    animation: shine 6s ease-in-out infinite;
+  }
+
+  @keyframes shine {
+    0%   { left: -60%; }
+    45%  { left: 130%; }
+    100% { left: 130%; }
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(50px) scale(0.94); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes cardFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+  }
+
+  .label {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: #1a1a1a;
+    background: rgba(255, 215, 0, 0.85);
+    padding: 8px 18px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+    font-style: italic;
+    box-shadow: 0 4px 14px rgba(255, 200, 0, 0.5);
+    animation: pulseLabel 2.8s ease-in-out infinite;
+  }
+
+  @keyframes pulseLabel {
+    0%, 100% { box-shadow: 0 4px 14px rgba(255, 200, 0, 0.5); }
+    50%      { box-shadow: 0 4px 26px rgba(255, 215, 0, 0.95); }
+  }
+
+  .headline {
+    font-size: clamp(1.5rem, 4.5vw, 2.35rem);
+    line-height: 1.45;
+    font-style: italic;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    text-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.55),
+      0 0 18px rgba(255, 215, 0, 0.45);
+    animation: fadeUp 1s ease 0.4s both;
+  }
+
+  .headline .gold {
+    color: #ffe066;
+    text-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.6),
+      0 0 22px rgba(255, 215, 0, 0.9);
+  }
+
+  .sub {
+    margin-top: 26px;
+    font-size: clamp(1rem, 2.6vw, 1.15rem);
+    line-height: 1.75;
+    font-style: italic;
+    font-weight: 500;
+    color: #f7f7f7;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    animation: fadeUp 1s ease 0.7s both;
+  }
+
+  .signature {
+    display: block;
+    margin-top: 28px;
+    text-align: right;
+    font-size: 1.05rem;
+    font-style: italic;
+    font-weight: 700;
+    color: #1a1a1a;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55));
+    padding: 10px 18px;
+    border-radius: 14px;
+    letter-spacing: 0.4px;
+    animation: fadeUp 1s ease 1s both;
+  }
+
+  .signature span {
+    color: #8a6d00;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Garis emas dekoratif */
+  .divider {
+    height: 3px;
+    width: 90px;
+    margin: 24px 0 4px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #ffd700, #ffffff, #ffd700);
+    background-size: 200% 100%;
+    animation: dividerMove 3s linear infinite;
+  }
+
+  @keyframes dividerMove {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  /* Partikel kecil mengambang */
+  .particle {
+    position: fixed;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 230, 120, 0.95), rgba(255, 215, 0, 0));
+    pointer-events: none;
+    z-index: 1;
+    animation: rise linear infinite;
+  }
+
+  @keyframes rise {
+    0%   { transform: translateY(0) scale(1); opacity: 0; }
+    10%  { opacity: 0.9; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-110vh) scale(0.4); opacity: 0; }
+  }
+
+  @media (max-width: 520px) {
+    .glass-card { padding: 34px 24px; border-radius: 22px; }
+    .signature { text-align: center; }
+    .divider { margin-left: auto; margin-right: auto; }
+  }
+</style>
 </head>
 <body>
-  <div class="auth-full">
-    <div class="auth-brand">
-      <img src="nd-logo-glass.jpg" alt="ND">
-      <h1>NAILONG <span>DIGITAL</span></h1>
-      <p id="welcomeText">Selamat datang kembali.</p>
-    </div>
-    <div class="auth-sheet">
-      <div class="auth-tabs">
-        <button type="button" class="active" data-tab="in" id="tabIn">Masuk</button>
-        <button type="button" data-tab="up" id="tabUp">Daftar</button>
-      </div>
 
-      <form id="formAuth" autocomplete="on">
-        <div class="field" id="nameField" style="display:none;">
-          <label><i class="fa-solid fa-user"></i> Nama lengkap</label>
-          <input type="text" id="name" placeholder="Nama kamu" maxlength="40">
-        </div>
-        <div class="field">
-          <label><i class="fa-solid fa-envelope"></i> Alamat email</label>
-          <input type="email" id="email" placeholder="Masukkan email" required>
-          <div class="err">Email wajib diisi.</div>
-        </div>
-        <div class="field">
-          <label><i class="fa-solid fa-lock"></i> Kata sandi</label>
-          <input type="password" id="pass" placeholder="Masukkan kata sandi" required minlength="6">
-          <div class="err">Minimal 6 karakter.</div>
-        </div>
+  <div class="glass-card">
+    <div class="label">✦ STATUS ORDERAN ✦</div>
 
-        <div class="meta-box" id="metaBox">
-          <div class="field search-country">
-            <label><i class="fa-solid fa-globe"></i> Negara</label>
-            <input type="text" id="countrySearch" placeholder="Cari negara…" autocomplete="off">
-            <input type="hidden" id="countryCode" value="ID">
-            <div class="country-list" id="countryList"></div>
-          </div>
-          <div class="field">
-            <label><i class="fa-solid fa-moon"></i> Agama</label>
-            <select id="religion">
-              <option value="islam">Islam</option>
-              <option value="kristen">Kristen</option>
-              <option value="katolik">Katolik</option>
-              <option value="hindu">Hindu</option>
-              <option value="buddha">Buddha</option>
-              <option value="konghucu">Konghucu</option>
-              <option value="lain">Lainnya / prefer tidak bilang</option>
-            </select>
-          </div>
-        </div>
+    <h1 class="headline">
+      <span class="gold">DITUNGGU</span> ORDERAN WEB ORANG
+      SELANJUTNYA — SEKARANG BELUM ADA YG ORDER,
+      KALO ADA PASTINYA <span class="gold">MUNCUL</span> UNTUK COBA²
+    </h1>
 
-        <div class="row-between" id="rowKeep">
-          <label><input type="checkbox" id="keep" checked> Tetap masuk</label>
-          <a href="#" id="forgot">Lupa sandi?</a>
-        </div>
+    <div class="divider"></div>
 
-        <button type="submit" class="btn-main" id="btnSubmit">Masuk</button>
-      </form>
+    <p class="sub">
+      Jadi santai dulu aja~ nanti kalau ada yang masuk, langsung
+      nongol di sini buat dicoba-coba. Sabar ya, yang penting tetap ngopi. ☕
+    </p>
 
-      <div class="divider">ATAU LANJUT DENGAN</div>
-      <button type="button" class="btn-google" id="btnGoogle">
-        <i class="fa-brands fa-google" style="color:#ea4335"></i> Google
-      </button>
-      <div id="msg"></div>
+    <div class="signature">
+      — <span>RafyanButuhLiburPanjang</span>
     </div>
   </div>
 
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-  <script src="auth.js"></script>
-  <script src="locale.js"></script>
-  <script src="protect.js"></script>
-  <script>
-  (function(){
-    var mode = 'in';
-    function $(id){ return document.getElementById(id); }
-    function setMode(m){
-      mode = m;
-      $('tabIn').classList.toggle('active', m==='in');
-      $('tabUp').classList.toggle('active', m==='up');
-      $('nameField').style.display = m==='up' ? 'block' : 'none';
-      $('metaBox').classList.toggle('show', m==='up');
-      $('rowKeep').style.display = m==='in' ? 'flex' : 'none';
-      $('btnSubmit').textContent = m==='in' ? 'Masuk' : 'Daftar';
-      $('welcomeText').textContent = m==='in' ? 'Selamat datang kembali.' : 'Buat akun baru — mulai dari sini.';
-    }
-    $('tabIn').onclick = function(){ setMode('in'); };
-    $('tabUp').onclick = function(){ setMode('up'); };
+<script>
+  /* Bikin partikel emas mengambang */
+  const jumlah = 22;
+  for (let i = 0; i < jumlah; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 8 + 3;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.bottom = '-20px';
+    p.style.animationDuration = (Math.random() * 10 + 8) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    document.body.appendChild(p);
+  }
+</script>
 
-    // countries
-    var countries = window.ND_COUNTRIES || [];
-    var list = $('countryList');
-    var search = $('countrySearch');
-    function renderC(q){
-      q = (q||'').toLowerCase();
-      var hits = countries.filter(function(c){
-        return !q || c.name.toLowerCase().indexOf(q)>=0 || c.code.toLowerCase()===q;
-      }).slice(0, 40);
-      list.innerHTML = hits.map(function(c){
-        return '<button type="button" data-code="'+c.code+'">'+c.flag+' '+c.name+' ('+c.currency+')</button>';
-      }).join('');
-      list.style.display = hits.length ? 'block' : 'none';
-      list.querySelectorAll('button').forEach(function(b){
-        b.onclick = function(){
-          var code = b.getAttribute('data-code');
-          var c = countries.find(function(x){ return x.code===code; });
-          $('countryCode').value = code;
-          search.value = c ? (c.flag+' '+c.name) : code;
-          list.style.display = 'none';
-        };
-      });
-    }
-    search.onfocus = function(){ renderC(search.value); };
-    search.oninput = function(){ renderC(search.value); };
-    document.addEventListener('click', function(e){
-      if (!e.target.closest('.search-country')) list.style.display = 'none';
-    });
-    // default Indonesia
-    var idn = countries.find(function(c){ return c.code==='ID'; });
-    if (idn) { search.value = idn.flag+' '+idn.name; $('countryCode').value='ID'; }
-
-    function msg(t, ok){ $('msg').style.color = ok?'#059669':'#e11d48'; $('msg').textContent = t||''; }
-
-    $('formAuth').onsubmit = async function(e){
-      e.preventDefault();
-      var email = $('email').value.trim();
-      var pass = $('pass').value;
-      var btn = $('btnSubmit');
-      btn.disabled = true;
-      msg('');
-      try {
-        if (mode === 'in') {
-          await VoxyyAuth.loginEmail(email, pass);
-        } else {
-          var name = $('name').value.trim() || email.split('@')[0];
-          await VoxyyAuth.registerEmail(email, pass, name);
-          if (window.NDLocale) {
-            NDLocale.saveProfile({
-              country: $('countryCode').value || 'ID',
-              religion: $('religion').value || 'islam'
-            });
-          }
-        }
-        try { localStorage.setItem('nailong_logged_in','1'); } catch(e2){}
-        msg('Berhasil! Mengalihkan…', true);
-        setTimeout(function(){ location.href = 'index.html'; }, 500);
-      } catch (err) {
-        msg((err && err.message) || 'Gagal. Coba lagi.');
-        btn.disabled = false;
-      }
-    };
-
-    $('btnGoogle').onclick = function(){
-      if (window.VoxyyAuth && VoxyyAuth.loginGoogle) VoxyyAuth.loginGoogle();
-      else msg('Google login belum tersedia di perangkat ini.');
-    };
-    $('forgot').onclick = function(e){
-      e.preventDefault();
-      var email = $('email').value.trim();
-      if (!email) { msg('Isi email dulu untuk reset sandi.'); return; }
-      if (window.VoxyyAuth && VoxyyAuth.resetPassword) {
-        VoxyyAuth.resetPassword(email).then(function(){ msg('Link reset dikirim ke email.', true); })
-          .catch(function(err){ msg(err.message||'Gagal kirim reset'); });
-      } else msg('Hubungi admin untuk reset sandi.');
-    };
-
-    // already logged in?
-    function goIfIn(){
-      try {
-        if (localStorage.getItem('nailong_logged_in')==='1') {
-          location.replace('index.html');
-        }
-      } catch(e){}
-    }
-    if (window.VoxyyAuth && VoxyyAuth.onAuth) {
-      VoxyyAuth.onAuth(function(u){ if (u) location.replace('index.html'); });
-    }
-    setTimeout(goIfIn, 800);
-  })();
-  </script>
-<script src="auth-guard.js"></script>
 </body>
 </html>
