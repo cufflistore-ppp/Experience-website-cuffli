@@ -1,5 +1,134 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Riwayat - ELZKII JOKI</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"><style>.history-empty{min-height:55vh;display:flex;align-items:center;justify-content:center;color:#b8aeb5;font-size:48px}.history-card{background:#fff;border:1px solid #f2bfd8;padding:14px;border-radius:12px;margin:9px 0;color:#68616a}</style></head><body><header class="header"><div class="brand"><img class="logo" src="logo.jpg" alt=""><div><h1>ELZKII JOKI</h1><p>Riwayat</p></div></div></header><main class="page-content"><div id="history" class="history-empty"><i class="fa-regular fa-clock" aria-label="Belum ada riwayat"></i></div></main><nav class="bottom-nav nav-7"><a href="riwayat.html" class="nav-item active"><i class="fa-solid fa-clock-rotate-left"></i><span>Riwayat</span></a><a href="joki.html" class="nav-item"><i class="fa-solid fa-shield-halved"></i><span>Joki</span></a><a href="digital.html" class="nav-item"><i class="fa-solid fa-box"></i><span>Digital</span></a><a href="home.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a><a href="antrian.html" class="nav-item"><i class="fa-solid fa-clock"></i><span>Antrian</span></a><a href="tentang.html" class="nav-item"><i class="fa-solid fa-circle-info"></i><span>Tentang</span></a><a href="akun.html" class="nav-item"><i class="fa-solid fa-user"></i><span>Akun</span></a></nav>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script><script src="ej-auth.js"></script><script>
-const box=document.getElementById('history');const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-EJ.auth.onAuthStateChanged(async u=>{if(!u)return;try{const snap=await EJ.db.ref('deliveries/'+u.uid).once('value');const deliveries=Object.values(snap.val()||{}).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));let local=[];try{local=JSON.parse(localStorage.getItem('voxyy_digital_history')||'[]')}catch(e){}const rows=deliveries.map(o=>`<article class="history-card"><b>${esc(o.title||'Produk Digital')}</b>${o.note?`<p style="white-space:pre-wrap">${esc(o.note)}</p>`:''}${o.attachment?.data?`<p><a href="${o.attachment.data}" download="${esc(o.attachment.name||'produk')}"><i class="fa-solid fa-download"></i> Download ${esc(o.attachment.name||'File Produk')}</a></p>`:''}${o.link?`<p><a href="${esc(o.link)}" target="_blank" rel="noopener">Download / Buka Produk</a></p>`:''}<small>${new Date(o.createdAt||Date.now()).toLocaleString('id-ID')}</small></article>`).join('')+local.map(o=>`<article class="history-card"><b>${esc(o.paket||'Produk Digital')}</b><p>${esc(o.kode||'')} · Rp ${Number(o.total||0).toLocaleString('id-ID')}</p><small>${esc(o.waktu||'')} · ${esc(o.status||'Menunggu konfirmasi')}</small></article>`).join('');if(rows){box.className='';box.innerHTML=rows}}catch(e){console.warn('Riwayat belum dapat dimuat',e)}});
-</script><script src="footer.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Riwayat - Nailong Digital</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta name="description" content="Nailong Digital — Botwa, Joki, Produk Digital & Jasweb. Order online, bayar QRIS atau saldo.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nailong Digital">
+  <meta property="og:title" content="Nailong Digital | Botwa, Joki & Produk Digital">
+  <meta property="og:description" content="Nailong Digital menyediakan Botwa, Joki, Produk Digital & Jasweb terpercaya. Order online, bayar QRIS atau saldo, cek riwayat pesanan.">
+  <meta property="og:image" content="/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nailong Digital">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nailong Digital">
+  <meta name="twitter:description" content="Pusat layanan Nailong Digital. Order online, bayar QRIS atau saldo.">
+  <meta name="twitter:image" content="/og-banner.jpg">
+  <link rel="icon" href="nd-logo-gold.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="nd-logo-gold.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <header class="header header-logo-only">
+    <div class="brand brand-centered">
+    <div class="logo-text-wrap">
+      <img src="nd-logo-glass.jpg" alt="ND" class="logo-full">
+      <div class="nd-brand-text">NAILONG<span>DIGITAL</span></div>
+    </div>
+  </div>
+  </header>
+
+  <div class="page-content">
+    <h2 class="page-title"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat</h2>
+    <p class="page-desc"></p>
+
+    <div class="filter-tabs" id="riwayatFilter">
+      <button type="button" class="filter-tab active" data-f="all">Semua</button>
+      <button type="button" class="filter-tab" data-f="nokos">Nokos</button>
+      <button type="button" class="filter-tab" data-f="suntik">Suntik</button>
+      <button type="button" class="filter-tab" data-f="botwa">Botwa</button>
+      <button type="button" class="filter-tab" data-f="lain">Lainnya</button>
+    </div>
+
+    <div id="riwayatList" class="riwayat-list">
+      <div class="empty-state">
+        <i class="fa-solid fa-inbox"></i>
+        <p>Belum ada riwayat. Order dulu ya.</p>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav nav-5">
+    <a href="botwa.html" class="nav-item" data-nav="botwa">
+      <span class="nav-icon-wrap"><i class="fa-brands fa-whatsapp"></i></span>
+      <span>Botwa</span>
+    </a>
+    <a href="joki.html" class="nav-item" data-nav="joki">
+      <span class="nav-icon-wrap"><i class="fa-solid fa-shield-halved"></i></span>
+      <span>Joki Kontak</span>
+    </a>
+    <a href="index.html" class="nav-item active" data-nav="home">
+      <span class="nav-icon-wrap"><i class="fa-solid fa-house"></i></span>
+      <span>Home</span>
+    </a>
+    <a href="jasweb.html" class="nav-item" data-nav="jasweb">
+      <span class="nav-icon-wrap"><i class="fa-solid fa-globe"></i></span>
+      <span>JasWeb</span>
+    </a>
+    <a href="akun.html" class="nav-item" data-nav="akun">
+      <span class="nav-icon-wrap"><i class="fa-solid fa-user"></i></span>
+      <span>Akun</span>
+    </a>
+    <div class="nav-indicator" id="navIndicator"></div>
+  </nav>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="global-orders.js"></script>
+  <script src="balance.js"></script>
+  <script src="auth.js"></script>
+  <script src="auth-guard.js"></script>
+  <script src="nav.js"></script>
+  <script>
+    function loadRiwayat() {
+      var list = document.getElementById('riwayatList');
+      var tx = [];
+      try {
+        tx = JSON.parse(localStorage.getItem('nailong_balance_tx') || '[]');
+      } catch (e) {}
+      if (!tx.length) {
+        list.innerHTML = '<div class="empty-state"><i class="fa-solid fa-inbox"></i><p>Belum ada riwayat. Order dulu ya.</p></div>';
+        return;
+      }
+      list.innerHTML = tx.slice().reverse().map(function(t) {
+        var icon = t.desc && t.desc.indexOf('Nokos') >= 0 ? 'sim-card' :
+                   t.desc && t.desc.indexOf('Suntik') >= 0 ? 'bolt' :
+                   t.desc && t.desc.indexOf('Botwa') >= 0 ? 'whatsapp' : 'receipt';
+        var cls = t.amount < 0 ? 'debit' : 'credit';
+        return '<div class="riwayat-item ' + cls + '">' +
+          '<div class="riwayat-icon"><i class="fa-solid fa-' + icon + '"></i></div>' +
+          '<div class="riwayat-body">' +
+            '<div class="riwayat-title">' + (t.desc || 'Transaksi') + '</div>' +
+            '<div class="riwayat-time">' + (t.time || '') + '</div>' +
+          '</div>' +
+          '<div class="riwayat-amount">' + (t.amount < 0 ? '-' : '+') + ' Rp ' + Math.abs(t.amount).toLocaleString('id-ID') + '</div>' +
+        '</div>';
+      }).join('');
+    }
+    loadRiwayat();
+    document.querySelectorAll('.filter-tab').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-tab').forEach(function(b) { b.classList.remove('active'); });
+        this.classList.add('active');
+        // simple filter can be added later
+        loadRiwayat();
+      });
+    });
+  </script>
+
+  <script src="chat-system.js"></script>
+  <script src="presence.js"></script>
+  <script src="wijayapay.js"></script>
+  <script src="pay-choice.js"></script>
+
+  <script src="ui-enhance.js"></script>
+  <script src="header-bar.js"></script>
+  <script src="nailong-anim.js"></script>
+</body>
+</html>

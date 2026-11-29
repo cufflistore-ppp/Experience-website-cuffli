@@ -1,8 +1,17 @@
-// ========== TOP NOTIF (hanya muncul jika ada order real) ==========
+// ========== TOP NOTIF (marquee bergeser, hanya jika ada order aktif) ==========
 function formatRupiah(n) {
   if (typeof n === "string" && n.includes("Rp")) return n;
   return "Rp " + Number(n).toLocaleString("id-ID");
 }
+
+/** Kode order: ND-{TAHUN}-{xxxx} — tahun otomatis (2026 → 2027 dst) */
+function generateOrderCode() {
+  var year = new Date().getFullYear();
+  var rand = Math.floor(1000 + Math.random() * 9000);
+  var timePart = String(Date.now()).slice(-3);
+  return "ND-" + year + "-" + rand + timePart;
+}
+window.generateOrderCode = generateOrderCode;
 
 function isNotifHidden() {
   return localStorage.getItem("voxyy_notif_hidden") === "1";
@@ -17,18 +26,41 @@ function hideAllNotif() {
   }
 }
 
-function getRecentOrdersForNotif() {
-  const orders = JSON.parse(localStorage.getItem("voxyy_orders") || "[]");
-  // Hanya order real (punya kode NJ)
-  return orders.filter(o => o && o.kode && String(o.kode).startsWith("DJ-")).slice(0, 5);
+function isOrderActiveForNotif(o) {
+  if (!o || !o.kode) return false;
+  const st = String(o.status || "").toLowerCase();
+  if (st.includes("sukses") || st.includes("selesai")) return false;
+  return true;
 }
 
-function generateNotifFromOrder(order) {
+function getOrdersSyncForNotif() {
+  try {
+    return JSON.parse(localStorage.getItem("voxyy_orders") || "[]");
+  } catch (e) {
+    return [];
+  }
+}
+
+async function getRecentOrdersForNotif() {
+  let orders = [];
+  try {
+    if (window.VoxyyOrders && typeof window.VoxyyOrders.getOrders === "function") {
+      orders = await window.VoxyyOrders.getOrders();
+    } else {
+      orders = getOrdersSyncForNotif();
+    }
+  } catch (e) {
+    orders = getOrdersSyncForNotif();
+  }
+  return (orders || []).filter(isOrderActiveForNotif).slice(0, 12);
+}
+
+function notifLineFromOrder(order) {
   if (!order) return "";
   const shortName = (order.nama || "A").substring(0, 1) + "****";
-  const price = order.total || order.finalAmount || "Rp 5.000";
-  const priceText = typeof price === "number" ? formatRupiah(price) : price;
-  const svc = order.paket || "Joki Kontak";
+  const price = order.total || order.finalAmount || "Rp 0";
+  const priceText = typeof price === "number" ? formatRupiah(price) : String(price);
+  const svc = order.paket || "Order";
   let timeText = "baru saja";
   try {
     if (order.createdAt) {
@@ -37,43 +69,50 @@ function generateNotifFromOrder(order) {
       else if (diffMin < 60) timeText = diffMin + " mnt lalu";
       else timeText = Math.floor(diffMin / 60) + " jam lalu";
     }
-  } catch(e) {}
-  return `<div class="notif-item">
-    <span class="notif-icon">🛒</span>
-    <span class="notif-text"><b>Beli</b> · ${shortName}. · <b>${priceText}</b> · ${svc} · <span class="time">${timeText}</span></span>
-    <button type="button" class="notif-close" onclick="hideAllNotif()" title="Tutup notifikasi">×</button>
-  </div>`;
+  } catch (e) {}
+  return `🛒 Beli · ${shortName}. · ${priceText} · ${svc} · ${timeText}`;
 }
 
 function updateTopNotif() {
   const el = document.getElementById("topNotif");
   if (!el) return;
 
-  // Kalau user sudah tutup notif, jangan tampilkan lagi
   if (isNotifHidden()) {
     el.style.display = "none";
     el.innerHTML = "";
     return;
   }
 
-  const recent = getRecentOrdersForNotif();
-  if (recent.length === 0) {
-    // Tidak ada order real → sembunyikan notif
-    el.style.display = "none";
-    el.innerHTML = "";
-    return;
-  }
+  // async load
+  Promise.resolve(getRecentOrdersForNotif()).then(function (recent) {
+    if (!recent || recent.length === 0) {
+      el.style.display = "none";
+      el.innerHTML = "";
+      return;
+    }
 
-  el.style.display = "block";
-  // Tampilkan order terbaru, berganti setiap beberapa detik
-  const idx = Math.floor(Date.now() / 8000) % recent.length;
-  el.innerHTML = generateNotifFromOrder(recent[idx]);
+    const lines = recent.map(notifLineFromOrder).filter(Boolean);
+    // Duplikasi teks agar marquee mulus
+    const track = lines.concat(lines).join("   ···   ");
+    el.style.display = "block";
+    el.innerHTML = `
+      <div class="notif-marquee-wrap">
+        <div class="notif-marquee-track">${track.replace(/</g, "&lt;")}</div>
+        <button type="button" class="notif-close" onclick="hideAllNotif()" title="Tutup">×</button>
+      </div>`;
+  });
 }
 
-// Jalankan saat load & setiap 8 detik
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function () {
   updateTopNotif();
-  setInterval(updateTopNotif, 8000);
+  setInterval(updateTopNotif, 10000);
+  // Realtime refresh notif saat order berubah
+  if (window.VoxyyOrders && typeof window.VoxyyOrders.onOrdersChange === "function") {
+    window.VoxyyOrders.onOrdersChange(function () {
+      try { localStorage.removeItem("voxyy_notif_hidden"); } catch (e) {}
+      updateTopNotif();
+    });
+  }
 });
 
 // ========== ORDER FORM ==========
@@ -112,55 +151,103 @@ function updateTotal() {
 }
 
 async function buatPesanan() {
-  const nama = document.getElementById("nama")?.value?.trim() || "";
-  const wa = document.getElementById("wa")?.value?.trim() || "";
+  if (window.NailongAuthGuard && typeof window.NailongAuthGuard.requireLogin === "function") {
+    const ok = await window.NailongAuthGuard.requireLogin({
+      message: "Sebelum order, kamu wajib login dulu pakai akun Google."
+    });
+    if (!ok) return;
+  }
+
   let catatan = document.getElementById("catatan")?.value || "";
+  const isJoki = !!window.isJokiOrder || (window.orderType === "Joki Kontak");
 
-  // Validasi field wajib untuk Joki Kontak
-  if (!nama || !wa) {
-    showSiteModal("Lengkapi field wajib: Nama (Store/JB) dan Nomor WhatsApp.", "warning");
-    return;
-  }
-  if (wa.replace(/\D/g, "").length < 10) {
-    showSiteModal("Nomor WhatsApp tidak valid. Masukkan minimal 10 digit.", "warning");
-    return;
+  // Pastikan durasi di teks sesuai paket (jika masih placeholder lama)
+  if (isJoki && window.jokiDurasi) {
+    catatan = catatan.replace(/\[\s*\d+\s*(jam|hari)\s*\]/gi, "[" + window.jokiDurasi + "]");
+    catatan = catatan.replace(/\[\s*permanen\s*\]/gi, "[" + window.jokiDurasi + "]");
+    if (!/\[.*?\]/.test(catatan)) {
+      // sisipkan setelah baris pertama jika belum ada
+      const lines = catatan.split("\n");
+      if (lines.length >= 1) {
+        lines.splice(1, 0, "", "[" + window.jokiDurasi + "]");
+        catatan = lines.join("\n");
+      }
+    }
   }
 
-  // Auto replace placeholder
-  if (catatan.includes("NAMA STORE")) {
-    catatan = catatan.replace(/NAMA STORE/g, nama);
+  // Ambil nama & WA dari teks joki (customer isi di format)
+  function parseNamaFromTeks(t) {
+    const m = String(t).match(/SV\s*;\s*(.+)/i);
+    if (m) {
+      const n = m[1].trim().split("\n")[0].trim();
+      if (n && !/^NAMA\s*STORE$/i.test(n)) return n;
+    }
+    return "";
   }
-  if (catatan.includes("628…") || catatan.includes("628...")) {
-    let nomor = wa.replace(/^0/, "62").replace(/\D/g, "");
-    if (nomor.length < 10) nomor = "628xxxxxxxxxx";
-    catatan = catatan.replace(/628…|628\.\.\./g, nomor);
+  function parseWaFromTeks(t) {
+    const m = String(t).match(/Wa\.me\/([0-9]+)/i) || String(t).match(/wa\.me\/([0-9]+)/i);
+    if (m && m[1] && m[1].length >= 9) return m[1];
+    const m2 = String(t).match(/(?:\+?62|0)8[0-9]{8,13}/);
+    if (m2) return m2[0].replace(/\D/g, "");
+    return "";
+  }
+
+  let nama = document.getElementById("nama")?.value?.trim() || "";
+  let wa = document.getElementById("wa")?.value?.trim() || "";
+
+  if (isJoki) {
+    // Joki: hanya teks wajib, nama/WA diambil dari format teks
+    if (!catatan.trim() || /NAMA\s*STORE/i.test(catatan)) {
+      // masih boleh lanjut, tapi warning jika placeholder belum diganti
+      if (!catatan.trim()) {
+        showSiteModal("Isi teks joki terlebih dahulu.", "warning");
+        return;
+      }
+    }
+    const parsedNama = parseNamaFromTeks(catatan);
+    const parsedWa = parseWaFromTeks(catatan);
+    if (parsedNama) nama = parsedNama;
+    if (parsedWa) wa = parsedWa;
+    if (!nama) nama = "Customer";
+    if (!wa) wa = "-";
+  } else {
+    // Produk digital / non-joki: tetap wajib nama & WA jika field tampil
+    if (!nama || !wa) {
+      showSiteModal("Lengkapi field wajib: Nama (Store/JB) dan Nomor WhatsApp.", "warning");
+      return;
+    }
+    if (wa.replace(/\D/g, "").length < 10) {
+      showSiteModal("Nomor WhatsApp tidak valid. Masukkan minimal 10 digit.", "warning");
+      return;
+    }
+    if (catatan.includes("NAMA STORE")) {
+      catatan = catatan.replace(/NAMA STORE/g, nama);
+    }
+    if (catatan.includes("628…") || catatan.includes("628...")) {
+      let nomor = wa.replace(/^0/, "62").replace(/\D/g, "");
+      if (nomor.length < 10) nomor = "628xxxxxxxxxx";
+      catatan = catatan.replace(/628…|628\.\.\./g, nomor);
+    }
   }
 
   const total = document.getElementById("totalHarga")?.textContent || "Rp 5.000";
-  const rand = Math.floor(1000 + Math.random() * 9000);
-  const timePart = String(Date.now()).slice(-3);
-  const kode = `DJ-2026-${rand}${timePart}`;
+  const kode = (typeof generateOrderCode === "function" ? generateOrderCode() : ("ND-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000) + String(Date.now()).slice(-3)));
 
-  const isJokiOrder = String(window.orderType || "").toLowerCase().includes("joki");
   let order = {
     kode,
     nama,
     wa,
     catatan,
-    formatJoki: catatan,
     total,
     paket: (window.orderPaketName || window.orderType || "Joki Kontak"),
-    // Semua pesanan wajib melewati pembayaran dan upload bukti TF terlebih dahulu.
     status: "Belum Bayar",
-    jenisOrder: isJokiOrder ? "Joki Kontak" : (window.orderType || "Produk"),
     waktu: new Date().toLocaleString("id-ID")
   };
 
-  // Simpan waktu order
   order.createdAt = Date.now();
   order.finalAmount = Number(String(total).replace(/[^\d]/g, "")) || 0;
+  if (window.jokiDurasi) order.durasi = window.jokiDurasi;
 
-  // Simpan ke global (jika setup) + localStorage
   if (window.VoxyyOrders && typeof window.VoxyyOrders.addOrder === "function") {
     await window.VoxyyOrders.addOrder(order);
   } else {
@@ -170,52 +257,70 @@ async function buatPesanan() {
   }
   if (kode) localStorage.setItem("voxyy_saved_kode", kode);
 
-  // Reset form fields setelah data pesanan berhasil disimpan.
   const namaEl = document.getElementById("nama");
   const waEl = document.getElementById("wa");
   if (namaEl) namaEl.value = "";
   if (waEl) waEl.value = "";
 
-  // Semua jenis pesanan menuju pembayaran; belum tampil di antrian sebelum bukti TF dikonfirmasi.
   window.location.href = `pembayaran.html?kode=${encodeURIComponent(kode)}&total=${encodeURIComponent(total)}`;
 }
 
 // ========== LAPORAN ==========
 async function kirimLaporan() {
-  const noPesanan = document.getElementById("noPesanan")?.value || "-";
-  const judul = document.getElementById("judulLaporan")?.value || "-";
-  const deskripsi = document.getElementById("deskripsiLaporan")?.value || "-";
+  const noPesanan = document.getElementById("noPesanan")?.value?.trim() || "-";
+  const judul = document.getElementById("judulLaporan")?.value?.trim() || "-";
+  const deskripsi = document.getElementById("deskripsiLaporan")?.value?.trim() || "-";
   const fileInput = document.getElementById("fotoLaporan");
 
   if (!judul || judul === "-" || !deskripsi || deskripsi === "-") {
-    if (typeof showSiteModal === "function") {
-      showSiteModal("Isi judul dan deskripsi laporan terlebih dahulu.", "warning");
-    } else {
-      alert("Isi judul dan deskripsi laporan terlebih dahulu.");
-    }
+    showSiteModal("Isi judul dan deskripsi laporan terlebih dahulu.", "warning");
     return;
   }
 
-  const data = { noPesanan, judul, deskripsi };
   const files = fileInput ? Array.from(fileInput.files).slice(0, 3) : [];
-
-  // Tetap coba kirim ke Telegram jika ada
-  if (typeof kirimLaporanKeTelegram === "function") {
-    try { await kirimLaporanKeTelegram(data, files); } catch (e) {}
+  const photos = [];
+  for (const f of files) {
+    try {
+      if (window.VoxyyOrders && typeof window.VoxyyOrders.compressImageFile === "function") {
+        const d = await window.VoxyyOrders.compressImageFile(f, 900, 0.72);
+        if (d) photos.push(d);
+      } else {
+        const d = await new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.onerror = reject;
+          r.readAsDataURL(f);
+        });
+        if (d) photos.push(d);
+      }
+    } catch (e) {
+      console.warn("Gagal baca foto laporan:", e);
+    }
   }
 
-  // Langsung buka WhatsApp admin dengan isi laporan
-  const adminWA = "6285190843300";
-  const pesan =
-    `*LAPORAN TRANSAKSI - DOXY JOKI*\n\n` +
-    `Nomor Pesanan: ${noPesanan}\n` +
-    `Judul: ${judul}\n` +
-    `Deskripsi:\n${deskripsi}\n\n` +
-    (files.length ? `(Ada ${files.length} foto pendukung - kirim manual jika perlu)\n` : "") +
-    `Dikirim dari website Doxy Joki.`;
-  const url = `https://wa.me/${adminWA}?text=${encodeURIComponent(pesan)}`;
-  if (window.top) window.top.location.href = url;
-  else window.location.href = url;
+  try {
+    if (window.VoxyyOrders && typeof window.VoxyyOrders.addLaporan === "function") {
+      await window.VoxyyOrders.addLaporan({
+        noPesanan,
+        judul,
+        deskripsi,
+        photos,
+        waktu: new Date().toLocaleString("id-ID"),
+        createdAt: Date.now()
+      });
+    }
+  } catch (e) {
+    console.warn("Gagal simpan laporan:", e);
+  }
+
+  showSiteModal("Laporan berhasil dikirim ke panel admin!", "success");
+  // reset form
+  try {
+    const a = document.getElementById("noPesanan"); if (a) a.value = "";
+    const b = document.getElementById("judulLaporan"); if (b) b.value = "";
+    const c = document.getElementById("deskripsiLaporan"); if (c) c.value = "";
+    const d = document.getElementById("fotoLaporan"); if (d) d.value = "";
+  } catch (e) {}
 }
 
 // ========== Custom Animated Modal ==========
@@ -226,7 +331,7 @@ function showSiteModal(message, type = "warning") {
 
   const icons = {
     warning: '<i class="fa-solid fa-exclamation"></i>',
-    success: '<i class="fa-solid fa-check"></i>',
+    success: '<img src="secure.gif" alt="✓" style="width:14px;height:14px;vertical-align:middle;">',
     info: '<i class="fa-solid fa-info"></i>'
   };
   const titles = {
@@ -271,192 +376,14 @@ window.showNiceAlert = function(msg) {
 };
 
 
-/* ========== MAINTENANCE MODE ========== */
-const DOXY_ADMIN_WA = "6285190843300";
-const MAINT_KEY = "voxyy_maintenance";
-let _maintListening = false;
-let _maintCurrent = null; // null | true | false
-
-function isAdminPage() {
-  try {
-    const path = (location.pathname || "").toLowerCase();
-    const page = (location.href || "").toLowerCase();
-    return path.includes("admin.html") || page.includes("admin.html") || path.includes("edit-produk");
-  } catch (e) {
-    return false;
+/* Channel testimoni: mirror order ke feed */
+(function () {
+  function notifyChannel(order) {
+    try {
+      if (!window.NailongChannel || !order) return;
+      var user = window.VoxyyAuth && VoxyyAuth.getCurrentUser ? VoxyyAuth.getCurrentUser() : null;
+      NailongChannel.postOrderTestimoni(order, user);
+    } catch (e) {}
   }
-}
-
-function readMaintLocal() {
-  try {
-    return localStorage.getItem(MAINT_KEY) === "1";
-  } catch (e) {
-    return false;
-  }
-}
-
-function writeMaintLocal(on) {
-  try {
-    localStorage.setItem(MAINT_KEY, on ? "1" : "0");
-  } catch (e) {}
-}
-
-function buildMaintOverlay() {
-  const overlay = document.createElement("div");
-  overlay.id = "maintenanceOverlay";
-  overlay.setAttribute("aria-live", "polite");
-  overlay.innerHTML = `
-    <div class="maint-wrap">
-      <div class="maint-card">
-        <img class="maint-logo" src="logo.jpg" alt="Doxy Joki" onerror="this.onerror=null;this.src='logo-produk.jpg'">
-        <div class="maint-badge"><i class="fa-solid fa-shield-halved"></i></div>
-        <div class="maint-label">Maintenance</div>
-        <h2 class="maint-title">Doxy sedang<br>maintenance</h2>
-        <p class="maint-sub">Mohon maaf atas ketidaknyamanan anda</p>
-        <p class="maint-thanks">Terima kasih telah menunggu, kami akan segera online.</p>
-      </div>
-    </div>
-  `;
-  return overlay;
-}
-
-function showMaintenance(animated) {
-  if (isAdminPage()) return;
-  document.documentElement.classList.add("is-maintenance");
-  document.body.classList.add("is-maintenance");
-
-  let overlay = document.getElementById("maintenanceOverlay");
-  if (!overlay) {
-    overlay = buildMaintOverlay();
-    document.body.appendChild(overlay);
-    // force reflow then show
-    void overlay.offsetWidth;
-  }
-  // always clean enter
-  overlay.classList.remove("maint-out");
-  if (animated !== false) {
-    overlay.classList.add("maint-in");
-  } else {
-    overlay.classList.add("maint-show");
-  }
-  // Hide underlying UI
-  try {
-    document.body.style.overflow = "hidden";
-  } catch (e) {}
-}
-
-function hideMaintenance(animated) {
-  document.documentElement.classList.remove("is-maintenance");
-  document.body.classList.remove("is-maintenance");
-  const overlay = document.getElementById("maintenanceOverlay");
-  if (!overlay) {
-    try { document.body.style.overflow = ""; } catch (e) {}
-    return;
-  }
-  if (animated === false) {
-    overlay.remove();
-    try { document.body.style.overflow = ""; } catch (e) {}
-    return;
-  }
-  overlay.classList.remove("maint-in", "maint-show");
-  overlay.classList.add("maint-out");
-  setTimeout(() => {
-    const el = document.getElementById("maintenanceOverlay");
-    if (el) el.remove();
-    try { document.body.style.overflow = ""; } catch (e) {}
-  }, 380);
-}
-
-function applyMaintenance(on, animated) {
-  const next = !!on;
-  if (_maintCurrent === next) {
-    // ensure overlay exists if needed
-    if (next && !document.getElementById("maintenanceOverlay") && !isAdminPage()) {
-      showMaintenance(false);
-    }
-    return;
-  }
-  _maintCurrent = next;
-  writeMaintLocal(next);
-  if (next) showMaintenance(animated !== false);
-  else hideMaintenance(animated !== false);
-}
-
-async function fetchMaintFromFirebase() {
-  try {
-    if (typeof firebase === "undefined") return null;
-    if (!firebase.apps || !firebase.apps.length) {
-      if (window.VoxyyOrders && window.VoxyyOrders.FIREBASE_CONFIG) {
-        try { firebase.initializeApp(window.VoxyyOrders.FIREBASE_CONFIG); } catch (e) {}
-      }
-    }
-    if (!firebase.apps || !firebase.apps.length) return null;
-    const snap = await firebase.database().ref("settings/maintenance").once("value");
-    if (!snap.exists()) return null;
-    return !!snap.val();
-  } catch (e) {
-    return null;
-  }
-}
-
-function startMaintRealtime() {
-  if (_maintListening || isAdminPage()) return;
-  _maintListening = true;
-
-  // localStorage cross-tab
-  window.addEventListener("storage", (e) => {
-    if (e.key === MAINT_KEY) {
-      applyMaintenance(e.newValue === "1", true);
-    }
-  });
-
-  // Firebase realtime
-  try {
-    if (typeof firebase === "undefined") return;
-    if (!firebase.apps || !firebase.apps.length) {
-      if (window.VoxyyOrders && window.VoxyyOrders.FIREBASE_CONFIG) {
-        try { firebase.initializeApp(window.VoxyyOrders.FIREBASE_CONFIG); } catch (e) {}
-      }
-    }
-    if (!firebase.apps || !firebase.apps.length) return;
-    firebase.database().ref("settings/maintenance").on("value", (snap) => {
-      const on = snap.exists() ? !!snap.val() : false;
-      applyMaintenance(on, true);
-    }, (err) => {
-      console.warn("[maint] firebase listen:", err);
-    });
-  } catch (e) {
-    console.warn("[maint] realtime:", e);
-  }
-}
-
-async function checkSiteMaintenance() {
-  if (isAdminPage()) return;
-  // immediate local
-  applyMaintenance(readMaintLocal(), false);
-  // then firebase
-  const remote = await fetchMaintFromFirebase();
-  if (remote !== null) applyMaintenance(remote, true);
-  startMaintRealtime();
-}
-
-// boot
-(function bootMaintenance() {
-  const run = () => {
-    try { checkSiteMaintenance(); } catch (e) {}
-  };
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", run);
-  } else {
-    run();
-  }
-  // fallback poll (slow) if firebase listener fails
-  setInterval(async () => {
-    if (isAdminPage()) return;
-    const remote = await fetchMaintFromFirebase();
-    if (remote !== null) applyMaintenance(remote, true);
-  }, 30000);
+  window.NailongNotifyChannel = notifyChannel;
 })();
-
-window.applyMaintenance = applyMaintenance;
-window.checkSiteMaintenance = checkSiteMaintenance;
