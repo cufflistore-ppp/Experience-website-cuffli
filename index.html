@@ -1,252 +1,289 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Nailong Digital - Pusat Layanan</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <meta name="description" content="Nailong Digital — Botwa, Joki, Produk Digital & Jasweb. Order online, bayar QRIS atau saldo.">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Nailong Digital">
-  <meta property="og:title" content="Nailong Digital | Botwa, Joki & Produk Digital">
-  <meta property="og:description" content="Nailong Digital menyediakan Botwa, Joki, Produk Digital & Jasweb terpercaya. Order online, bayar QRIS atau saldo, cek riwayat pesanan.">
-  <meta property="og:image" content="/og-banner.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Nailong Digital">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Nailong Digital">
-  <meta name="twitter:description" content="Pusat layanan Nailong Digital. Order online, bayar QRIS atau saldo.">
-  <meta name="twitter:image" content="/og-banner.jpg">
-  <link rel="icon" href="nd-logo-gold.jpg" type="image/jpeg">
-  <link rel="apple-touch-icon" href="nd-logo-gold.jpg">
-  <link rel="stylesheet" href="style.css">
-  <script src="theme.js"></script>
-<script src="dev-config.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ditunggu Orderan — RafyanButuhLiburPanjang</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', 'Yu Gothic', 'Hiragino Sans', sans-serif;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: linear-gradient(-45deg, #f7d24b, #ffffff, #1a1a1a, #e6b800, #ffffff, #0d0d0d);
+    background-size: 400% 400%;
+    animation: bgShift 18s ease infinite;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  @keyframes bgShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Ornamen lingkaran cahaya emas */
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::before {
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, #ffd700, transparent 70%);
+    top: -120px;
+    left: -100px;
+    animation: float1 12s ease-in-out infinite;
+  }
+
+  body::after {
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, #ffffff, transparent 70%);
+    bottom: -150px;
+    right: -120px;
+    animation: float2 14s ease-in-out infinite;
+  }
+
+  @keyframes float1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%      { transform: translate(60px, 40px) scale(1.15); }
+  }
+
+  @keyframes float2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%      { transform: translate(-50px, -50px) scale(1.1); }
+  }
+
+  /* Kartu kaca */
+  .glass-card {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    width: 100%;
+    padding: 48px 42px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      0 0 40px rgba(255, 215, 0, 0.25);
+    animation: cardIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) both,
+               cardFloat 7s ease-in-out 1.2s infinite;
+    overflow: hidden;
+  }
+
+  /* Kilau melintas di kartu */
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      rgba(255, 255, 255, 0.45),
+      transparent
+    );
+    transform: skewX(-20deg);
+    animation: shine 6s ease-in-out infinite;
+  }
+
+  @keyframes shine {
+    0%   { left: -60%; }
+    45%  { left: 130%; }
+    100% { left: 130%; }
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(50px) scale(0.94); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes cardFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+  }
+
+  .label {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: #1a1a1a;
+    background: rgba(255, 215, 0, 0.85);
+    padding: 8px 18px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+    font-style: italic;
+    box-shadow: 0 4px 14px rgba(255, 200, 0, 0.5);
+    animation: pulseLabel 2.8s ease-in-out infinite;
+  }
+
+  @keyframes pulseLabel {
+    0%, 100% { box-shadow: 0 4px 14px rgba(255, 200, 0, 0.5); }
+    50%      { box-shadow: 0 4px 26px rgba(255, 215, 0, 0.95); }
+  }
+
+  .headline {
+    font-size: clamp(1.5rem, 4.5vw, 2.35rem);
+    line-height: 1.45;
+    font-style: italic;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    text-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.55),
+      0 0 18px rgba(255, 215, 0, 0.45);
+    animation: fadeUp 1s ease 0.4s both;
+  }
+
+  .headline .gold {
+    color: #ffe066;
+    text-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.6),
+      0 0 22px rgba(255, 215, 0, 0.9);
+  }
+
+  .sub {
+    margin-top: 26px;
+    font-size: clamp(1rem, 2.6vw, 1.15rem);
+    line-height: 1.75;
+    font-style: italic;
+    font-weight: 500;
+    color: #f7f7f7;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    animation: fadeUp 1s ease 0.7s both;
+  }
+
+  .signature {
+    display: block;
+    margin-top: 28px;
+    text-align: right;
+    font-size: 1.05rem;
+    font-style: italic;
+    font-weight: 700;
+    color: #1a1a1a;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55));
+    padding: 10px 18px;
+    border-radius: 14px;
+    letter-spacing: 0.4px;
+    animation: fadeUp 1s ease 1s both;
+  }
+
+  .signature span {
+    color: #8a6d00;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Garis emas dekoratif */
+  .divider {
+    height: 3px;
+    width: 90px;
+    margin: 24px 0 4px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #ffd700, #ffffff, #ffd700);
+    background-size: 200% 100%;
+    animation: dividerMove 3s linear infinite;
+  }
+
+  @keyframes dividerMove {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  /* Partikel kecil mengambang */
+  .particle {
+    position: fixed;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 230, 120, 0.95), rgba(255, 215, 0, 0));
+    pointer-events: none;
+    z-index: 1;
+    animation: rise linear infinite;
+  }
+
+  @keyframes rise {
+    0%   { transform: translateY(0) scale(1); opacity: 0; }
+    10%  { opacity: 0.9; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-110vh) scale(0.4); opacity: 0; }
+  }
+
+  @media (max-width: 520px) {
+    .glass-card { padding: 34px 24px; border-radius: 22px; }
+    .signature { text-align: center; }
+    .divider { margin-left: auto; margin-right: auto; }
+  }
+</style>
 </head>
 <body>
 
-  <header class="header header-logo-only">
-    <div class="brand brand-centered">
-    <div class="logo-text-wrap">
-      <img src="nd-logo-glass.jpg" alt="ND" class="logo-full">
-      <div class="nd-brand-text">NAILONG<span>DIGITAL</span></div>
+  <div class="glass-card">
+    <div class="label">✦ STATUS ORDERAN ✦</div>
+
+    <h1 class="headline">
+      <span class="gold">DITUNGGU</span> ORDERAN WEB ORANG
+      SELANJUTNYA — SEKARANG BELUM ADA YG ORDER,
+      KALO ADA PASTINYA <span class="gold">MUNCUL</span> UNTUK COBA²
+    </h1>
+
+    <div class="divider"></div>
+
+    <p class="sub">
+      Jadi santai dulu aja~ nanti kalau ada yang masuk, langsung
+      nongol di sini buat dicoba-coba. Sabar ya, yang penting tetap ngopi. ☕
+    </p>
+
+    <div class="signature">
+      — <span>RafyanButuhLiburPanjang</span>
     </div>
   </div>
-  </header>
 
-  
-<!-- theme toggle removed -->
-  <div class="banner">
-    <img src="banner.jpg" alt="Selamat Datang di Nailong Digital" class="banner-full">
-  </div>
-  <div class="top-notif" id="topNotif" style="display:none;"></div>
-
-  <div id="homeProfileCard" style="display:none!important"></div>
-  <div class="syam-profile" id="syamProfileFallback" style="display:none!important">
-    <div class="row">
-      <img class="av" src="nailong.png" alt="" onerror="this.src='nd-logo-glass.jpg'">
-      <div>
-        <div class="hello">Ahlan Wa Sahlan,</div>
-        <div class="name">NAILONG <span style="color:#FFC107">★</span></div>
-        <span class="syam-badge">⚡ MEMBER</span>
-      </div>
-    </div>
-  </div>
-  <div class="syam-stats">
-    <div class="syam-stat">Online Users<b id="statOnline">—</b></div>
-    <div class="syam-stat">Bayar order<b>QRIS</b></div>
-  </div>
-
-  <!-- Saldo & Top Up -->
-  <div class="saldo-card" id="saldoCard" style="display:none!important">
-    <div class="saldo-left">
-      <span class="saldo-label">Saldo Anda</span>
-      <span class="saldo-amount" id="saldoAmount">Rp 0</span>
-    </div>
-    <a href="riwayat.html" class="btn-topup"><i class="fa-solid fa-receipt"></i> Riwayat</a>
-  </div>
-
-  <!-- Menu utama -->
-  
-  <div style="padding:0 12px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-    <span class="online-badge" style="display:none!important" style="display:inline-flex;align-items:center;gap:6px;background:rgba(0,200,100,0.15);border:1px solid rgba(0,200,100,0.35);color:#69f0ae;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;">
-      <span style="width:8px;height:8px;border-radius:50%;background:#69f0ae;box-shadow:0 0 8px #69f0ae;"></span>
-      <span id="globalOnlineCount">1</span> online
-    </span>
-    <a href="grup.html" style="color:#FFC107;font-size:12px;font-weight:600;text-decoration:none;"><i class="fa-solid fa-users"></i> Masuk Grup</a>
-  </div>
-
-  <div class="menu-grid menu-grid-4 menu-grid-clean" style="display:none!important">
-    <a href="botwa.html" class="menu-item">
-      <i class="fa-brands fa-whatsapp"></i>
-      <span>Sewa Bot</span>
-    </a>
-    <a href="joki.html" class="menu-item">
-      <i class="fa-solid fa-shield-halved"></i>
-      <span>Joki</span>
-    </a>
-    <a href="digital.html" class="menu-item">
-      <i class="fa-solid fa-box"></i>
-      <span>Produk</span>
-    </a>
-    <a href="riwayat.html" class="menu-item">
-      <i class="fa-solid fa-clock-rotate-left"></i>
-      <span>Riwayat</span>
-    </a>
-    
-    <a href="tools-canvas.html" class="menu-item">
-      <i class="fa-solid fa-image"></i>
-      <span>Canvas Tools</span>
-    </a>
-    <a href="music.html" class="menu-item">
-      <i class="fa-solid fa-music"></i>
-      <span>Music</span>
-    </a>
-    <a href="tools.html" class="menu-item">
-      <i class="fa-solid fa-screwdriver-wrench"></i>
-      <span>Tools</span>
-    </a>
-    <a href="game.html" class="menu-item">
-      <i class="fa-solid fa-gamepad"></i>
-      <span>Game</span>
-    </a>
-    <a href="channel.html" class="menu-item">
-      <i class="fa-solid fa-comments"></i>
-      <span>Channel</span>
-    </a>
-  </div>
-  <p style="text-align:center;font-size:11px;color:#555555;margin:4px 12px 12px;">Menu lain (Push, Baca, Tools, Ajukan Fitur, dll) di <b style="color:#111">☰ garis tiga</b> kiri atas. · <a href="ajukan-fitur.html" style="color:#111;font-weight:800;">Ajukan Fitur 🐣</a></p>
-
-  
-  <section class="produk-section" id="tokoMarketSection">
-    <h3>PRODUK TOKO</h3>
-    <p class="subtitle"><a href="keranjang.html" class="theme-link">Keranjang (<span id="cartBadgeTop">0</span>)</a></p>
-    <div class="filter-chips" id="homeFilterChips">
-      <button type="button" class="chip active" data-f="all">Semua</button>
-      <button type="button" class="chip" data-f="apk">apk</button>
-      <button type="button" class="chip" data-f="digital">digital</button>
-      <button type="button" class="chip" data-f="jasa">jasa</button>
-      <button type="button" class="chip" data-f="lainnya">lainnya</button>
-    </div>
-    <div class="produk-grid produk-grid-uniform" id="tokoMarketGrid"></div>
-  </section>
-
-  <div class="info-box">
-    <h4>Website jadi pusat proses order.</h4>
-    
-  </div>
-
-  <div style="padding:0 12px 24px;">
-    <a href="laporan.html" class="btn-laporan"><i class="fa-solid fa-exclamation-circle"></i> Laporan</a>
-  </div>
-
-  <nav class="bottom-nav nav-5">
-    <a href="botwa.html" class="nav-item" data-nav="botwa">
-      <span class="nav-icon-wrap"><i class="fa-brands fa-whatsapp"></i></span>
-      <span>Botwa</span>
-    </a>
-    <a href="joki.html" class="nav-item" data-nav="joki">
-      <span class="nav-icon-wrap"><i class="fa-solid fa-shield-halved"></i></span>
-      <span>Joki Kontak</span>
-    </a>
-    <a href="index.html" class="nav-item active" data-nav="home">
-      <span class="nav-icon-wrap"><i class="fa-solid fa-house"></i></span>
-      <span>Home</span>
-    </a>
-    <a href="riwayat.html" class="nav-item" data-nav="jasweb">
-      <span class="nav-icon-wrap"><i class="fa-solid fa-clock-rotate-left"></i></span>
-      <span>Riwayat</span>
-    </a>
-    <a href="akun.html" class="nav-item" data-nav="akun">
-      <span class="nav-icon-wrap"><i class="fa-solid fa-user"></i></span>
-      <span>Akun</span>
-    </a>
-    <div class="nav-indicator" id="navIndicator"></div>
-  </nav>
-
-  <script src="produk.js"></script>
-  <script src="toko.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-  <script src="global-orders.js"></script>
-  <script src="balance.js"></script>
-  <script src="script.js"></script>
-  <script src="auth.js"></script>
-  <script src="auth-guard.js"></script>
-  <script src="account-widget.js"></script>
-  <script src="nav.js"></script>
-
-  <script src="chat-system.js"></script>
-  <script src="presence.js"></script>
-  <script src="wijayapay.js"></script>
-  <script src="pay-choice.js"></script>
-
-  <script src="ui-enhance.js"></script>
-  <script src="channel.js"></script>
-  <script src="header-bar.js"></script>
-  <script src="nailong-anim.js"></script>
-  <script>
-    async function renderTokoMarket(filterCat) {
-      var grid = document.getElementById('tokoMarketGrid');
-      if (!grid || !window.NailongToko) return;
-      var list = [];
-      try { list = await NailongToko.getPublicProducts(); } catch (e) { list = []; }
-      list = (list || []).slice(0, 22);
-      filterCat = filterCat || 'all';
-      if (filterCat !== 'all') {
-        list = list.filter(function (p) {
-          var c = String(p.category || p.kategori || 'lainnya').toLowerCase();
-          return c.indexOf(filterCat) >= 0 || (filterCat === 'lainnya' && !c);
-        });
-      }
-      function esc(s) {
-        return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-      }
-      if (!list.length) {
-        grid.innerHTML = '<p style="grid-column:1/-1;color:var(--text-muted,#8aa0b8);font-size:13px;padding:8px;">Belum ada produk toko. <a href="index.html" title="Toko nonaktif" class="theme-link">Buka toko &amp; pasang produk</a> biar muncul di sini.</p>';
-        return;
-      }
-      grid.innerHTML = list.map(function (p) {
-        var img = p.img || p.image || p.foto || 'nailong-digital-logo.png';
-        var store = p.storeName || p.tokoNama || p.storeId || 'Toko';
-        var price = p.price != null ? p.price : (p.harga || 0);
-        var name = p.title || p.name || p.nama || 'Produk';
-        return '<a class="produk-card produk-card-uniform" href="produk-toko.html?id=' + encodeURIComponent(p.productId) + '">' +
-          '<div class="produk-thumb-wrap"><img src="' + esc(img) + '" alt="" loading="lazy" onerror="this.src='nd-logo-glass.jpg'"></div>' +
-          '<div class="produk-badge-store">' + esc(store) + '</div>' +
-          '<div class="produk-info">' +
-          '<div class="produk-name">' + esc(name) + '</div>' +
-          '<div class="produk-price">Rp ' + Number(price).toLocaleString('id-ID') + '</div>' +
-          '</div></a>';
-      }).join('');
-      var badge = document.getElementById('cartBadgeTop');
-      if (badge && NailongToko.cartCount) badge.textContent = NailongToko.cartCount();
-    }
-    document.addEventListener('DOMContentLoaded', function(){
-      setTimeout(function(){ renderTokoMarket('all'); }, 600);
-      var chips = document.getElementById('homeFilterChips');
-      if (chips) chips.querySelectorAll('.chip').forEach(function(b){
-        b.onclick = function(){
-          chips.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('active'); });
-          b.classList.add('active');
-          renderTokoMarket(b.getAttribute('data-f') || 'all');
-        };
-      });
-    });
-  </script>
-  <script src="home-profile.js"></script>
-  <script src="protect.js"></script>
 <script>
-document.addEventListener('DOMContentLoaded',function(){
-  var a=document.getElementById('globalOnlineCount');
-  var b=document.getElementById('statOnline');
-  if(a&&b){ b.textContent=a.textContent; setInterval(function(){ b.textContent=a.textContent; },2000); }
-  // hide fallback if homeProfileCard filled
-  var hp=document.getElementById('homeProfileCard');
-  if(hp && hp.children.length){ var f=document.getElementById('syamProfileFallback'); if(f) f.style.display='none'; }
-});
+  /* Bikin partikel emas mengambang */
+  const jumlah = 22;
+  for (let i = 0; i < jumlah; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 8 + 3;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.bottom = '-20px';
+    p.style.animationDuration = (Math.random() * 10 + 8) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    document.body.appendChild(p);
+  }
 </script>
+
 </body>
 </html>
