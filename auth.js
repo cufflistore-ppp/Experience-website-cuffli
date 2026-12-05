@@ -18,9 +18,6 @@
       }
       if (window.VoxyyOrders.initFirebase) window.VoxyyOrders.initFirebase();
       var auth = firebase.auth();
-      try {
-        auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
-      } catch (e) {}
       return auth;
     } catch (e) {
       console.error("[Nailong Auth]", e);
@@ -126,7 +123,10 @@
         });
       }
 
-      // Coba popup dulu (lebih stabil sesinya). Kalau gagal → redirect.
+      // Pastikan persistence LOCAL selesai sebelum OAuth dimulai.
+      auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(function () {
+      // Browser mobile lebih stabil memakai redirect penuh daripada popup.
+      if (isMobile()) { doRedirect(); return; }
       auth
         .signInWithPopup(provider)
         .then(function (result) {
@@ -148,6 +148,7 @@
           }
           reject(err);
         });
+      }).catch(reject);
     });
   }
 
@@ -223,6 +224,7 @@
   async function loginEmail(email, password) {
     var auth = ensureAuth();
     if (!auth) throw new Error('Auth belum siap. Coba lagi.');
+    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
     var cred = await auth.signInWithEmailAndPassword(email, password);
     try { localStorage.setItem('nailong_logged_in', '1'); } catch (e) {}
     return cred.user;
@@ -231,6 +233,7 @@
   async function registerEmail(email, password, displayName) {
     var auth = ensureAuth();
     if (!auth) throw new Error('Auth belum siap. Coba lagi.');
+    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
     var cred = await auth.createUserWithEmailAndPassword(email, password);
     if (displayName && cred.user) {
       try { await cred.user.updateProfile({ displayName: displayName }); } catch (e) {}
@@ -262,6 +265,8 @@
       return waitAuthReady(ensureAuth());
     }
   };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { handleRedirectResult().catch(function () {}); }, { once: true });
+  else handleRedirectResult().catch(function () {});
 })();
 
 /* Auto-join channel saat login */

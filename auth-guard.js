@@ -5,11 +5,11 @@
  */
 (function () {
   var FREE = [
-    'login.html', 'register.html', 'game.html', 'play.html', 'music.html',
-    'baca.html', 'tema.html', 'index.html', 'channel.html', 'donasi.html',
+    'login.html', 'register.html', 'index.html', 'game.html', 'play.html', 'music.html',
+    'baca.html', 'tema.html', 'channel.html', 'donasi.html',
     'leaderboard.html', 'tools.html'
   ];
-  var path = (location.pathname || '').split('/').pop() || 'index.html';
+  var path = (location.pathname || '').split('/').pop() || 'home.html';
   path = path.toLowerCase();
 
   function isFree() {

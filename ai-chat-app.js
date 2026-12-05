@@ -247,7 +247,7 @@
       ].join('\n');
     }
     if (/sewa bot|pairing|joki/.test(t)) {
-      return 'Untuk sewa bot & pairing: buka menu Sewabot. Bayar dulu baru dapat kode pairing. Tambah nomor +Rp 1.000 tanpa matiin bot lama. Joki/push kontak di menu terpisah.';
+      return 'Untuk sewa bot & pairing: buka menu Botwa. Bayar dulu baru dapat kode pairing. Tambah nomor +Rp 1.000 tanpa matiin bot lama. Joki/push kontak di menu terpisah.';
     }
     if (/caption|ide konten|marketing/.test(t)) {
       return 'Oke. Kasih tahu: produknya apa, targetnya siapa, nada (formal/gaul), dan panjang caption. Atau kirim foto produk biar gue sesuaikan captionnya.';
@@ -260,7 +260,7 @@
       'Ringkas pemahaman gue: kamu nanya soal “' + text.slice(0, 160) + '”.\n\n' +
       'Jawaban praktis:\n' +
       '1) Perjelas tujuan akhir (mau info, ide, atau langkah).\n' +
-      '2) Kalau ini soal Nailong Digital: cek menu Sewabot / Tools / Akun.\n' +
+      '2) Kalau ini soal Nailong Digital: cek menu Botwa / Tools / Akun.\n' +
       '3) Kalau butuh analisis foto: lampirkan gambarnya.\n\n';
     if (cfg.id === 'free') {
       base += 'Tips: paket Premium ke atas kuota chat & gambar jauh lebih besar.';
