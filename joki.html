@@ -3,161 +3,220 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Nailong Digital</title>
+  <title>𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <meta name="description" content="Nailong Digital — Botwa, Joki, Produk Digital & Jasweb. Order online, bayar QRIS atau saldo.">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Nailong Digital">
-  <meta property="og:title" content="Nailong Digital | Botwa, Joki & Produk Digital">
-  <meta property="og:description" content="Nailong Digital menyediakan Botwa, Joki, Produk Digital & Jasweb terpercaya. Order online, bayar QRIS atau saldo, cek riwayat pesanan.">
-  <meta property="og:image" content="/og-banner.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Nailong Digital">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Nailong Digital">
-  <meta name="twitter:description" content="Pusat layanan Nailong Digital. Order online, bayar QRIS atau saldo.">
-  <meta name="twitter:image" content="/og-banner.jpg">
+  <meta name="description" content="Joki Kontak Nailong Digital">
   <link rel="icon" href="nd-logo-gold.jpg" type="image/jpeg">
-  <link rel="apple-touch-icon" href="nd-logo-gold.jpg">
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
-<style id="joki-neo-fix">
-.api-form-card, .joki-format-box, .warning-box, #paketList .paket-card {
-  background:#FFF5E0!important;border:2.5px solid #111!important;box-shadow:6px 6px 0 #111!important;color:#111!important;border-radius:16px!important;
-}
-.api-form-card *, .warning-box *, .page-desc, .page-title { color:#111!important; }
-.joki-format-box { background:#111!important; color:#FFD600!important; }
-.joki-format-box * { color:#FFD600!important; }
-</style></head>
+  <style>
+    .joki-page { padding: 12px 14px 110px; max-width: 480px; margin: 0 auto; }
+    .joki-badge { display:inline-block; background:#FFC107; border:2px solid #111; padding:4px 10px; border-radius:8px; font-weight:800; font-size:12px; margin-bottom:8px; }
+    .paket-list { display:flex; flex-direction:column; gap:12px; margin:14px 0; }
+    .paket-card {
+      background:#FFF8E7; border:2.5px solid #111; box-shadow:5px 5px 0 #111;
+      border-radius:14px; padding:14px; color:#111;
+    }
+    .paket-card h4 { margin:0 0 6px; font-size:16px; }
+    .paket-card .price { font-weight:800; font-size:18px; margin:6px 0; }
+    .paket-card .desc { font-size:12px; color:#555; margin-bottom:10px; }
+    .btn-pesan-now {
+      display:block; width:100%; text-align:center; padding:12px;
+      background:#FFC107; border:2.5px solid #111; border-radius:12px;
+      font-weight:800; color:#111; text-decoration:none; box-shadow:3px 3px 0 #111;
+      cursor:pointer; font-size:15px;
+    }
+    .btn-pesan-now:active { transform:translate(2px,2px); box-shadow:1px 1px 0 #111; }
+    .format-section { display:none; margin-top:16px; }
+    .format-section.show { display:block; }
+    .fmt-input {
+      width:100%; padding:10px 12px; border:2px solid #111; border-radius:10px;
+      background:#fff; color:#111; font-size:14px; margin-bottom:10px; box-sizing:border-box;
+    }
+    .fmt-preview {
+      background:#111; color:#FFD600; border-radius:12px; padding:14px;
+      font-family:'Courier New',monospace; font-size:13px; line-height:1.55;
+      white-space:pre-wrap; user-select:none; -webkit-user-select:none;
+      border:2px solid #111; margin:12px 0;
+    }
+    .fmt-hint { font-size:11px; color:#555; margin-bottom:8px; }
+    .btn-lanjut {
+      display:block; width:100%; text-align:center; padding:12px;
+      background:#111; color:#FFD600; border:2.5px solid #111; border-radius:12px;
+      font-weight:800; cursor:pointer; font-size:15px;
+    }
+    .durasi-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .durasi-btn {
+      flex:1; min-width:70px; padding:8px; border:2px solid #111; border-radius:10px;
+      background:#FFF8E7; font-weight:700; cursor:pointer; color:#111;
+    }
+    .durasi-btn.active { background:#FFC107; box-shadow:2px 2px 0 #111; }
+  </style>
+</head>
 <body>
 <header class="header header-logo-only">
-    <div class="brand brand-centered">
+  <div class="brand brand-centered">
     <div class="logo-text-wrap">
       <img src="nd-logo-gold.jpg" alt="ND" class="logo-full">
-      <div class="nd-brand-text">NAILONG<span>DIGITAL</span></div>
+      <div class="nd-brand-text">𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</div>
     </div>
   </div>
-  </header>
-  <!-- Notif (hanya muncul jika ada order real) -->
-  <div class="top-notif" id="topNotif" style="display:none;"></div>
+</header>
 
+<div class="top-notif" id="topNotif" style="display:none;"></div>
 
-  <div class="page-content">
-    <div class="badge">JASA JOKI KONTAK</div>
-    <h2 class="page-title">Paket Joki Kontak.</h2>
-    <p class="page-desc">Pilih satu paket joki di bawah. Format SV otomatis diisi saat order (tidak dobel form edit).</p>
+<div class="joki-page page-content">
+  <div class="joki-badge">JASA JOKI KONTAK</div>
+  <h2 class="page-title" style="margin:0 0 4px;">Paket Joki Kontak</h2>
+  <p class="page-desc" style="margin:0 0 12px;font-size:13px;color:#555;">Pilih paket, lalu isi format. Hanya nama store & nomor WA yang bisa diketik.</p>
 
-    <div class="warning-box">
-      <i class="fa-solid fa-triangle-exclamation"></i>
-      <div class="marquee">
-        <span>KANG JOKI KONTAK DILARANG ORDER JOKI KONTAK DI SINI. JIKA KETAHUAN, TIDAK DILAYANI! &nbsp;&nbsp;&nbsp; KANG JOKI KONTAK DILARANG ORDER JOKI KONTAK DI SINI. JIKA KETAHUAN, TIDAK DILAYANI!</span>
-      </div>
-    </div>
-
-    <!-- Daftar Paket (diisi JS) -->
-    
-    <div class="api-form-card" id="jokiFormatCard">
-      <h3 style="font-size:15px;margin:0 0 10px;color:#111;"><i class="fa-solid fa-file-lines"></i> Preview Format (opsional)</h3>
-      <p style="font-size:12px;color:#555555;margin:0 0 10px;">Isi nama store &amp; nomor SV — format langsung berubah. <b>Tidak bisa disalin/disimpan</b> (proteksi).</p>
-      <label>Nama store</label>
-      <input type="text" id="jkStore" class="form-input" placeholder="Nama store kamu" autocomplete="off">
-      <label style="margin-top:8px;">Nomor joki / SV (bisa lebih dari 1, satu baris satu nomor)</label>
-      <textarea id="jkNums" class="form-input" rows="3" placeholder="62812xxxxxxxx"></textarea>
-      <div class="joki-format-box" id="jkPreview" style="margin-top:12px;">
-        Isi nama store &amp; nomor di atas…
-      </div>
-      <p style="font-size:10px;color:#6b7a90;margin-top:8px;">Wa.me tetap ada. Nama &amp; nomor otomatis diganti saat kamu mengetik.</p>
-    </div>
-
-    <div id="paketList"></div>
+  <div class="warning-box" style="background:#FFF0F0;border:2px solid #111;border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:12px;color:#111;">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    <strong> Kang joki kontak dilarang order.</strong> Jika ketahuan tidak dilayani.
   </div>
 
-  <!-- Form order pindah ke pesan.html / detail.html -->
+  <div class="paket-list" id="paketList">
+    <div class="paket-card" data-hari="1" data-harga="15000">
+      <h4>Joki 1 Hari</h4>
+      <div class="desc">Fresh buyer + view SW + kontak</div>
+      <div class="price">Rp 15.000</div>
+      <button type="button" class="btn-pesan-now" data-hari="1">Pesan Sekarang</button>
+    </div>
+    <div class="paket-card" data-hari="3" data-harga="35000">
+      <h4>Joki 3 Hari</h4>
+      <div class="desc">Fresh buyer + view SW + kontak</div>
+      <div class="price">Rp 35.000</div>
+      <button type="button" class="btn-pesan-now" data-hari="3">Pesan Sekarang</button>
+    </div>
+    <div class="paket-card" data-hari="7" data-harga="70000">
+      <h4>Joki 7 Hari</h4>
+      <div class="desc">Fresh buyer + view SW + kontak</div>
+      <div class="price">Rp 70.000</div>
+      <button type="button" class="btn-pesan-now" data-hari="7">Pesan Sekarang</button>
+    </div>
+  </div>
 
-  <a href="laporan.html" class="floating-laporan"><i class="fa-solid fa-exclamation-circle"></i> Laporan</a>
+  <div class="format-section" id="formatSection">
+    <h3 style="margin:0 0 8px;font-size:16px;">Isi Format Joki</h3>
+    <p class="fmt-hint">Hanya kolom di bawah yang bisa diubah. Format preview tidak bisa disalin.</p>
 
-  <nav class="bottom-nav nav-5">
-    <a href="botwa.html" class="nav-item" data-nav="botwa">
-      <span class="nav-icon-wrap"><i class="fa-brands fa-whatsapp"></i></span>
-      <span>Botwa</span>
-    </a>
-    <a href="joki.html" class="nav-item active" data-nav="joki">
-      <span class="nav-icon-wrap"><i class="fa-solid fa-shield-halved"></i></span>
-      <span>Joki Kontak</span>
-    </a>
-    <a href="index.html" class="nav-item" data-nav="home">
-      <span class="nav-icon-wrap"><i class="fa-solid fa-house"></i></span>
-      <span>Home</span>
-    </a>
-    <a href="jasweb.html" class="nav-item" data-nav="jasweb">
-      <span class="nav-icon-wrap"><i class="fa-solid fa-globe"></i></span>
-      <span>JasWeb</span>
-    </a>
-    <a href="akun.html" class="nav-item" data-nav="akun">
-      <span class="nav-icon-wrap"><i class="fa-solid fa-user"></i></span>
-      <span>Akun</span>
-    </a>
-    <div class="nav-indicator" id="navIndicator"></div>
-  </nav>
+    <label style="font-weight:700;font-size:13px;">Nama Store</label>
+    <input type="text" id="jkStore" class="fmt-input" placeholder="NAMA STORE kamu" autocomplete="off">
 
-  <script src="joki-produk.js"></script>
-  <script src="telegram.js"></script>
+    <label style="font-weight:700;font-size:13px;">Nomor WhatsApp (awali 08 / 62)</label>
+    <input type="tel" id="jkWa" class="fmt-input" placeholder="08xxxxxxxxxx" autocomplete="off">
 
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-  <script src="global-orders.js"></script>
-  <script src="script.js"></script>
-  <script src="auth.js"></script>
-  <script src="auth-guard.js"></script>
-  <script src="account-widget.js"></script>
+    <label style="font-weight:700;font-size:13px;">Durasi</label>
+    <div class="durasi-row" id="durasiRow">
+      <button type="button" class="durasi-btn active" data-d="1 hari">1 hari</button>
+      <button type="button" class="durasi-btn" data-d="3 hari">3 hari</button>
+      <button type="button" class="durasi-btn" data-d="7 hari">7 hari</button>
+    </div>
 
-  <script src="chat-system.js"></script>
-  <script src="presence.js"></script>
-  <script src="wijayapay.js"></script>
-  <script src="pay-choice.js"></script>
+    <div class="fmt-preview" id="jkPreview" aria-readonly="true"></div>
 
-  <script src="ui-enhance.js"></script>
-  <script src="nav.js"></script>
-  <script src="header-bar.js"></script>
-  <script src="nailong-anim.js"></script>
+    <button type="button" class="btn-lanjut" id="btnLanjutBayar">Lanjut ke Pembayaran</button>
+    <button type="button" class="btn-pesan-now" id="btnBackPaket" style="margin-top:8px;background:#fff;">← Kembali pilih paket</button>
+  </div>
+</div>
 
-  <script>
-  (function(){
-    function build(){
-      var store = (document.getElementById('jkStore')||{}).value || 'NAMA STORE';
-      var raw = (document.getElementById('jkNums')||{}).value || '';
-      var nums = raw.split(/[\n,;]+/).map(function(s){return s.replace(/\D/g,'');}).filter(function(s){return s.length>=10;});
-      if (!nums.length) nums = ['628xxxxxxxxxx'];
-      var lines = nums.map(function(n,i){
-        if (n.charAt(0)==='0') n = '62'+n.slice(1);
-        return 'SV ' + (i+1) + ' : https://wa.me/' + n;
-      });
-      var html = '<div style="pointer-events:none;">' +
-        '<b style="color:#111;">JOKI KONTAK</b><br>' +
-        'Store : <b>' + store.replace(/</g,'') + '</b><br>' +
-        lines.join('<br>') +
-        '<br><br><span style="color:#555555;font-size:11px;">Format terlindungi · tidak bisa disalin</span></div>';
-      var box = document.getElementById('jkPreview');
-      if (box) box.innerHTML = html;
-    }
-    document.addEventListener('DOMContentLoaded', function(){
-      var a = document.getElementById('jkStore');
-      var b = document.getElementById('jkNums');
-      if (a) a.addEventListener('input', build);
-      if (b) b.addEventListener('input', build);
-      build();
-      // block copy on format box
-      var box = document.getElementById('jkPreview');
-      if (box) {
-        box.addEventListener('copy', function(e){ e.preventDefault(); });
-        box.addEventListener('cut', function(e){ e.preventDefault(); });
-        box.addEventListener('contextmenu', function(e){ e.preventDefault(); });
-      }
+<nav class="bottom-nav"></nav>
+
+<script src="nav.js"></script>
+<script src="header-bar.js"></script>
+<script>
+(function(){
+  var currentHari = '1 hari';
+  var currentHarga = 15000;
+
+  function buildFormat(){
+    var store = (document.getElementById('jkStore').value || 'NAMA STORE').trim() || 'NAMA STORE';
+    var wa = (document.getElementById('jkWa').value || '').replace(/\D/g,'');
+    if (wa.charAt(0) === '0') wa = '62' + wa.slice(1);
+    if (!wa) wa = '628';
+    var text =
+      '𝚂𝚅 𝙱𝚄𝚈𝙴𝚁 𝙵𝚁𝙴𝚂𝙷 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻 🐣\\n\\n' +
+      '[' + currentHari + ']\\n\\n' +
+      '𝚂𝚅 ; ' + store + '\\n' +
+      'wa.me/' + wa + '\\n\\n' +
+      '#𝙽𝙰𝙼𝙱𝙰𝙷 𝚅𝙸𝙴𝚆 𝚂𝚆 + 𝙺𝙾𝙽𝚃𝙰𝙺 + 𝚂𝙴𝙻𝙻𝙴𝚁 + 𝙱𝚄𝚈𝚈𝙴𝚁 + 𝙳𝙻𝙻 👾🐥';
+    var box = document.getElementById('jkPreview');
+    box.textContent = text;
+  }
+
+  function showFormat(hari, harga){
+    currentHari = hari + ' hari';
+    currentHarga = harga;
+    document.getElementById('paketList').style.display = 'none';
+    document.getElementById('formatSection').classList.add('show');
+    document.querySelectorAll('.durasi-btn').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-d') === currentHari);
     });
-  })();
-  </script>
-  <script src="protect.js"></script>
+    buildFormat();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.btn-pesan-now[data-hari]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var hari = btn.getAttribute('data-hari');
+      var card = btn.closest('.paket-card');
+      var harga = parseInt(card.getAttribute('data-harga') || '15000', 10);
+      showFormat(hari, harga);
+    });
+  });
+
+  document.getElementById('btnBackPaket').onclick = function(){
+    document.getElementById('formatSection').classList.remove('show');
+    document.getElementById('paketList').style.display = 'flex';
+  };
+
+  document.getElementById('jkStore').addEventListener('input', buildFormat);
+  document.getElementById('jkWa').addEventListener('input', buildFormat);
+
+  document.querySelectorAll('.durasi-btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.durasi-btn').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      currentHari = b.getAttribute('data-d');
+      buildFormat();
+    });
+  });
+
+  // block copy
+  var prev = document.getElementById('jkPreview');
+  ['copy','cut','contextmenu','selectstart'].forEach(function(ev){
+    prev.addEventListener(ev, function(e){ e.preventDefault(); });
+  });
+
+  document.getElementById('btnLanjutBayar').onclick = function(){
+    var store = (document.getElementById('jkStore').value || '').trim();
+    var wa = (document.getElementById('jkWa').value || '').replace(/\D/g,'');
+    if (!store || store === 'NAMA STORE') {
+      alert('Isi nama store dulu.');
+      return;
+    }
+    if (wa.length < 10) {
+      alert('Isi nomor WhatsApp yang valid.');
+      return;
+    }
+    if (wa.charAt(0) === '0') wa = '62' + wa.slice(1);
+    var format = document.getElementById('jkPreview').textContent;
+    try {
+      sessionStorage.setItem('nd_joki_order', JSON.stringify({
+        store: store,
+        wa: wa,
+        hari: currentHari,
+        harga: currentHarga,
+        format: format,
+        type: 'joki'
+      }));
+    } catch(e){}
+    location.href = 'pembayaran.html?type=joki&hari=' + encodeURIComponent(currentHari) + '&harga=' + currentHarga;
+  };
+
+  buildFormat();
+})();
+</script>
+<script src="maintenance-guard.js"></script>
 </body>
 </html>

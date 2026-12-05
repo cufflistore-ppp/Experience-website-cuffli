@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Maintenance - 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { margin:0; background:#F5E6C8; }
+  </style>
+</head>
+<body>
+  <div class="nd-maintenance-wrap">
+    <div class="nd-lock-anim"><i class="fa-solid fa-lock"></i></div>
+    <div class="nd-maintenance-title">𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</div>
+    <h2 style="margin:8px 0;color:#111;">Website Sedang Maintenance</h2>
+    <p class="nd-maintenance-sub">
+      Kami sedang melakukan perbaikan / update sistem.
+      Silakan kembali beberapa saat lagi.
+      <br><br>
+      <strong>Founder / Admin</strong> tetap bisa masuk ke panel.
+    </p>
+    <p style="margin-top:24px;font-size:12px;color:#555;font-family:monospace;">v2.0.0</p>
+  </div>
+  <script>
+  (function(){
+    try {
+      var m = localStorage.getItem('nd_maintenance');
+      if (m !== '1' && m !== 'true') {
+        // if not maintenance, go home
+        // location.href = 'index.html';
+      }
+    } catch(e){}
+  })();
+  </script>
+</body>
+</html>

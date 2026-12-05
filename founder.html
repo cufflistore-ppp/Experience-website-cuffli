@@ -76,6 +76,28 @@
         <button class="f-btn" type="button" id="btnBl" style="background:#ffcdd2;text-align:center">Konfirmasi Blacklist</button>
         <p id="blMsg" style="font-weight:800;font-size:12px"></p>
       </div>
+
+      <div class="f-card">
+        <h3><i class="fa-solid fa-screwdriver-wrench"></i> Maintenance Website</h3>
+        <p style="font-size:12px;color:#555;margin:0 0 8px">Jika ON, semua halaman terkunci kecuali Ruangan Founder / Admin. Pengunjung melihat halaman maintenance.</p>
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
+          <button type="button" class="f-btn" id="btnMaintOn" style="background:#ffcdd2;text-align:center;flex:1">ON Maintenance</button>
+          <button type="button" class="f-btn" id="btnMaintOff" style="background:#c8e6c9;text-align:center;flex:1">OFF Maintenance</button>
+        </div>
+        <p id="maintStatus" style="font-weight:800;font-size:13px">Status: —</p>
+        <h3 style="margin-top:14px"><i class="fa-solid fa-credit-card"></i> Payment Gateway</h3>
+        <p style="font-size:12px;color:#555">Isi Server Key / Client Key Midtrans (atau webhook URL). Simpan di Firebase settings.</p>
+        <label style="font-size:12px;font-weight:800">Midtrans Server Key</label>
+        <input id="midServer" placeholder="SB-Mid-server-xxxx">
+        <label style="font-size:12px;font-weight:800">Midtrans Client Key</label>
+        <input id="midClient" placeholder="SB-Mid-client-xxxx">
+        <label style="font-size:12px;font-weight:800">Webhook URL (opsional)</label>
+        <input id="midWebhook" placeholder="https://your-domain/api/midtrans-webhook">
+        <label style="font-size:12px;font-weight:800">Nomor Admin WA (bisa diganti)</label>
+        <input id="adminWa" placeholder="628xxxxxxxxxx">
+        <button class="f-btn" type="button" id="btnSavePay" style="background:#FFD600;text-align:center">Simpan Payment & Nomor</button>
+        <p id="payMsg" style="font-weight:800;font-size:12px"></p>
+      </div>
     </div>
   </div>
   <nav class="bottom-nav nav-5"></nav>
@@ -182,7 +204,47 @@
   };
   document.addEventListener('DOMContentLoaded',function(){
     setTimeout(boot,400);
+    setTimeout(function(){ try{ refreshMaint(); }catch(e){} }, 500);
   });
+
+  function refreshMaint(){
+    var on = false;
+    try { on = localStorage.getItem('nd_maintenance') === '1'; } catch(e){}
+    document.getElementById('maintStatus').textContent = 'Status: ' + (on ? 'ON (terkunci)' : 'OFF (normal)');
+  }
+  document.getElementById('btnMaintOn').onclick = async function(){
+    try { localStorage.setItem('nd_maintenance','1'); } catch(e){}
+    try {
+      if (window.firebase && firebase.database) await firebase.database().ref('settings/maintenance').set(true);
+    } catch(e){}
+    refreshMaint();
+    alert('Maintenance ON. Semua halaman terkunci kecuali founder/admin.');
+  };
+  document.getElementById('btnMaintOff').onclick = async function(){
+    try { localStorage.setItem('nd_maintenance','0'); } catch(e){}
+    try {
+      if (window.firebase && firebase.database) await firebase.database().ref('settings/maintenance').set(false);
+    } catch(e){}
+    refreshMaint();
+    alert('Maintenance OFF. Website normal.');
+  };
+  document.getElementById('btnSavePay').onclick = async function(){
+    var data = {
+      midtransServer: document.getElementById('midServer').value.trim(),
+      midtransClient: document.getElementById('midClient').value.trim(),
+      webhook: document.getElementById('midWebhook').value.trim(),
+      adminWa: document.getElementById('adminWa').value.trim()
+    };
+    try {
+      if (window.firebase && firebase.database) await firebase.database().ref('settings/payment').set(data);
+      localStorage.setItem('nd_payment', JSON.stringify(data));
+      document.getElementById('payMsg').textContent = 'Tersimpan.';
+    } catch(e){
+      document.getElementById('payMsg').textContent = 'Gagal simpan: ' + e.message;
+    }
+  };
+  refreshMaint();
+
   </script>
 </body>
 </html>

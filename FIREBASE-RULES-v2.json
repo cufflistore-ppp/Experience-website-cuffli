@@ -1,0 +1,90 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "settings": {
+      ".read": true,
+      "maintenance": {
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'founder'"
+      },
+      "payment": {
+        ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'founder' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'founder'"
+      }
+    },
+
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'founder' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        ".write": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'founder')",
+        "role": {
+          ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'founder'"
+        }
+      }
+    },
+
+    "orders": {
+      ".read": "auth != null",
+      "$orderId": {
+        ".write": "auth != null",
+        ".validate": "newData.hasChildren(['uid', 'type', 'status', 'createdAt'])"
+      }
+    },
+
+    "stores": {
+      ".read": true,
+      "$storeId": {
+        ".write": "auth != null && (auth.uid === newData.child('ownerUid').val() || root.child('users').child(auth.uid).child('role').val() === 'founder')",
+        "trxCount": {
+          ".write": "auth != null && (auth.uid === data.parent().child('ownerUid').val() || root.child('users').child(auth.uid).child('role').val() === 'founder')"
+        }
+      }
+    },
+
+    "testimoni": {
+      ".read": true,
+      "$id": {
+        ".write": "auth != null"
+      }
+    },
+
+    "rentalAccounts": {
+      ".read": true,
+      "$id": {
+        ".write": "auth != null && (auth.uid === newData.child('ownerUid').val() || root.child('users').child(auth.uid).child('role').val() === 'founder')"
+      }
+    },
+
+    "paidPromoteGroups": {
+      ".read": true,
+      "$id": {
+        ".write": "auth != null"
+      }
+    },
+
+    "applications": {
+      ".read": "auth != null",
+      "$id": {
+        ".write": "auth != null"
+      }
+    },
+
+    "blacklist": {
+      ".read": true,
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'founder'"
+    },
+
+    "presence": {
+      ".read": true,
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+
+    "nd_finance": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'founder'",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'founder'"
+    }
+  }
+}

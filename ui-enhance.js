@@ -47,6 +47,7 @@
 
   
   function ensureIntro() {
+    return; // dimatikan — tidak ada video intro saat masuk website
     try {
       if (sessionStorage.getItem('nd_intro_seen') === '1') return;
       // video full screen only — no logo animation
@@ -125,6 +126,7 @@
     if (document.getElementById('bgVideoWrap')) return;
     var wrap = document.createElement('div');
     wrap.id = 'bgVideoWrap';
+    return; // no video bg
     wrap.className = 'bg-video-wrap';
     wrap.innerHTML =
       '<video id="bgVideo" autoplay muted loop playsinline webkit-playsinline poster="banner.jpg">' +
