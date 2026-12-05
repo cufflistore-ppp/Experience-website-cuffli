@@ -130,7 +130,7 @@ function renderPaketJoki() {
         ${p.fitur.map(f => `<li><span style="color:#FFC107;margin-right:6px;">✓</span> ${f}</li>`).join("")}
       </ul>
       <div class="harga">${formatRp(p.harga)}</div>
-      <a href="detail.html?id=${p.id}" class="btn-pesan" style="display:block;text-align:center;text-decoration:none;">
+      <a href="joki-format.html?id=${p.id}&duration=${encodeURIComponent(p.label.toLowerCase())}" class="btn-pesan" style="display:block;text-align:center;text-decoration:none;">
         Pesan Sekarang
       </a>
     </div>

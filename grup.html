@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Grup - Nailong Digital</title>
+  <title>𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <meta name="description" content="Nailong Digital — Sewabot, Joki, Produk Digital & Jasweb. Order online, bayar QRIS atau saldo.">
+    <meta name="description" content="Nailong Digital — Botwa, Joki, Produk Digital & Jasweb. Order online, bayar QRIS atau saldo.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nailong Digital">
-  <meta property="og:title" content="Nailong Digital | Sewabot, Joki & Produk Digital">
-  <meta property="og:description" content="Nailong Digital menyediakan Sewabot, Joki, Produk Digital & Jasweb terpercaya. Order online, bayar QRIS atau saldo, cek riwayat pesanan.">
+  <meta property="og:title" content="Nailong Digital | Botwa, Joki & Produk Digital">
+  <meta property="og:description" content="Nailong Digital menyediakan Botwa, Joki, Produk Digital & Jasweb terpercaya. Order online, bayar QRIS atau saldo, cek riwayat pesanan.">
   <meta property="og:image" content="/og-banner.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -57,19 +57,21 @@
     .stat-box .num { font-size: 22px; font-weight: 800; color: #FFC107; }
     .stat-box .lbl { font-size: 11px; color:#555555; margin-top: 2px; }
   </style>
+  <link rel="stylesheet" href="nd-theme-overrides.css">
+<link rel="stylesheet" href="nd-maintenance.css">
 </head>
 <body>
   <header class="header header-logo-only">
     <div class="brand brand-centered">
     <div class="logo-text-wrap">
       <img src="nd-logo-gold.jpg" alt="ND" class="logo-full">
-      <div class="nd-brand-text">NAILONG<span>DIGITAL</span></div>
+      <div class="nd-brand-text">𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</div>
     </div>
   </div>
   </header>
 
   <div class="page-content">
-    <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Beranda</a>
+    <a href="home.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Beranda</a>
     <h2 class="page-title"><i class="fa-solid fa-users"></i> Grup Nailong</h2>
     <p class="page-desc">Grup di dalam website — bukan WhatsApp. Join di sini, member bertambah otomatis.</p>
 
@@ -93,6 +95,16 @@
     </button>
     <div id="joinStatus" class="result-box" style="display:none;"></div>
 
+    <section id="paidGroupPanel" style="display:none;background:#fffaf0;border:1px solid #ded4c2;border-radius:16px;padding:14px;margin:14px 0">
+      <h3 style="font-size:15px;margin-bottom:8px">Kelola Grup Paid Promote</h3>
+      <p style="font-size:12px;color:#625d52;margin-bottom:8px">Khusus role Paid Promote. Tambahkan grup promosi yang kamu kelola.</p>
+      <label>Nama grup</label><input id="paidGroupName" class="form-input" maxlength="60" placeholder="Nama grup">
+      <label>Link grup WhatsApp</label><input id="paidGroupLink" class="form-input" type="url" placeholder="https://chat.whatsapp.com/...">
+      <label>Deskripsi</label><textarea id="paidGroupDesc" class="form-input" rows="2" maxlength="250" placeholder="Deskripsi singkat"></textarea>
+      <button id="paidGroupSave" type="button" class="btn-primary full">Tambah grup</button><p id="paidGroupMsg" style="font-size:12px;font-weight:700;margin-top:8px"></p>
+    </section>
+    <div id="paidGroupList"></div>
+
     <h3 style="font-size:14px;color:#FF8F00;margin-bottom:8px;">Anggota Grup</h3>
     <div class="member-list" id="memberList">
       <div class="empty-state"><i class="fa-solid fa-users"></i><p>Belum ada member. Jadi yang pertama!</p></div>
@@ -102,13 +114,13 @@
   <nav class="bottom-nav nav-5">
     <a href="botwa.html" class="nav-item" data-nav="botwa">
       <span class="nav-icon-wrap"><i class="fa-brands fa-whatsapp"></i></span>
-      <span>Sewabot</span>
+      <span>Botwa</span>
     </a>
     <a href="joki.html" class="nav-item" data-nav="joki">
       <span class="nav-icon-wrap"><i class="fa-solid fa-shield-halved"></i></span>
       <span>Joki Kontak</span>
     </a>
-    <a href="index.html" class="nav-item active" data-nav="home">
+    <a href="home.html" class="nav-item active" data-nav="home">
       <span class="nav-icon-wrap"><i class="fa-solid fa-house"></i></span>
       <span>Home</span>
     </a>
@@ -129,6 +141,7 @@
   <script src="global-orders.js"></script>
   <script src="auth.js"></script>
   <script src="auth-guard.js"></script>
+  <script src="roles.js"></script>
   <script src="presence.js"></script>
   <script src="nav.js"></script>
   
@@ -160,5 +173,38 @@
   </script>
   <script src="header-bar.js"></script>
   <script src="nailong-anim.js"></script>
+<script>
+  (function(){
+    function esc(v){return String(v||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+    async function initPaidGroups(){
+      try{
+        if(window.VoxyyOrders)VoxyyOrders.initFirebase();
+        var user=firebase.auth().currentUser;
+        if(!user)return;
+        var prof=await NDRoles.ensureUserProfile(user);
+        var panel=document.getElementById('paidGroupPanel');
+        if(prof.role==='paid_promote'||prof.role==='founder')panel.style.display='block';
+        var ref=firebase.database().ref('nd_paid_groups');
+        ref.on('value',function(s){
+          var v=s.val()||{},arr=Object.keys(v).map(function(k){return v[k]}),host=document.getElementById('paidGroupList');
+          host.innerHTML=arr.length?arr.map(function(g){return '<a class="menu-item" target="_blank" rel="noopener" href="'+esc(g.link)+'"><span class="mi-icon"><i class="fa-solid fa-users"></i></span><span class="mi-text">'+esc(g.name)+'</span><span class="mi-arrow">Buka</span></a>'}).join(''):'<p style="font-size:12px;color:#625d52;margin:10px 0">Belum ada grup promosi.</p>';
+        });
+        var btn=document.getElementById('paidGroupSave');
+        btn.onclick=async function(){
+          if(prof.role!=='paid_promote'&&prof.role!=='founder')return;
+          var name=document.getElementById('paidGroupName').value.trim(),link=document.getElementById('paidGroupLink').value.trim(),desc=document.getElementById('paidGroupDesc').value.trim(),msg=document.getElementById('paidGroupMsg');
+          if(!name||!/^https:\/\/chat\.whatsapp\.com\//i.test(link)){msg.textContent='Isi nama grup dan link undangan WhatsApp yang valid.';return}
+          btn.disabled=true;
+          try{await ref.push({name:name,link:link,desc:desc,ownerUid:user.uid,createdAt:Date.now()});msg.textContent='Grup berhasil ditambahkan.';document.getElementById('paidGroupName').value='';document.getElementById('paidGroupLink').value='';document.getElementById('paidGroupDesc').value=''}
+          catch(e){msg.textContent='Gagal menyimpan. Periksa Firebase Rules.'}
+          finally{btn.disabled=false}
+        };
+      }catch(e){console.warn('Paid promote groups',e)}
+    }
+    document.addEventListener('DOMContentLoaded',function(){setTimeout(initPaidGroups,900)});
+  })();
+</script>
+  <script src="maintenance.js"></script>
+  <script src="nd-polish.js"></script>
 </body>
 </html>

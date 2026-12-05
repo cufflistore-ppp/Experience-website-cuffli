@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Ruangan Kerja Founder - Nailong Digital</title>
+  <title>𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
@@ -22,6 +22,8 @@
     .row-app button{margin:4px 4px 0 0;padding:8px 12px;border:2px solid #111;border-radius:10px;font-weight:800;box-shadow:2px 2px 0 #111;background:#FFD600}
     .row-app button.rej{background:#ffcdd2}
   </style>
+  <link rel="stylesheet" href="nd-theme-overrides.css">
+<link rel="stylesheet" href="nd-maintenance.css">
 </head>
 <body>
   <header class="header header-logo-only">
@@ -33,6 +35,19 @@
   <div class="f-page" id="app">
     <div class="lock" id="lock"><i class="fa-solid fa-lock" style="font-size:40px"></i><p style="font-weight:800">Hanya Role Founder</p></div>
     <div id="panel" style="display:none">
+      <div class="f-card" id="contactControl">
+        <h2><i class="fa-solid fa-headset"></i> Nomor kontak website</h2>
+        <label style="font-size:12px;font-weight:800">Nomor WhatsApp (format 62…)</label>
+        <input id="founderContactNumber" inputmode="numeric" placeholder="628xxxxxxxxxx">
+        <button class="f-btn" id="saveContactNumber" type="button" style="text-align:center;background:#FFD600">Simpan nomor kontak</button>
+        <p id="contactNumberMsg" style="font-size:12px;font-weight:800"></p>
+      </div>
+      <div class="f-card" id="maintenanceControl">
+        <h2><i class="fa-solid fa-screwdriver-wrench"></i> Status website</h2>
+        <p style="font-size:12px;margin:0 0 10px">Saat maintenance aktif, semua halaman publik terkunci. Ruangan Founder dan panel Admin tetap bisa dibuka.</p>
+        <label style="display:flex;align-items:center;gap:10px;font-weight:800"><input id="maintenanceToggle" type="checkbox" style="width:20px;height:20px"> Aktifkan maintenance</label>
+        <p id="maintenanceState" style="font-size:12px;font-weight:800">Memuat status…</p>
+      </div>
       <div class="f-card">
         <h2><i class="fa-solid fa-chart-line"></i> Keuangan otomatis</h2>
         <div class="stat-grid">
@@ -76,28 +91,6 @@
         <button class="f-btn" type="button" id="btnBl" style="background:#ffcdd2;text-align:center">Konfirmasi Blacklist</button>
         <p id="blMsg" style="font-weight:800;font-size:12px"></p>
       </div>
-
-      <div class="f-card">
-        <h3><i class="fa-solid fa-screwdriver-wrench"></i> Maintenance Website</h3>
-        <p style="font-size:12px;color:#555;margin:0 0 8px">Jika ON, semua halaman terkunci kecuali Ruangan Founder / Admin. Pengunjung melihat halaman maintenance.</p>
-        <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
-          <button type="button" class="f-btn" id="btnMaintOn" style="background:#ffcdd2;text-align:center;flex:1">ON Maintenance</button>
-          <button type="button" class="f-btn" id="btnMaintOff" style="background:#c8e6c9;text-align:center;flex:1">OFF Maintenance</button>
-        </div>
-        <p id="maintStatus" style="font-weight:800;font-size:13px">Status: —</p>
-        <h3 style="margin-top:14px"><i class="fa-solid fa-credit-card"></i> Payment Gateway</h3>
-        <p style="font-size:12px;color:#555">Isi Server Key / Client Key Midtrans (atau webhook URL). Simpan di Firebase settings.</p>
-        <label style="font-size:12px;font-weight:800">Midtrans Server Key</label>
-        <input id="midServer" placeholder="SB-Mid-server-xxxx">
-        <label style="font-size:12px;font-weight:800">Midtrans Client Key</label>
-        <input id="midClient" placeholder="SB-Mid-client-xxxx">
-        <label style="font-size:12px;font-weight:800">Webhook URL (opsional)</label>
-        <input id="midWebhook" placeholder="https://your-domain/api/midtrans-webhook">
-        <label style="font-size:12px;font-weight:800">Nomor Admin WA (bisa diganti)</label>
-        <input id="adminWa" placeholder="628xxxxxxxxxx">
-        <button class="f-btn" type="button" id="btnSavePay" style="background:#FFD600;text-align:center">Simpan Payment & Nomor</button>
-        <p id="payMsg" style="font-weight:800;font-size:12px"></p>
-      </div>
     </div>
   </div>
   <nav class="bottom-nav nav-5"></nav>
@@ -109,6 +102,28 @@
   <script src="roles.js"></script>
   <script src="nav.js"></script>
   <script>
+  (function(){
+    function initContactControl(){
+      var input=document.getElementById('founderContactNumber'),btn=document.getElementById('saveContactNumber'),msg=document.getElementById('contactNumberMsg');
+      if(!input||!btn||!window.firebase||!firebase.database)return;
+      var ref=firebase.database().ref('siteConfig/contact/whatsapp');
+      ref.once('value').then(function(s){input.value=s.val()||'6285124697215'});
+      btn.onclick=async function(){var n=input.value.replace(/\D/g,'');if(n.charAt(0)==='0')n='62'+n.slice(1);if(!/^62[0-9]{8,14}$/.test(n)){msg.textContent='Nomor harus format 62… dan valid.';return;}btn.disabled=true;try{await ref.set(n);input.value=n;msg.textContent='Nomor kontak berhasil diperbarui.';}catch(e){msg.textContent='Gagal menyimpan. Periksa Firebase Rules.';}finally{btn.disabled=false;}};
+    }
+    function initMaintenanceControl(){
+      var toggle=document.getElementById('maintenanceToggle'), state=document.getElementById('maintenanceState');
+      if(!toggle||!window.firebase||!firebase.database)return;
+      var ref=firebase.database().ref('siteConfig/maintenance');
+      ref.on('value',function(s){var v=s.val()||{};toggle.checked=!!v.enabled;state.textContent=v.enabled?'Maintenance aktif':'Website online';});
+      toggle.addEventListener('change',async function(){
+        toggle.disabled=true;
+        try{await ref.set({enabled:toggle.checked,updatedAt:Date.now(),updatedBy:(firebase.auth().currentUser||{}).uid||'founder'});}
+        catch(e){toggle.checked=!toggle.checked;state.textContent='Gagal mengubah status: '+(e.message||'periksa rules Firebase');}
+        finally{toggle.disabled=false;}
+      });
+    }
+    document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){initContactControl();initMaintenanceControl()},400)});
+  })();
   function rupiah(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
   function renderApps(el, rows, type){
     if(!rows.length){el.innerHTML='<p style="font-weight:700;font-size:12px">Kosong</p>';return}
@@ -204,47 +219,10 @@
   };
   document.addEventListener('DOMContentLoaded',function(){
     setTimeout(boot,400);
-    setTimeout(function(){ try{ refreshMaint(); }catch(e){} }, 500);
   });
-
-  function refreshMaint(){
-    var on = false;
-    try { on = localStorage.getItem('nd_maintenance') === '1'; } catch(e){}
-    document.getElementById('maintStatus').textContent = 'Status: ' + (on ? 'ON (terkunci)' : 'OFF (normal)');
-  }
-  document.getElementById('btnMaintOn').onclick = async function(){
-    try { localStorage.setItem('nd_maintenance','1'); } catch(e){}
-    try {
-      if (window.firebase && firebase.database) await firebase.database().ref('settings/maintenance').set(true);
-    } catch(e){}
-    refreshMaint();
-    alert('Maintenance ON. Semua halaman terkunci kecuali founder/admin.');
-  };
-  document.getElementById('btnMaintOff').onclick = async function(){
-    try { localStorage.setItem('nd_maintenance','0'); } catch(e){}
-    try {
-      if (window.firebase && firebase.database) await firebase.database().ref('settings/maintenance').set(false);
-    } catch(e){}
-    refreshMaint();
-    alert('Maintenance OFF. Website normal.');
-  };
-  document.getElementById('btnSavePay').onclick = async function(){
-    var data = {
-      midtransServer: document.getElementById('midServer').value.trim(),
-      midtransClient: document.getElementById('midClient').value.trim(),
-      webhook: document.getElementById('midWebhook').value.trim(),
-      adminWa: document.getElementById('adminWa').value.trim()
-    };
-    try {
-      if (window.firebase && firebase.database) await firebase.database().ref('settings/payment').set(data);
-      localStorage.setItem('nd_payment', JSON.stringify(data));
-      document.getElementById('payMsg').textContent = 'Tersimpan.';
-    } catch(e){
-      document.getElementById('payMsg').textContent = 'Gagal simpan: ' + e.message;
-    }
-  };
-  refreshMaint();
-
   </script>
+  <script src="header-bar.js"></script>
+  <script src="maintenance.js"></script>
+  <script src="nd-polish.js"></script>
 </body>
 </html>

@@ -1,245 +1,244 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <!-- Script langsung untuk mendeteksi iframe dan mencegah navigasi dobel -->
-  <script>
-    if (window.self !== window.top) {
-      document.documentElement.classList.add('in-iframe');
-    }
-  </script>
-  <script src="iframe-nav.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Doxy Joki - Pusat Layanan</title>
+  <title>𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta name="description" content="Nailong Digital — Botwa, Joki, Produk Digital & Jasweb. Order online, bayar QRIS atau saldo.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nailong Digital">
+  <meta property="og:title" content="Nailong Digital | Botwa, Joki & Produk Digital">
+  <meta property="og:description" content="Nailong Digital menyediakan Botwa, Joki, Produk Digital & Jasweb terpercaya. Order online, bayar QRIS atau saldo, cek riwayat pesanan.">
+  <meta property="og:image" content="/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nailong Digital">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nailong Digital">
+  <meta name="twitter:description" content="Pusat layanan Nailong Digital. Order online, bayar QRIS atau saldo.">
+  <meta name="twitter:image" content="/og-banner.jpg">
+  <link rel="icon" href="nd-logo-gold.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="nd-logo-gold.jpg">
   <link rel="stylesheet" href="style.css">
-  <style>
-    .header { justify-content: space-between; }
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .music-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(33, 150, 243, 0.12);
-      border: 1px solid rgba(33, 150, 243, 0.3);
-      border-radius: 20px;
-      padding: 4px 8px 4px 6px;
-    }
-    .music-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: linear-gradient(135deg, #1976d2, #0d47a1);
-      color: #fff;
-      font-size: 12px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 8px rgba(25, 118, 210, 0.4);
-    }
-    .music-btn:active { transform: scale(0.92); }
-    .music-label {
-      font-size: 11px;
-      color: #90caf9;
-      font-weight: 600;
-      padding-right: 4px;
-    }
-    .user-chip {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      background: rgba(33, 150, 243, 0.12);
-      border: 1px solid rgba(33, 150, 243, 0.3);
-      border-radius: 20px;
-      padding: 3px 10px 3px 3px;
-      text-decoration: none;
-      color: #fff;
-    }
-    .user-chip.show { display: flex; }
-    .user-chip img {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid #2196f3;
-    }
-    .user-chip span {
-      font-size: 12px;
-      font-weight: 600;
-      max-width: 70px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    /* Menambahkan kursor pointer pada logo agar terlihat bisa diklik */
-    .brand .logo {
-      cursor: pointer;
-      user-select: none;
-    }
-  </style>
+  <script src="theme.js"></script>
+<script src="dev-config.js"></script>
+  <link rel="stylesheet" href="nd-theme-overrides.css">
+<link rel="stylesheet" href="nd-maintenance.css">
 </head>
 <body>
 
-  <audio id="bgMusic" loop preload="auto">
-    <source src="music.m4a" type="audio/mp4">
-  </audio>
-
-  <header class="header">
-    <div class="brand">
-      <!-- Logo di sini sekarang berfungsi untuk shortcut Admin jika diketuk 5x -->
-      <img src="logo.jpg" alt="Doxy Joki" class="logo" id="adminLogoHome" title="Doxy Joki">
-      <div>
-        <h1>Doxy Joki <i class="fa-solid fa-circle-check verified"></i></h1>
-        <p>Pusat Layanan Doxy Joki</p>
-      </div>
+  <header class="header header-logo-only">
+    <div class="brand brand-centered">
+    <div class="logo-text-wrap">
+      <img src="nd-logo-gold.jpg" alt="ND" class="logo-full">
+      <div class="nd-brand-text">𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</div>
     </div>
-    <div class="header-right">
-      <div class="music-controls" id="musicControls">
-        <button type="button" class="music-btn" id="musicToggle" title="Pause / Play lagu">
-          <i class="fa-solid fa-pause" id="musicIcon"></i>
-        </button>
-        <span class="music-label">Lagu</span>
-      </div>
-      <a href="akun.html" class="user-chip" id="userChip">
-        <img src="" alt="" id="userAvatar">
-        <span id="userName"></span>
-      </a>
-    </div>
+  </div>
   </header>
 
-  <div class="banner">
-    <img src="banner.jpg" alt="Selamat Datang di Doxy Joki" class="banner-full">
-  </div>
+  
+<!-- theme toggle removed -->
+<div class="banner" style="overflow:hidden;border-radius:18px;margin:12px"><img src="banner.jpg" alt="Nailong Digital" style="display:block;width:100%;height:auto;object-fit:cover"></div>
   <div class="top-notif" id="topNotif" style="display:none;"></div>
 
-  <div class="menu-grid">
+  <div id="homeProfileCard" style="display:none!important"></div>
+  <div class="syam-profile" id="syamProfileFallback" style="display:none!important">
+    <div class="row">
+      <img class="av" src="nailong.png" alt="" onerror="this.src='nd-logo-gold.jpg'">
+      <div>
+        <div class="hello">Ahlan Wa Sahlan,</div>
+        <div class="name">NAILONG <span style="color:#FFC107">★</span></div>
+        <span class="syam-badge">⚡ MEMBER</span>
+      </div>
+    </div>
+  </div>
+  <div class="syam-stats">
+    <div class="syam-stat">Online Users<b id="statOnline">—</b></div>
+    <div class="syam-stat">Bayar order<b>QRIS</b></div>
+  </div>
+
+  <!-- Saldo & Top Up -->
+  <div class="saldo-card" id="saldoCard" style="display:none!important">
+    <div class="saldo-left">
+      <span class="saldo-label">Saldo Anda</span>
+      <span class="saldo-amount" id="saldoAmount">Rp 0</span>
+    </div>
+    <a href="riwayat.html" class="btn-topup"><i class="fa-solid fa-receipt"></i> Riwayat</a>
+  </div>
+
+  <!-- Menu utama -->
+  
+  <div style="padding:0 12px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+    <span class="online-badge" style="display:inline-flex;align-items:center;gap:6px;background:rgba(0,200,100,0.15);border:1px solid rgba(0,200,100,0.35);color:#69f0ae;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;">
+      <span style="width:8px;height:8px;border-radius:50%;background:#69f0ae;box-shadow:0 0 8px #69f0ae;"></span>
+      <span id="globalOnlineCount">1</span> online
+    </span>
+    <a href="grup.html" style="color:#FFC107;font-size:12px;font-weight:600;text-decoration:none;"><i class="fa-solid fa-users"></i> Masuk Grup</a>
+  </div>
+
+  <div class="menu-grid menu-grid-4 menu-grid-clean">
+    <a href="botwa.html" class="menu-item">
+      <i class="fa-brands fa-whatsapp"></i>
+      <span>Sewa Bot</span>
+    </a>
     <a href="joki.html" class="menu-item">
       <i class="fa-solid fa-shield-halved"></i>
       <span>Joki</span>
     </a>
     <a href="digital.html" class="menu-item">
       <i class="fa-solid fa-box"></i>
-      <span>Produk Digital</span>
+      <span>Produk</span>
     </a>
-    
-    <a href="https://wa.me/6285190843300" class="menu-item" target="_blank">
-      <i class="fa-brands fa-whatsapp"></i>
-      <span>Jasa Post</span>
+    <a href="riwayat.html" class="menu-item">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      <span>Riwayat</span>
     </a>
-
-    <a href="https://wa.me/6285190843300" class="menu-item" target="_blank">
-      <i class="fa-brands fa-whatsapp"></i>
-      <span>Wa Joki</span>
+    <a href="music.html" class="menu-item">
+      <i class="fa-solid fa-music"></i>
+      <span>Music</span>
     </a>
-    <a href="https://wa.me/6285190843300" class="menu-item" target="_blank">
-      <i class="fa-brands fa-whatsapp"></i>
-      <span>Chat Admin</span>
+    <a href="game.html" class="menu-item">
+      <i class="fa-solid fa-gamepad"></i>
+      <span>Game</span>
     </a>
-    <a href="pembayaran.html?paket=Nokos%20WA%20Indonesia&total=5000" class="menu-item">
-      <i class="fa-solid fa-mobile-screen"></i>
-      <span>Nokos WA Indonesia</span>
+    <a href="channel.html" class="menu-item">
+      <i class="fa-solid fa-comments"></i>
+      <span>Channel</span>
     </a>
   </div>
+  <p style="text-align:center;font-size:11px;color:#555555;margin:4px 12px 12px;">Fitur tambahan tersedia melalui menu garis tiga di kanan atas. · <a href="ajukan-fitur.html" style="color:#111;font-weight:800;">Ajukan Fitur 🐣</a></p>
 
-  <section class="produk-section">
-    <h3>PRODUK DIGITAL</h3>
-    <p class="subtitle">Nokos & Jasa Logo. Bayar QRIS, lalu konfirmasi via WhatsApp.</p>
-    <div class="produk-grid" id="produkGrid"></div>
+  
+  <section class="produk-section" id="tokoMarketSection">
+    <h3>PRODUK TOKO</h3>
+    <p class="subtitle">Dari toko member · <a href="buka-toko.html" title="Buka toko" class="theme-link">Buka toko</a> · <a href="keranjang.html" class="theme-link">Keranjang (<span id="cartBadgeTop">0</span>)</a></p>
+    <div class="filter-chips" id="homeFilterChips">
+      <button type="button" class="chip active" data-f="all">Semua</button>
+      <button type="button" class="chip" data-f="apk">apk</button>
+      <button type="button" class="chip" data-f="digital">digital</button>
+      <button type="button" class="chip" data-f="jasa">jasa</button>
+      <button type="button" class="chip" data-f="lainnya">lainnya</button>
+    </div>
+    <div class="produk-grid produk-grid-uniform" id="tokoMarketGrid"></div>
   </section>
 
   <div class="info-box">
     <h4>Website jadi pusat proses order.</h4>
-    <p>Website dipakai untuk menerima order, pembayaran, data customer, antrian, dan status supaya proses tidak tercerai di chat.</p>
+    <p>Order Botwa, Joki & produk digital terpusat. Saldo berkurang otomatis saat order. Riwayat hanya untuk Anda.</p>
   </div>
 
-  <div style="padding:0 12px 24px;">
-    <a href="laporan.html" class="btn-laporan"><i class="fa-solid fa-exclamation-circle"></i> Laporan</a>
-  </div>
 
-  <!-- Navigasi bawah ini akan otomatis disembunyikan via CSS saat berada di dalam iframe index.html -->
-  <nav class="bottom-nav nav-6">
-    <a href="joki.html" class="nav-item"><i class="fa-solid fa-shield-halved"></i><span>Joki</span></a>
-    <a href="digital.html" class="nav-item"><i class="fa-solid fa-box"></i><span>Digital</span></a>
-    <a href="home.html" class="nav-item active"><i class="fa-solid fa-house"></i><span>Home</span></a>
-    <a href="antrian.html" class="nav-item"><i class="fa-solid fa-clock"></i><span>Antrian</span></a>
-    <a href="tentang.html" class="nav-item"><i class="fa-solid fa-circle-info"></i><span>Tentang</span></a>
-    <a href="akun.html" class="nav-item"><i class="fa-solid fa-user"></i><span>Akun</span></a>
+  <nav class="bottom-nav nav-5">
+    <a href="botwa.html" class="nav-item" data-nav="botwa">
+      <span class="nav-icon-wrap"><i class="fa-brands fa-whatsapp"></i></span>
+      <span>Botwa</span>
+    </a>
+    <a href="joki.html" class="nav-item" data-nav="joki">
+      <span class="nav-icon-wrap"><i class="fa-solid fa-shield-halved"></i></span>
+      <span>Joki Kontak</span>
+    </a>
+    <a href="home.html" class="nav-item active" data-nav="home">
+      <span class="nav-icon-wrap"><i class="fa-solid fa-house"></i></span>
+      <span>Home</span>
+    </a>
+    <a href="riwayat.html" class="nav-item" data-nav="jasweb">
+      <span class="nav-icon-wrap"><i class="fa-solid fa-clock-rotate-left"></i></span>
+      <span>Riwayat</span>
+    </a>
+    <a href="akun.html" class="nav-item" data-nav="akun">
+      <span class="nav-icon-wrap"><i class="fa-solid fa-user"></i></span>
+      <span>Akun</span>
+    </a>
+    <div class="nav-indicator" id="navIndicator"></div>
   </nav>
 
   <script src="produk.js"></script>
+  <script src="toko.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="global-orders.js"></script>
+  <script src="balance.js"></script>
   <script src="script.js"></script>
-  <script src="music.js"></script>
+  <script src="auth.js"></script>
+  <script src="auth-guard.js"></script>
+  <script src="account-widget.js"></script>
+  <script src="nav.js"></script>
+
+  <script src="chat-system.js"></script>
+  <script src="presence.js"></script>
+  <script src="wijayapay.js"></script>
+  <script src="pay-choice.js"></script>
+
+  <script src="ui-enhance.js"></script>
+  <script src="channel.js"></script>
+  <script src="header-bar.js"></script>
+  <script src="nailong-anim.js"></script>
   <script>
-    (function () {
-      try {
-        if (window.self === window.top) {
-          if (sessionStorage.getItem("doxy_entered") !== "1") {
-            window.location.replace("index.html");
-            return;
-          }
-        }
-      } catch (e) {}
-
-      function updateUserChip() {
-        try {
-          if (typeof firebase === "undefined" || !firebase.apps.length) return;
-          const user = firebase.auth().currentUser;
-          const chip = document.getElementById("userChip");
-          const avatar = document.getElementById("userAvatar");
-          const name = document.getElementById("userName");
-          if (user && chip) {
-            chip.classList.add("show");
-            if (avatar) avatar.src = user.photoURL || "logo.png";
-            if (name) name.textContent = (user.displayName || "Akun").split(" ")[0];
-          } else if (chip) {
-            chip.classList.remove("show");
-          }
-        } catch (e) {}
+    async function renderTokoMarket(filterCat) {
+      var grid = document.getElementById('tokoMarketGrid');
+      if (!grid || !window.NailongToko) return;
+      var list = [];
+      try { list = await NailongToko.getPublicProducts(); } catch (e) { list = []; }
+      list = (list || []).slice(0, 22);
+      filterCat = filterCat || 'all';
+      if (filterCat !== 'all') {
+        list = list.filter(function (p) {
+          var c = String(p.category || p.kategori || 'lainnya').toLowerCase();
+          return c.indexOf(filterCat) >= 0 || (filterCat === 'lainnya' && !c);
+        });
       }
-
-      document.addEventListener("DOMContentLoaded", function () {
-        setTimeout(updateUserChip, 800);
-        if (typeof firebase !== "undefined") {
-          try {
-            firebase.auth().onAuthStateChanged(updateUserChip);
-          } catch (e) {}
-        }
-
-        // Fungsi Deteksi Ketuk 5x pada Logo di Header Home
-        let tapCount = 0;
-        let tapTimer = null;
-        const adminLogoHome = document.getElementById("adminLogoHome");
-
-        if (adminLogoHome) {
-          adminLogoHome.addEventListener("click", function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-            tapCount++;
-            if (tapTimer) clearTimeout(tapTimer);
-
-            if (tapCount >= 5) {
-              tapCount = 0;
-              // Mengirim pesan ke index.html untuk membuka modal admin
-              window.parent.postMessage({ type: "doxy-admin-open" }, "*");
-            } else {
-              tapTimer = setTimeout(function () {
-                tapCount = 0;
-              }, 700);
-            }
-          });
-        }
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+      }
+      if (!list.length) {
+        grid.innerHTML = '<p style="grid-column:1/-1;color:var(--text-muted,#8aa0b8);font-size:13px;padding:8px;">Belum ada produk toko. <a href="buka-toko.html" title="Buka toko" class="theme-link">Buka toko &amp; pasang produk</a> biar muncul di sini.</p>';
+        return;
+      }
+      grid.innerHTML = list.map(function (p) {
+        var img = p.img || p.image || p.foto || 'nailong-digital-logo.png';
+        var store = p.storeName || p.tokoNama || p.storeId || 'Toko';
+        var price = p.price != null ? p.price : (p.harga || 0);
+        var name = p.title || p.name || p.nama || 'Produk';
+        return '<a class="produk-card produk-card-uniform" href="produk-toko.html?id=' + encodeURIComponent(p.productId) + '">' +
+          '<div class="produk-thumb-wrap"><img src="' + esc(img) + '" alt="" loading="lazy" onerror="this.src=&quot;nailong-digital-logo.png&quot;"></div>' +
+          '<div class="produk-badge-store">' + esc(store) + '</div>' +
+          '<div class="produk-info">' +
+          '<div class="produk-name">' + esc(name) + '</div>' +
+          '<div class="produk-price">Rp ' + Number(price).toLocaleString('id-ID') + '</div>' +
+          '</div></a>';
+      }).join('');
+      var badge = document.getElementById('cartBadgeTop');
+      if (badge && NailongToko.cartCount) badge.textContent = NailongToko.cartCount();
+    }
+    document.addEventListener('DOMContentLoaded', function(){
+      setTimeout(function(){ renderTokoMarket('all'); }, 600);
+      var chips = document.getElementById('homeFilterChips');
+      if (chips) chips.querySelectorAll('.chip').forEach(function(b){
+        b.onclick = function(){
+          chips.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('active'); });
+          b.classList.add('active');
+          renderTokoMarket(b.getAttribute('data-f') || 'all');
+        };
       });
-    })();
+    });
   </script>
+  <script src="home-profile.js"></script>
+  <script src="protect.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var a=document.getElementById('globalOnlineCount');
+  var b=document.getElementById('statOnline');
+  if(a&&b){ b.textContent=a.textContent; setInterval(function(){ b.textContent=a.textContent; },2000); }
+  // hide fallback if homeProfileCard filled
+  var hp=document.getElementById('homeProfileCard');
+  if(hp && hp.children.length){ var f=document.getElementById('syamProfileFallback'); if(f) f.style.display='none'; }
+});
+</script>
+
+
+  <script src="maintenance.js"></script>
+  <script src="nd-polish.js"></script>
 </body>
 </html>

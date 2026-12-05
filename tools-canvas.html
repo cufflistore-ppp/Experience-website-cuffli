@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Canvas Tools - Nailong Digital</title>
+  <title>𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="icon" href="nailong-digital-logo.png" type="image/png">
   <link rel="stylesheet" href="style.css">
@@ -28,13 +28,15 @@
     .tc-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
     .warn { font-size:11px; color:#ffab91; line-height:1.4; margin:8px 0; padding:8px; border-radius:10px; background:rgba(255,80,40,0.08); border:1px solid rgba(255,80,40,0.2); }
   </style>
+  <link rel="stylesheet" href="nd-theme-overrides.css">
+<link rel="stylesheet" href="nd-maintenance.css">
 </head>
 <body>
   <header class="header header-logo-only">
     <div class="brand brand-centered">
     <div class="logo-text-wrap">
       <img src="nd-logo-gold.jpg" alt="ND" class="logo-full">
-      <div class="nd-brand-text">NAILONG<span>DIGITAL</span></div>
+      <div class="nd-brand-text">𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</div>
     </div>
   </div>
   </header>
@@ -72,7 +74,7 @@
   <nav class="bottom-nav nav-5">
     <a href="tools.html" class="nav-item active"><span class="nav-icon-wrap"><i class="fa-solid fa-screwdriver-wrench"></i></span><span>Tools</span></a>
     <a href="game.html" class="nav-item"><span class="nav-icon-wrap"><i class="fa-solid fa-gamepad"></i></span><span>Game</span></a>
-    <a href="index.html" class="nav-item"><span class="nav-icon-wrap"><i class="fa-solid fa-house"></i></span><span>Home</span></a>
+    <a href="home.html" class="nav-item"><span class="nav-icon-wrap"><i class="fa-solid fa-house"></i></span><span>Home</span></a>
     <a href="youtube.html" class="nav-item"><span class="nav-icon-wrap"><i class="fa-brands fa-youtube"></i></span><span>YT</span></a>
     <a href="akun.html" class="nav-item"><span class="nav-icon-wrap"><i class="fa-solid fa-user"></i></span><span>Akun</span></a>
     <div class="nav-indicator" id="navIndicator"></div>
@@ -81,5 +83,9 @@
   <script src="nav.js"></script>
   <script src="ui-enhance.js"></script>
   <script src="tools-canvas-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="maintenance.js"></script>
+  <script src="nd-polish.js"></script>
 </body>
 </html>

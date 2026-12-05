@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>YouTube - Nailong Digital</title>
+  <title>𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="icon" href="nd-logo-gold.jpg" type="image/jpeg">
   <link rel="stylesheet" href="style.css">
@@ -113,11 +113,13 @@
     .yt-loading { text-align: center; padding: 40px 16px; color: #aaa; }
   </style>
 <script src="api-config.js"></script>
+  <link rel="stylesheet" href="nd-theme-overrides.css">
+<link rel="stylesheet" href="nd-maintenance.css">
 </head>
 <body>
   <div class="yt-app">
     <div class="yt-top">
-      <a class="yt-logo" href="index.html">
+      <a class="yt-logo" href="home.html">
         <span class="play"><i class="fa-solid fa-play"></i></span>
         YouTube
       </a>
@@ -127,7 +129,7 @@
           <button type="submit" aria-label="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
         </form>
       </div>
-      <button type="button" class="yt-icon-btn" id="ytMic" aria-label="Home" onclick="location.href='index.html'">
+      <button type="button" class="yt-icon-btn" id="ytMic" aria-label="Home" onclick="location.href='home.html'">
         <i class="fa-solid fa-house"></i>
       </button>
     </div>
@@ -161,7 +163,7 @@
   <nav class="bottom-nav nav-5">
     <a href="baca.html" class="nav-item"><span class="nav-icon-wrap"><i class="fa-solid fa-book"></i></span><span>Baca</span></a>
     <a href="music.html" class="nav-item"><span class="nav-icon-wrap"><i class="fa-solid fa-music"></i></span><span>Music</span></a>
-    <a href="index.html" class="nav-item"><span class="nav-icon-wrap"><i class="fa-solid fa-house"></i></span><span>Home</span></a>
+    <a href="home.html" class="nav-item"><span class="nav-icon-wrap"><i class="fa-solid fa-house"></i></span><span>Home</span></a>
     <a href="youtube.html" class="nav-item active"><span class="nav-icon-wrap"><i class="fa-brands fa-youtube"></i></span><span>YouTube</span></a>
     <a href="tools.html" class="nav-item"><span class="nav-icon-wrap"><i class="fa-solid fa-screwdriver-wrench"></i></span><span>Tools</span></a>
     <div class="nav-indicator" id="navIndicator"></div>
@@ -301,5 +303,9 @@
     search('music');
   })();
   </script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="maintenance.js"></script>
+  <script src="nd-polish.js"></script>
 </body>
 </html>

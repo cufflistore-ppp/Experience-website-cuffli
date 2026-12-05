@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Kirim Testimoni TRX - Nailong Digital</title>
+  <title>𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
@@ -15,12 +15,14 @@
     input,textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:2.5px solid #111;border-radius:12px;box-shadow:3px 3px 0 #111;font-weight:700}
     button{width:100%;margin-top:14px;padding:14px;background:#FFD600;border:2.5px solid #111;box-shadow:5px 5px 0 #111;border-radius:14px;font-weight:900;color:#111}
   </style>
+  <link rel="stylesheet" href="nd-theme-overrides.css">
+<link rel="stylesheet" href="nd-maintenance.css">
 </head>
 <body>
   <header class="header header-logo-only">
     <div class="brand brand-centered"><div class="logo-text-wrap">
       <img src="nd-logo-gold.jpg" class="logo-full" alt="ND">
-      <div class="nd-brand-text">NAILONG<span>DIGITAL</span></div>
+      <div class="nd-brand-text">𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</div>
     </div></div>
   </header>
   <div class="p"><div class="c">
@@ -29,7 +31,7 @@
     <label>Nama toko</label><input id="storeName">
     <label>Produk yang dibeli</label><input id="product" required>
     <label>Nominal (Rp)</label><input id="amount" type="number" required placeholder="50000">
-    <label>URL foto bukti TF</label><input id="tfPhoto" required placeholder="https://...">
+    <label>Upload foto bukti transfer</label><input id="tfFile" type="file" accept="image/*" required><small style="display:block;font-size:11px;margin-top:4px">TRX baru dihitung setelah foto bukti berhasil diunggah.</small>
     <label>Catatan (opsional)</label><textarea id="note" rows="2"></textarea>
     <button type="button" id="send">Kirim ke Testimoni</button>
     <p id="msg" style="font-weight:800;margin-top:10px;color:#111"></p>
@@ -38,6 +40,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
   <script src="global-orders.js"></script>
   <script src="auth.js"></script>
   <script src="roles.js"></script>
@@ -55,7 +58,14 @@
       if (prof.role !== 'partner' && prof.role !== 'paid_promote' && prof.role !== 'founder') {
         msg.textContent = 'Hanya Partner / Paid Promote'; return;
       }
+      var file = document.getElementById('tfFile').files[0];
+      if (!file || !file.type.startsWith('image/')) throw new Error('Upload foto bukti transfer terlebih dahulu.');
+      if (file.size > 5 * 1024 * 1024) throw new Error('Ukuran foto maksimal 5 MB.');
       var amount = Number(document.getElementById('amount').value) || 0;
+      if (!document.getElementById('storeName').value.trim() || !document.getElementById('product').value.trim() || amount <= 0) throw new Error('Lengkapi nama toko, produk, dan nominal.');
+      var proofRef = firebase.storage().ref('nd-testimoni-proofs/' + user.uid + '/' + Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9._-]/g, '_'));
+      await proofRef.put(file);
+      var proofUrl = await proofRef.getDownloadURL();
       var amountStr = 'Rp ' + amount.toLocaleString('id-ID');
       var payload = {
         uid: user.uid,
@@ -65,7 +75,7 @@
         role: prof.role,
         product: document.getElementById('product').value,
         amount: amountStr,
-        tfPhoto: document.getElementById('tfPhoto').value,
+        tfPhoto: proofUrl,
         trxCount: Number(prof.trxCount || 0) + 1,
         note: document.getElementById('note').value,
         source: 'wa_manual'
@@ -83,12 +93,14 @@
           uid: user.uid
         }, user);
       }
-      msg.textContent = 'Berhasil masuk Channel Testimoni!';
+      msg.textContent = 'Bukti berhasil diunggah dan testimoni dikirim!';
       setTimeout(function () { location.href = 'channel.html'; }, 700);
     } catch (e) {
       msg.textContent = e.message || String(e);
     }
   };
   </script>
+  <script src="maintenance.js"></script>
+  <script src="nd-polish.js"></script>
 </body>
 </html>

@@ -1,0 +1,25 @@
+{
+  "rules": {
+    "siteConfig": {
+      "maintenance": {
+        ".read": true,
+        ".write": "auth != null && auth.token.email === 'raffliraffli649@gmail.com'",
+        ".validate": "newData.hasChildren(['enabled','updatedAt']) && newData.child('enabled').isBoolean() && newData.child('updatedAt').isNumber()"
+      },
+      "contact": {
+        "whatsapp": {
+          ".read": true,
+          ".write": "auth != null && auth.token.email === 'raffliraffli649@gmail.com'",
+          ".validate": "newData.isString() && newData.val().matches(/^62[0-9]{8,14}$/)"
+        }
+      }
+    },
+    "nd_paid_groups": {
+      ".read": true,
+      "$groupId": {
+        ".write": "auth != null && (root.child('nd_users').child(auth.uid).child('role').val() === 'paid_promote' || auth.token.email === 'raffliraffli649@gmail.com')",
+        ".validate": "newData.hasChildren(['name','link','ownerUid','createdAt']) && newData.child('name').isString() && newData.child('name').val().length <= 60 && newData.child('link').isString() && newData.child('link').val().matches(/^https:\\/\\/chat\\.whatsapp\\.com\\//) && newData.child('ownerUid').val() === auth.uid && newData.child('createdAt').isNumber()"
+      }
+    }
+  }
+}

@@ -28,7 +28,8 @@
     var idp = (profile && profile.idPublic) || ('ND' + (user.uid || '').slice(-6).toUpperCase());
     var changes = Number((profile && profile.profileChangeCount) || 0);
     var left = Math.max(0, 3 - changes);
-    var canStore = role === 'partner' || role === 'paid_promote' || role === 'founder';
+    var canStore = role === 'partner' || role === 'founder';
+    var isPaidPromote = role === 'paid_promote';
     var isFounder = role === 'founder';
     var canEdit = left > 0;
 
@@ -62,6 +63,9 @@
             ? '<a class="nd-role-btn accent" href="buka-toko.html"><i class="fa-solid fa-store"></i> Kelola Toko Saya</a>' +
               '<a class="nd-role-btn" href="store-settings.html"><i class="fa-solid fa-qrcode"></i> QRIS & Kontak Toko</a>' +
               '<a class="nd-role-btn" href="kirim-testimoni.html"><i class="fa-solid fa-camera"></i> Kirim Testimoni TRX (WA)</a>'
+            : '') +
+          (isPaidPromote
+            ? '<a class="nd-role-btn accent" href="grup.html"><i class="fa-solid fa-users"></i> Area Grup Paid Promote</a>'
             : '') +
           (isFounder
             ? '<a class="nd-role-btn founder" href="founder.html"><i class="fa-solid fa-briefcase"></i> Ruangan Kerja Founder</a>'

@@ -100,9 +100,17 @@
     return null;
   }
 
+  async function roleForCurrentUser() {
+    var id = uid(); if (!id) return 'pengunjung';
+    try { var snap = await db().ref('nd_users/' + id).once('value'); return (snap.val() || {}).role || 'pengunjung'; }
+    catch (e) { return 'pengunjung'; }
+  }
+
   async function createStore(data) {
     var id = uid();
     if (!id) return { ok: false, error: 'Login dulu untuk buka toko' };
+    var role = await roleForCurrentUser();
+    if (role !== 'partner' && role !== 'founder') return { ok: false, error: 'Fitur buka toko hanya tersedia untuk Partner.' };
     var existing = await getMyStore();
     if (existing) return { ok: false, error: 'Kamu sudah punya toko: ' + existing.name, store: existing };
 
@@ -201,6 +209,8 @@
   }
 
   async function addProduct(data) {
+    var role = await roleForCurrentUser();
+    if (role !== 'partner' && role !== 'founder') return { ok: false, error: 'Hanya Partner yang dapat menambahkan produk.' };
     var my = await getMyStore();
     if (!my) return { ok: false, error: 'Buka toko dulu' };
     if (my.status === 'blocked') return { ok: false, error: 'Toko diblokir' };
@@ -213,7 +223,10 @@
       desc: (data.desc || '').trim().slice(0, 500),
       price: Math.max(0, parseInt(data.price, 10) || 0),
       img: data.img || '',
-      stock: parseInt(data.stock, 10) || 99,
+      category: String(data.category || data.kategori || 'digital').toLowerCase(),
+      type: String(data.type || data.category || 'digital').toLowerCase(),
+      rentalDuration: String(data.rentalDuration || '').slice(0, 40),
+      stock: data.stock === undefined || data.stock === null || data.stock === '' ? 99 : Math.max(0, parseInt(data.stock, 10) || 0),
       createdAt: Date.now(),
       status: 'active',
       sold: 0

@@ -57,7 +57,7 @@
     host.innerHTML =
       '<div class="home-profile">' +
         (photo
-          ? '<img class="hp-avatar" src="' + photo.replace(/"/g, '') + '" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML=\\'<div class=hp-avatar ph>' + initial + '</div>\\'">'
+          ? '<img class="hp-avatar" src="' + photo.replace(/"/g, '') + '" alt="" referrerpolicy="no-referrer" loading="lazy">'
           : '<div class="hp-avatar ph">' + initial + '</div>') +
         '<div class="hp-body">' +
           '<div class="hp-name">' + String(name).replace(/</g, '') + '</div>' +
