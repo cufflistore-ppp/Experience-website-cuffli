@@ -1,19 +1,18 @@
-const JOKI_CATALOG_VER = "7";
+const JOKI_CATALOG_VER = "8";
+
+(function(){
+  try {
+    var v = localStorage.getItem("voxyy_paket_ver");
+    if (v !== JOKI_CATALOG_VER) {
+      localStorage.removeItem("voxyy_paket");
+      localStorage.setItem("voxyy_paket_ver", JOKI_CATALOG_VER);
+    }
+  } catch(e) {}
+})();
+
 
 const paketJoki = [
-  {
-    id: 1,
-    label: "15 JAM",
-    badge: "Paling Laris",
-    judul: "Joki 15 Jam",
-    deskripsi: "500p · 15 jam + SW + share all GB",
-    harga: 500,
-    fitur: [
-      "15 jam + SW + share all GB",
-      "Order langsung di web",
-      "Status dapat dipantau"
-    ]
-  },
+  
   {
     id: 2,
     label: "1 HARI",
@@ -161,7 +160,7 @@ function tambahPaket(data) {
     fitur: data.fitur || ["Order langsung di web", "Status dapat dipantau"]
   });
   renderPaketJoki();
-  localStorage.setItem("voxyy_paket", JSON.stringify(paketJoki));
+  localStorage.setItem("voxyy_paket_ver", JOKI_CATALOG_VER); localStorage.setItem("voxyy_paket", JSON.stringify(paketJoki));
 }
 
 function loadPaketFromStorage() {

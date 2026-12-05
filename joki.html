@@ -22,7 +22,14 @@
   <link rel="apple-touch-icon" href="nd-logo-gold.jpg">
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
-</head>
+<style id="joki-neo-fix">
+.api-form-card, .joki-format-box, .warning-box, #paketList .paket-card {
+  background:#FFF5E0!important;border:2.5px solid #111!important;box-shadow:6px 6px 0 #111!important;color:#111!important;border-radius:16px!important;
+}
+.api-form-card *, .warning-box *, .page-desc, .page-title { color:#111!important; }
+.joki-format-box { background:#111!important; color:#FFD600!important; }
+.joki-format-box * { color:#FFD600!important; }
+</style></head>
 <body>
 <header class="header header-logo-only">
     <div class="brand brand-centered">
@@ -39,7 +46,7 @@
   <div class="page-content">
     <div class="badge">JASA JOKI KONTAK</div>
     <h2 class="page-title">Paket Joki Kontak.</h2>
-    <p class="page-desc"></p>
+    <p class="page-desc">Pilih satu paket joki di bawah. Format SV otomatis diisi saat order (tidak dobel form edit).</p>
 
     <div class="warning-box">
       <i class="fa-solid fa-triangle-exclamation"></i>
@@ -51,7 +58,7 @@
     <!-- Daftar Paket (diisi JS) -->
     
     <div class="api-form-card" id="jokiFormatCard">
-      <h3 style="font-size:15px;margin:0 0 10px;color:#FFC107;"><i class="fa-solid fa-file-lines"></i> Preview Format (opsional)</h3>
+      <h3 style="font-size:15px;margin:0 0 10px;color:#111;"><i class="fa-solid fa-file-lines"></i> Preview Format (opsional)</h3>
       <p style="font-size:12px;color:#555555;margin:0 0 10px;">Isi nama store &amp; nomor SV — format langsung berubah. <b>Tidak bisa disalin/disimpan</b> (proteksi).</p>
       <label>Nama store</label>
       <input type="text" id="jkStore" class="form-input" placeholder="Nama store kamu" autocomplete="off">
@@ -128,7 +135,7 @@
         return 'SV ' + (i+1) + ' : https://wa.me/' + n;
       });
       var html = '<div style="pointer-events:none;">' +
-        '<b style="color:#FFC107;">JOKI KONTAK</b><br>' +
+        '<b style="color:#111;">JOKI KONTAK</b><br>' +
         'Store : <b>' + store.replace(/</g,'') + '</b><br>' +
         lines.join('<br>') +
         '<br><br><span style="color:#555555;font-size:11px;">Format terlindungi · tidak bisa disalin</span></div>';

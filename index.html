@@ -37,9 +37,10 @@
 
   
 <!-- theme toggle removed -->
-  <div class="banner">
-    <img src="banner.jpg" alt="Selamat Datang di Nailong Digital" class="banner-full">
+  <div class="banner banner-video">
+    <video class="banner-full" src="welcome-nailong.mp4" autoplay muted loop playsinline poster="banner.jpg"></video>
   </div>
+  <div id="ndBuyTicker" class="nd-buy-ticker" aria-live="polite"><div class="nd-buy-track" id="ndBuyTrack"></div></div>
   <div class="top-notif" id="topNotif" style="display:none;"></div>
 
   <div id="homeProfileCard" style="display:none!important"></div>
@@ -70,14 +71,14 @@
   <!-- Menu utama -->
   
   <div style="padding:0 12px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-    <span class="online-badge" style="display:none!important" style="display:inline-flex;align-items:center;gap:6px;background:rgba(0,200,100,0.15);border:1px solid rgba(0,200,100,0.35);color:#69f0ae;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;">
+    <span class="online-badge" style="display:inline-flex;align-items:center;gap:6px;background:rgba(0,200,100,0.15);border:1px solid rgba(0,200,100,0.35);color:#69f0ae;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;">
       <span style="width:8px;height:8px;border-radius:50%;background:#69f0ae;box-shadow:0 0 8px #69f0ae;"></span>
       <span id="globalOnlineCount">1</span> online
     </span>
     <a href="grup.html" style="color:#FFC107;font-size:12px;font-weight:600;text-decoration:none;"><i class="fa-solid fa-users"></i> Masuk Grup</a>
   </div>
 
-  <div class="menu-grid menu-grid-4 menu-grid-clean" style="display:none!important">
+  <div class="menu-grid menu-grid-4 menu-grid-clean">
     <a href="botwa.html" class="menu-item">
       <i class="fa-brands fa-whatsapp"></i>
       <span>Sewa Bot</span>
@@ -124,7 +125,7 @@
   
   <section class="produk-section" id="tokoMarketSection">
     <h3>PRODUK TOKO</h3>
-    <p class="subtitle"><a href="keranjang.html" class="theme-link">Keranjang (<span id="cartBadgeTop">0</span>)</a></p>
+    <p class="subtitle">Dari toko member · <a href="index.html" title="Toko nonaktif" class="theme-link">Buka toko</a> · <a href="keranjang.html" class="theme-link">Keranjang (<span id="cartBadgeTop">0</span>)</a></p>
     <div class="filter-chips" id="homeFilterChips">
       <button type="button" class="chip active" data-f="all">Semua</button>
       <button type="button" class="chip" data-f="apk">apk</button>
@@ -137,7 +138,7 @@
 
   <div class="info-box">
     <h4>Website jadi pusat proses order.</h4>
-    
+    <p>Order Botwa, Joki & produk digital terpusat. Saldo berkurang otomatis saat order. Riwayat hanya untuk Anda.</p>
   </div>
 
   <div style="padding:0 12px 24px;">
@@ -250,6 +251,37 @@ document.addEventListener('DOMContentLoaded',function(){
   var hp=document.getElementById('homeProfileCard');
   if(hp && hp.children.length){ var f=document.getElementById('syamProfileFallback'); if(f) f.style.display='none'; }
 });
+</script>
+
+<script>
+(function ndBuyTickerInit(){
+  var colors = ['#FFD600','#FF8C00','#69f0ae','#82b1ff','#ff80ab','#b388ff','#ffd54f'];
+  async function load(){
+    var box = document.getElementById('ndBuyTicker');
+    var track = document.getElementById('ndBuyTrack');
+    if(!box||!track) return;
+    var orders = [];
+    try {
+      if (window.VoxyyOrders && VoxyyOrders.getAllOrders) orders = await VoxyyOrders.getAllOrders() || [];
+      else orders = JSON.parse(localStorage.getItem('voxyy_orders')||'[]');
+    } catch(e){}
+    var recent = (orders||[]).filter(function(o){
+      var st = String(o.status||'').toLowerCase();
+      return /paid|sukses|success|done|selesai|proses/.test(st);
+    }).slice(0, 12);
+    if (!recent.length) { box.classList.remove('show'); track.innerHTML=''; return; }
+    function item(o, i){
+      var name = (o.nama||o.userName||o.name||'Buyer').toString().slice(0,12);
+      var pak = (o.paket||o.product||o.judul||'Order').toString().slice(0,18);
+      var bg = colors[i % colors.length];
+      return '<span style="background:'+bg+';padding:4px 12px;border-radius:8px;margin-right:10px;border:2px solid #111">🛒 '+name+' beli '+pak+'</span>';
+    }
+    var html = recent.map(item).join('') + recent.map(item).join('');
+    track.innerHTML = html;
+    box.classList.add('show');
+  }
+  document.addEventListener('DOMContentLoaded', function(){ setTimeout(load, 800); setInterval(load, 20000); });
+})();
 </script>
 </body>
 </html>

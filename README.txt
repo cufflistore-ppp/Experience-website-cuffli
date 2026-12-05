@@ -1,23 +1,85 @@
-ELZKII JOKI — MULTI PAGE STARTER
+========================================
+   NAILONG JOKI
+   Firebase Global + Login Google + Menu Akun
+========================================
 
-Isi ZIP ini:
-- index.html: halaman login (tampilan)
-- register.html: halaman daftar (tampilan)
-- home.html, joki.html, produk.html, order.html, riwayat.html, about.html
-- admin.html: kerangka tampilan panel admin
-- css/style.css dan js/
+MENU BAWAH:
+Joki | Digital | Home | Antrian | Tentang | Akun
 
-CATATAN PENTING
-1. Ini starter multi-halaman, bukan sistem produksi yang sudah tersambung Firebase.
-2. Login/daftar belum aktif sampai Firebase Authentication dihubungkan di js/firebase.js dan js/auth.js.
-3. Jangan publikasikan service-account JSON atau private key di folder website.
-4. Panel admin harus dilindungi backend/Firebase Custom Claims dan Rules. Menyembunyikan halaman dengan JavaScript bukan pengamanan.
-5. Pesanan WhatsApp hanya membuka chat admin; status order, pembayaran, upload produk, dan riwayat otomatis masih perlu backend/database.
-6. Format teks joki dipertahankan sesuai format yang diberikan:
-   SV BUYER FRESH ELZKII😘
+LOGIN AKUN:
+- Hanya Google (Firebase Authentication)
+- Halaman: akun.html
 
-   SV ; NAMA STORE
-   Wa.me/628...
+ANTRIAN & ADMIN GLOBAL:
+- Data order di Firebase Realtime Database
+- Semua HP melihat antrian yang sama
+- Admin ubah status → semua HP ikut berubah (realtime)
 
-   #NAMBAH VIEW SW + KONTAK + BUYER + SELER
-7. Nomor admin pada template: +6282364307699. Pastikan nomor ini benar sebelum dipakai.
+----------------------------------------
+SETUP FIREBASE (GRATIS, 1x ~5 menit)
+----------------------------------------
+
+1. https://console.firebase.google.com → Create project
+
+2. Build → Realtime Database → Create Database
+   → Start in test mode
+
+3. Tab Rules → Publish:
+{
+  "rules": {
+    ".read": true,
+    ".write": true
+  }
+}
+
+4. Build → Authentication → Get started
+   → Sign-in method → Google → Enable → Save
+
+5. Project Settings (gerigi) → Your apps → Web </>
+   → Register app → copy firebaseConfig
+
+6. Buka global-orders.js → tempel ke FIREBASE_CONFIG
+   (apiKey, authDomain, databaseURL, projectId, ...)
+
+7. Authentication → Settings → Authorized domains
+   → Add domain Vercel kamu (contoh: xxx.vercel.app)
+
+8. Upload semua file ke Vercel
+9. Hard refresh di HP
+
+SELESAI.
+
+File penting:
+- global-orders.js  → config Firebase + antrian global
+- auth.js           → login Google
+- akun.html         → halaman akun
+- admin.html        → panel admin (global)
+- antrian.html      → antrian (global)
+========================================
+
+----------------------------------------
+PREVIEW LINK WHATSAPP (Open Graph)
+----------------------------------------
+File og-banner.jpg + meta og:image sudah dipasang.
+Saat link website dibagikan di WA, muncul banner logo Nailong Digital.
+
+Penting: setelah deploy (Vercel), edit SEMUA meta og:image menjadi URL absolut, contoh:
+  <meta property="og:image" content="https://DOMAIN-KAMU.vercel.app/og-banner.jpg">
+Tanpa URL absolut, beberapa app chat tidak menampilkan preview.
+
+----------------------------------------
+WIJAYA PAY (QRIS)
+----------------------------------------
+1. Daftar di https://app.wijayapay.com
+2. Ambil code_merchant + api_key
+3. Ideal: buat serverless function (Vercel API) yang memanggil API Wijaya Pay
+   lalu set window.WijayaPay.setConfig({ proxyUrl: 'https://.../api/wijayapay' })
+4. Atau isi sementara di wijayapay.js (kurang aman di frontend)
+
+----------------------------------------
+ADMIN KELOLA SALDO
+----------------------------------------
+Panel Admin → tab "Saldo User"
+- Tambah / kurangi / set saldo per UID
+- Daftar saldo semua user tersimpan
+
