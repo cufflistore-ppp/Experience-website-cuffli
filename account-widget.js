@@ -169,7 +169,7 @@
         '<a href="akun.html"><span><i class="fa-solid fa-user" style="color:#FFC107;margin-right:8px;"></i>Halaman Akun</span><i class="fa-solid fa-chevron-right"></i></a>';
       if (isAdminEmail(email)) {
         items +=
-          '<a class="admin" href="founder.html"><span><i class="fa-solid fa-user-shield" style="color:#FFC107;margin-right:8px;"></i>Panel Admin</span><i class="fa-solid fa-chevron-right"></i></a>';
+          '<a class="admin" href="admin.html"><span><i class="fa-solid fa-user-shield" style="color:#FFC107;margin-right:8px;"></i>Panel Admin</span><i class="fa-solid fa-chevron-right"></i></a>';
       }
       links.innerHTML = items;
       links.style.display = "flex";

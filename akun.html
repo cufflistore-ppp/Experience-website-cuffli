@@ -243,6 +243,11 @@
     }
 
     .btn-logout {
+      background:#ffcdd2 !important;
+      color:#111 !important;
+      border:2.5px solid #111 !important;
+      box-shadow:4px 4px 0 #111 !important;
+      font-weight:900 !important;
       width: 100%;
       display: flex;
       align-items: center;
@@ -333,7 +338,8 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    #viewLoggedIn, #viewGuest { display: none; }
+    #viewLoggedIn { display: none; }
+    #viewGuest { display: block; }
   
     .login-menu-ui {
       background: rgba(16,24,42,0.75);
@@ -373,7 +379,7 @@
   <header class="header header-logo-only">
     <div class="brand brand-centered">
     <div class="logo-text-wrap">
-      <img src="nd-logo-glass.jpg" alt="ND" class="logo-full">
+      <img src="nd-logo-gold.jpg" alt="ND" class="logo-full">
       <div class="nd-brand-text">NAILONG<span>DIGITAL</span></div>
     </div>
   </div>
@@ -383,7 +389,7 @@
 
   <div class="akun-page">
     <div class="akun-page-title">Akun</div>
-    <div class="akun-page-sub" id="pageSub">Profil, role, negara & agama.</div>
+    <div class="akun-page-sub" id="pageSub">Kelola profil dan akses layanan Nailong Digital.</div>
 
     <!-- ===== GUEST ===== -->
     <div id="viewGuest">
@@ -398,7 +404,7 @@
       </div>
       <div class="login-hint">
         <i class="fa-solid fa-circle-info"></i>
-        Login dulu supaya order & antrian bisa dipantau.
+        Tanpa login, pesanan tidak bisa diproses dan status antrian tidak bisa dipantau.
       </div>
     </div>
 
@@ -515,6 +521,11 @@
           <span class="mi-text">Hubungi Admin</span>
           <span class="mi-arrow"><i class="fa-solid fa-chevron-right"></i></span>
         </a>
+        <a class="menu-item admin" id="menuAdmin" href="admin.html" style="display:none;">
+          <span class="mi-icon"><i class="fa-solid fa-user-shield"></i></span>
+          <span class="mi-text">Panel Admin</span>
+          <span class="mi-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+        </a>
       </div>
 
       <button type="button" class="btn-logout" id="btnLogout">
@@ -574,13 +585,15 @@
     function showGuest() {
       document.getElementById("viewGuest").style.display = "block";
       document.getElementById("viewLoggedIn").style.display = "none";
-      document.getElementById("pageSub").textContent = "Login Google / email — setelah masuk tidak perlu login ulang.";
+      document.getElementById("pageSub").textContent = "Login dulu untuk masuk ke akun. Belum login = belum bisa akses profil.";
+      try { var c = document.getElementById("ndRoleCard"); if (c) c.remove(); } catch(e) {}
+      try { localStorage.removeItem("nailong_logged_in"); } catch(e) {}
     }
 
     function showLoggedIn(user) {
       document.getElementById("viewGuest").style.display = "none";
       document.getElementById("viewLoggedIn").style.display = "block";
-      document.getElementById("pageSub").textContent = "Profil, role, negara & agama.";
+      document.getElementById("pageSub").textContent = "Kelola profil dan akses layanan Nailong Digital.";
 
       const name = user.displayName || "Pengguna";
       const email = user.email || "-";
@@ -601,7 +614,9 @@
 
       // Admin menu only for admin email
       const menuAdmin = document.getElementById("menuAdmin");
-      if (menuAdmin) { menuAdmin.style.display = "none"; }
+      if (menuAdmin) {
+        menuAdmin.style.display = isAdminEmail(email) ? "flex" : "none";
+      }
 
       loadStats();
     }
@@ -656,8 +671,6 @@
     document.getElementById("btnLogout").addEventListener("click", async function () {
       if (!confirm("Keluar dari akun Nailong Digital?")) return;
       try {
-        try{ if(window.NDAuthGuard) NDAuthGuard.clearLogged(); }catch(e){}
-        try{ localStorage.removeItem("nailong_logged_in"); }catch(e){}
         await window.VoxyyAuth.logout();
         showGuest();
       } catch (e) {
@@ -762,6 +775,31 @@
 <script src="locale.js"></script>
   <script src="roles.js"></script>
   <script src="roles-akun.js"></script>
-<script src="asset-protect.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  var b = document.getElementById("btnLogout");
+  if (b && !b._ndSafe) {
+    b._ndSafe = 1;
+    b.addEventListener("click", async function(){
+      try { if (firebase.auth) await firebase.auth().signOut(); } catch(e){}
+      try { localStorage.removeItem("nailong_logged_in"); } catch(e){}
+      var g=document.getElementById("viewGuest"), l=document.getElementById("viewLoggedIn");
+      if(g) g.style.display="block"; if(l) l.style.display="none";
+      var c=document.getElementById("ndRoleCard"); if(c) c.remove();
+    });
+  }
+  // jangan anggap localStorage sebagai login tanpa firebase user
+  setTimeout(function(){
+    try {
+      var u = firebase.auth && firebase.auth().currentUser;
+      if (!u) {
+        var g=document.getElementById("viewGuest"), l=document.getElementById("viewLoggedIn");
+        if(g) g.style.display="block"; if(l) l.style.display="none";
+        localStorage.removeItem("nailong_logged_in");
+      }
+    } catch(e){}
+  }, 900);
+});
+</script>
 </body>
 </html>

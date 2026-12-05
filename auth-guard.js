@@ -1,22 +1,23 @@
 /**
- * Auth guard — login sekali, pindah halaman tanpa login ulang (kecuali logout).
- * FREE: halaman publik (home, login, register, leaderboard, channel, baca, tema, game/play demo).
- * Sisanya wajib login.
+ * Auth guard — login sekali, tidak spam redirect.
+ * Halaman bebas (game, music, baca, tema, login, register): tidak paksa login.
+ * Halaman order (joki, topup, dll): wajib login, tapi hormati session yang sudah ada.
  */
 (function () {
   var FREE = [
-    'login.html', 'register.html', 'index.html',
-    'leaderboard.html', 'channel.html', 'tema.html',
-    'game.html', 'play.html', 'music.html', 'donasi.html', 'tentang.html'
+    'login.html', 'register.html', 'game.html', 'play.html', 'music.html',
+    'baca.html', 'tema.html', 'index.html', 'channel.html', 'donasi.html',
+    'leaderboard.html', 'tools.html'
   ];
   var path = (location.pathname || '').split('/').pop() || 'index.html';
-  path = path.split('?')[0].toLowerCase();
+  path = path.toLowerCase();
 
   function isFree() {
-    if (!path || path === '/' || path === '') return true;
+    if (!path || path === '' || path === '/') return true;
     for (var i = 0; i < FREE.length; i++) {
-      if (path === FREE[i]) return true;
+      if (path === FREE[i] || path.endsWith('/' + FREE[i])) return true;
     }
+    // root domain
     if (path.indexOf('.') < 0) return true;
     return false;
   }
@@ -45,25 +46,10 @@
     } catch (e) {}
   }
 
-  function clearLogged() {
-    try {
-      localStorage.removeItem('nailong_logged_in');
-      sessionStorage.removeItem('nailong_login_gate');
-    } catch (e) {}
-  }
-
-  window.NDAuthGuard = {
-    markLogged: markLogged,
-    clearLogged: clearLogged,
-    isLogged: function () { return !!(loggedFlag() || currentUser()); }
-  };
-
+  // Selalu pantau auth → set flag, jangan paksa logout visual
   function bindAuthWatcher() {
     function onUser(user) {
       if (user) markLogged();
-      else {
-        // jangan clear flag di sini kecuali explicit logout — Firebase restore bisa null sebentar
-      }
     }
     if (window.VoxyyAuth && VoxyyAuth.onAuthChange) {
       VoxyyAuth.onAuthChange(onUser);
@@ -78,40 +64,46 @@
     return false;
   }
 
+  // Halaman bebas: tidak pernah redirect login
   if (isFree()) {
     var tries = 0;
     var t = setInterval(function () {
       tries++;
-      if (bindAuthWatcher() || tries > 24) clearInterval(t);
+      if (bindAuthWatcher() || tries > 20) clearInterval(t);
     }, 250);
-    setTimeout(function () { if (currentUser()) markLogged(); }, 600);
+    // restore flag jika firebase masih punya user
+    setTimeout(function () {
+      if (currentUser()) markLogged();
+    }, 800);
     return;
   }
 
-  // Protected
+  // Halaman terproteksi
   if (loggedFlag() || currentUser()) {
     markLogged();
     bindAuthWatcher();
     return;
   }
 
+  // Tunggu restore Firebase (jangan langsung tendang)
   var waited = 0;
   var iv = setInterval(function () {
-    waited++;
+    waited += 300;
     bindAuthWatcher();
-    if (loggedFlag() || currentUser()) {
+    if (currentUser() || loggedFlag()) {
       markLogged();
       clearInterval(iv);
       return;
     }
-    if (waited >= 16) {
+    if (waited >= 5000) {
       clearInterval(iv);
+      // masih belum — baru arahkan login sekali
       try {
         if (sessionStorage.getItem('nailong_login_gate') === '1') return;
         sessionStorage.setItem('nailong_login_gate', '1');
+        sessionStorage.setItem('nailong_return_after_login', location.href);
       } catch (e) {}
-      var next = encodeURIComponent(path || 'index.html');
-      location.replace('login.html?next=' + next);
+      location.href = 'login.html';
     }
-  }, 250);
+  }, 300);
 })();

@@ -75,7 +75,7 @@
   <header class="header header-logo-only">
     <div class="brand brand-centered">
       <div class="logo-text-wrap">
-        <img src="nd-logo-glass.jpg" alt="ND" class="logo-full">
+        <img src="nd-logo-gold.jpg" alt="ND" class="logo-full">
         <div class="nd-brand-text">NAILONG<span>DIGITAL</span></div>
       </div>
     </div>
@@ -160,24 +160,7 @@
     try {
       var user = null;
       try { user = firebase.auth().currentUser; } catch(e){}
-      if (user) { row.uid = user.uid; row.email = user.email || ''; row.name = user.displayName || row.name || ''; row.userName = user.displayName || ''; }
-
-      var fEl = document.getElementById('afFile');
-      if (fEl && fEl.files && fEl.files[0]) {
-        var f = fEl.files[0];
-        row.fileName = f.name;
-        if (f.size < 900000) {
-          row.fileDataUrl = await new Promise(function(res,rej){
-            var r = new FileReader();
-            r.onload = function(){ res(r.result); };
-            r.onerror = rej;
-            r.readAsDataURL(f);
-          });
-        } else {
-          row.fileNote = 'File terlalu besar untuk preview (>900KB), nama saja tersimpan.';
-        }
-      }
-
+      if (user) { row.uid = user.uid; row.email = user.email || ''; }
       if (typeof firebase !== 'undefined' && firebase.database) {
         await firebase.database().ref('nd_feature_requests/' + row.id).set(row);
       }
@@ -202,7 +185,5 @@
   };
   document.addEventListener('DOMContentLoaded', function(){ setTimeout(loadList, 400); });
   </script>
-<script src="auth-guard.js"></script>
-<script src="asset-protect.js"></script>
 </body>
 </html>
