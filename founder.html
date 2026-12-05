@@ -26,7 +26,7 @@
 <body>
   <header class="header header-logo-only">
     <div class="brand brand-centered"><div class="logo-text-wrap">
-      <img src="nd-logo-glass.jpg" class="logo-full" alt="ND">
+      <img src="nd-logo-gold.jpg" class="logo-full" alt="ND">
       <div class="nd-brand-text">RUANGAN KERJA <span>FOUNDER</span></div>
     </div></div>
   </header>
@@ -51,10 +51,9 @@
         <h3>Menu kerja</h3>
         <a class="f-btn" href="#verPartner"><i class="fa-solid fa-handshake"></i> Verifikasi daftar Partner</a>
         <a class="f-btn" href="#verPaid"><i class="fa-solid fa-bullhorn"></i> Verifikasi daftar Paid Promote</a>
-        <a class="f-btn" href="#blManage"><i class="fa-solid fa-ban"></i> Blacklist 1 klik</a>
-        <a class="f-btn" href="#fiturMasuk"><i class="fa-solid fa-lightbulb"></i> Ajuan Fitur masuk</a>
+        <a class="f-btn" href="#blManage"><i class="fa-solid fa-ban"></i> Kelola Blacklist (nipu/clone)</a>
         <a class="f-btn" href="blacklist.html"><i class="fa-solid fa-eye"></i> Lihat halaman Blacklist publik</a>
-        
+        <a class="f-btn" href="admin.html"><i class="fa-solid fa-list"></i> Panel order lama</a>
         <a class="f-btn" href="buyer-manen.html"><i class="fa-solid fa-pen"></i> Buyer Manen (edit teks)</a>
         <a class="f-btn" href="kontak-partner.html"><i class="fa-solid fa-address-book"></i> Nomor kontak Partner/PP</a>
       </div>
@@ -66,18 +65,19 @@
         <h3>Antrian Paid Promote (pending)</h3>
         <div id="listPaid">Memuat...</div>
       </div>
-            <div class="f-card" id="blManage">
-        <h3>Blacklist (1 klik)</h3>
-        <p style="font-size:12px;font-weight:700;color:#555;margin:0 0 8px">Pilih user Partner / Paid Promote → langsung blacklist. Ident otomatis masuk halaman publik.</p>
-        <div id="blQuickList">Memuat daftar user…</div>
-        <p id="blMsg" style="font-size:12px;font-weight:800;margin-top:8px"></p>
+      <div class="f-card" id="blManage">
+        <h3>Blacklist user</h3>
+        <label style="font-size:12px;font-weight:800">UID user</label>
+        <input id="blUid" placeholder="uid firebase">
+        <label style="font-size:12px;font-weight:800">Penyebab</label>
+        <textarea id="blReason" rows="3" placeholder="Nipu / clone / dll"></textarea>
+        <label style="font-size:12px;font-weight:800">Sebar ident di halaman blacklist?</label>
+        <select id="blSpread"><option value="yes">Ya, sebar ident</option><option value="no">Jangan sebar foto ident</option></select>
+        <button class="f-btn" type="button" id="btnBl" style="background:#ffcdd2;text-align:center">Konfirmasi Blacklist</button>
+        <p id="blMsg" style="font-weight:800;font-size:12px"></p>
       </div>
-      <div class="f-card" id="fiturMasuk">
-        <h3>Ajuan Fitur masuk</h3>
-        <p style="font-size:12px;font-weight:700;color:#555;margin:0 0 8px">Langsung dari halaman Ajukan Fitur (teks / file).</p>
-        <div id="listFitur">Memuat…</div>
-      </div>
-</div>
+    </div>
+  </div>
   <nav class="bottom-nav nav-5"></nav>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -160,8 +160,6 @@
     renderApps(document.getElementById('listPartner'), partners, 'partner');
     renderApps(document.getElementById('listPaid'), paids, 'paid_promote');
     await calcFinance();
-    try{ await loadBlacklistTargets(); }catch(e){}
-    try{ await loadFeatureRequests(); }catch(e){}
   }
   document.getElementById('btnSavePct').onclick=async function(){
     await firebase.database().ref('nd_finance').update({
@@ -172,80 +170,16 @@
     await calcFinance();
     alert('Alokasi disimpan');
   };
-
-  async function loadFeatureRequests(){
-    var el=document.getElementById('listFitur');
-    if(!el) return;
-    el.innerHTML='Memuat…';
-    try{
-      var snap=await firebase.database().ref('nd_feature_requests').limitToLast(40).once('value');
-      var all=snap.val()||{};
-      var rows=Object.keys(all).map(function(k){var r=all[k]||{};r._key=k;return r;})
-        .sort(function(a,b){return (b.at||b.createdAt||0)-(a.at||a.createdAt||0);});
-      if(!rows.length){el.innerHTML='<p style="font-weight:700;font-size:12px;color:#555">Belum ada ajuan.</p>';return;}
-      el.innerHTML=rows.map(function(r){
-        var t=new Date(r.at||r.createdAt||Date.now()).toLocaleString('id-ID');
-        var file=r.fileName?('<div style="font-size:11px;font-weight:700;margin-top:4px">File: '+String(r.fileName)+'</div>'):'';
-        var img=r.fileDataUrl?('<img src="'+r.fileDataUrl+'" style="max-width:100%;margin-top:8px;border:2px solid #111;border-radius:10px">'):'';
-        return '<div style="background:#fff;border:2.5px solid #111;box-shadow:4px 4px 0 #111;border-radius:12px;padding:10px;margin-bottom:8px">'+
-          '<div style="font-weight:900;font-size:13px">'+(r.name||r.userName||'Anonim')+'</div>'+
-          '<div style="font-size:11px;color:#555;font-weight:700">'+t+' · '+(r.email||r.uid||'')+'</div>'+
-          '<div style="font-size:13px;font-weight:700;margin-top:6px;white-space:pre-wrap">'+(r.text||r.message||'-')+'</div>'+
-          file+img+
-        '</div>';
-      }).join('');
-    }catch(e){el.innerHTML='<p style="color:#c00;font-weight:800">Gagal: '+(e.message||e)+'</p>';}
-  }
-
-  async function loadBlacklistTargets(){
-    var el=document.getElementById('blQuickList');
-    if(!el) return;
-    el.innerHTML='Memuat…';
-    try{
-      var snap=await firebase.database().ref('nd_users').once('value');
-      var all=snap.val()||{};
-      var rows=[];
-      Object.keys(all).forEach(function(uid){
-        var u=all[uid]||{};
-        var role=u.role||'pengunjung';
-        if(role==='partner'||role==='paid_promote'||u.blacklisted){
-          rows.push({uid:uid,name:u.name||u.displayName||uid.slice(0,8),role:role,photo:u.photo||'',blacklisted:!!u.blacklisted,storeName:u.storeName||''});
-        }
-      });
-      rows.sort(function(a,b){return (a.blacklisted?1:0)-(b.blacklisted?1:0);});
-      if(!rows.length){el.innerHTML='<p style="font-weight:700;font-size:12px;color:#555">Belum ada Partner / Paid Promote.</p>';return;}
-      el.innerHTML=rows.map(function(r){
-        if(r.blacklisted){
-          return '<div style="display:flex;gap:8px;align-items:center;padding:8px;border:2px solid #111;border-radius:12px;margin-bottom:8px;background:#eee;opacity:.85">'+
-            '<img src="'+(r.photo||'nd-logo-gold.jpg')+'" style="width:40px;height:40px;border-radius:50%;border:2px solid #111;object-fit:cover" onerror="this.src=\'nd-logo-gold.jpg\'">'+
-            '<div style="flex:1;font-weight:800;font-size:12px">'+(r.name)+'<br><span style="color:#555">'+r.role+' · sudah blacklist</span></div></div>';
-        }
-        return '<div style="display:flex;gap:8px;align-items:center;padding:8px;border:2.5px solid #111;box-shadow:3px 3px 0 #111;border-radius:12px;margin-bottom:8px;background:#FFF5E0">'+
-          '<img src="'+(r.photo||'nd-logo-gold.jpg')+'" style="width:40px;height:40px;border-radius:50%;border:2px solid #111;object-fit:cover" onerror="this.src=\'nd-logo-gold.jpg\'">'+
-          '<div style="flex:1;font-weight:800;font-size:12px;color:#111">'+(r.name)+'<br><span style="color:#555">'+r.role+(r.storeName?' · '+r.storeName:'')+'</span></div>'+
-          '<button type="button" class="f-btn bl-one" data-uid="'+r.uid+'" data-name="'+(r.name||'').replace(/"/g,'')+'" style="background:#ffcdd2;padding:8px 10px;margin:0;box-shadow:3px 3px 0 #111">Blacklist</button>'+
-        '</div>';
-      }).join('');
-      el.querySelectorAll('.bl-one').forEach(function(btn){
-        btn.onclick=async function(){
-          var uid=btn.getAttribute('data-uid');
-          var name=btn.getAttribute('data-name')||uid;
-          if(!confirm('Blacklist '+name+' sekarang?\nToko ditutup, produk disembunyikan, ident masuk halaman blacklist.')) return;
-          btn.disabled=true; btn.textContent='…';
-          try{
-            var user=firebase.auth().currentUser;
-            await NDRoles.blacklistUser(uid, 'Blacklist oleh Founder', '', user&&user.uid);
-            document.getElementById('blMsg').textContent='Berhasil blacklist '+name;
-            loadBlacklistTargets();
-          }catch(e){
-            document.getElementById('blMsg').textContent='Gagal: '+(e.message||e);
-            btn.disabled=false; btn.textContent='Blacklist';
-          }
-        };
-      });
-    }catch(e){el.innerHTML='<p style="font-weight:800;color:#c00">Gagal muat: '+(e.message||e)+'</p>';}
-  }
-
+  document.getElementById('btnBl').onclick=async function(){
+    var uid=document.getElementById('blUid').value.trim();
+    var reason=document.getElementById('blReason').value.trim();
+    if(!uid||!reason){document.getElementById('blMsg').textContent='UID & penyebab wajib';return}
+    if(!confirm('Yakin blacklist? Toko ditutup, role jadi pengunjung, produk disembunyikan.'+
+      (document.getElementById('blSpread').value==='yes'?' Ident akan tampil di halaman blacklist.':''))) return;
+    var user=firebase.auth().currentUser;
+    await NDRoles.blacklistUser(uid, reason, '', user&&user.uid);
+    document.getElementById('blMsg').textContent='Berhasil di-blacklist.';
+  };
   document.addEventListener('DOMContentLoaded',function(){
     setTimeout(boot,400);
   });

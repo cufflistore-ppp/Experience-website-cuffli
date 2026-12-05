@@ -56,28 +56,3 @@
     }
   };
 })();
-
-
-/* Force glass dark texture theme */
-(function(){
-  try {
-    document.documentElement.setAttribute('data-theme', 'glass');
-    document.documentElement.setAttribute('data-neo', '0');
-    document.body && document.body.classList.add('nd-glass');
-    document.body && document.body.classList.remove('nd-light');
-  } catch(e) {}
-  // protect images
-  document.addEventListener('DOMContentLoaded', function(){
-    document.querySelectorAll('img[src*="logo"], img[src*="banner"], img[src*="nd-"], video.banner-full, .logo-full, .nd-brand-text').forEach(function(el){
-      el.setAttribute('draggable', 'false');
-      el.addEventListener('contextmenu', function(e){ e.preventDefault(); });
-      el.addEventListener('dragstart', function(e){ e.preventDefault(); });
-    });
-    document.addEventListener('contextmenu', function(e){
-      var t = e.target;
-      if (t && (t.tagName === 'IMG' || t.tagName === 'VIDEO' || (t.closest && t.closest('.logo-text-wrap')))) {
-        e.preventDefault();
-      }
-    }, true);
-  });
-})();

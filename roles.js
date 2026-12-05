@@ -141,7 +141,6 @@
 
   async function blacklistUser(uid, reason, evidence, byUid) {
     if (!db() || !uid) return;
-    reason = reason || "Blacklist oleh Founder";
     var profile = await getProfile(uid);
     var id = 'bl_' + Date.now();
     var row = {
@@ -155,7 +154,7 @@
       idents: (profile && profile.idents) || null,
       ktpUrl: (profile && profile.ktpUrl) || '',
       faceKtpUrl: (profile && profile.faceKtpUrl) || '',
-      reason: reason || 'Blacklist oleh Founder',
+      reason: reason || '',
       evidence: evidence || '',
       byUid: byUid || '',
       createdAt: Date.now()

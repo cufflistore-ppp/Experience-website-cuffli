@@ -59,8 +59,10 @@
         '<a href="channel.html"><i class="fa-solid fa-comments"></i><span>Channel Testimoni</span><em class="side-tag">Live</em></a>' +
         '<a href="leaderboard.html"><i class="fa-solid fa-trophy"></i><span>Leaderboard</span></a>' +
         '<a href="tools.html"><i class="fa-solid fa-screwdriver-wrench"></i><span>Tools</span></a>' +
+        '<a href="baca.html"><i class="fa-solid fa-book-open"></i><span>Baca / Anime</span></a>' +
         '<a href="music.html"><i class="fa-solid fa-music"></i><span>Music</span></a>' +
         '<a href="game.html"><i class="fa-solid fa-gamepad"></i><span>Game</span></a>' +
+        '<a href="youtube.html"><i class="fa-brands fa-youtube"></i><span>YouTube</span></a>' +
         '<a href="tools-canvas.html"><i class="fa-solid fa-image"></i><span>Canvas Tools</span></a>' +
 
         '<div class="side-section">LAYANAN BOT</div>' +
@@ -95,7 +97,14 @@
         drawer.innerHTML =
           '<div class="side-drawer-head"><div><div class="side-title">Panel Admin</div><div class="side-sub">Menu khusus admin</div></div>' +
           '<button type="button" class="side-close" id="sideClose">&times;</button></div>' +
-          '<div class="side-section">MODERASI</div>' +          '<div class="side-section">LAINNYA</div>' +
+          '<div class="side-section">MODERASI</div>' +
+          '<a href="admin.html"><i class="fa-solid fa-list"></i><span>Pesanan Customer</span></a>' +
+          '<a href="admin.html"><i class="fa-solid fa-comment-dots"></i><span>Teks Joki / Push</span></a>' +
+          '<a href="admin.html"><i class="fa-solid fa-store"></i><span>Moderasi Toko</span></a>' +
+          '<a href="admin.html"><i class="fa-solid fa-money-bill-wave"></i><span>Pengeluaran Akun</span></a>' +
+          '<a href="admin.html"><i class="fa-solid fa-inbox"></i><span>Chat Inbox</span></a>' +
+          '<a href="admin.html"><i class="fa-solid fa-broadcast-tower"></i><span>Nomor SW</span></a>' +
+          '<div class="side-section">LAINNYA</div>' +
           '<a href="index.html"><i class="fa-solid fa-house"></i><span>Ke Website User</span></a>' +
           '<div class="side-foot">Hanya menu admin — tidak campur menu user.</div>';
         document.getElementById('sideClose').onclick = closeDrawer;
@@ -112,7 +121,12 @@
             '<div><div class="side-title">Admin Menu</div><div class="side-sub">Khusus panel</div></div>' +
             '<button type="button" class="side-close" id="sideClose">&times;</button>' +
           '</div>' +
-          '<div class="side-section">PANEL</div>' +          '<a href="admin-chat.html"><i class="fa-solid fa-inbox"></i><span>Chat Inbox</span></a>' +
+          '<div class="side-section">PANEL</div>' +
+          '<a href="admin.html"><i class="fa-solid fa-gauge"></i><span>Dashboard Admin</span></a>' +
+          '<a href="admin.html"><i class="fa-solid fa-box"></i><span>Pesanan</span></a>' +
+          '<a href="admin.html"><i class="fa-solid fa-comment-dots"></i><span>Teks Joki</span></a>' +
+          '<a href="admin.html"><i class="fa-solid fa-store"></i><span>Moderasi Toko</span></a>' +
+          '<a href="admin-chat.html"><i class="fa-solid fa-inbox"></i><span>Chat Inbox</span></a>' +
           '<div class="side-section">LAINNYA</div>' +
           '<a href="index.html"><i class="fa-solid fa-house"></i><span>Ke Website</span></a>' +
           '<a href="riwayat.html"><i class="fa-solid fa-clock-rotate-left"></i><span>Riwayat User</span></a>' +

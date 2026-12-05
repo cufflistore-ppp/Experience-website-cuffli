@@ -16,7 +16,7 @@
     var role = (profile && profile.role) || 'pengunjung';
     var label = window.NDRoles ? NDRoles.roleLabel(role) : role;
     var name = (profile && profile.name) || (user && user.displayName) || 'User';
-    var photo = (profile && profile.photo) || (user && user.photoURL) || 'nd-logo-glass.jpg';
+    var photo = (profile && profile.photo) || (user && user.photoURL) || 'nd-logo-gold.jpg';
     var idp = (profile && profile.idPublic) || ('ND' + (user && user.uid || '').slice(-6).toUpperCase());
     var changes = Number((profile && profile.profileChangeCount) || 0);
     var left = Math.max(0, 3 - changes);
@@ -27,7 +27,7 @@
     var card = el(
       '<div id="ndRoleCard" class="nd-role-wrap">' +
         '<div class="nd-stadium-card">' +
-          '<img class="nd-st-avatar" id="ndAvPreview" src="' + photo + '" alt="" onerror="this.src=\'nd-logo-glass.jpg\'">' +
+          '<img class="nd-st-avatar" id="ndAvPreview" src="' + photo + '" alt="" onerror="this.src=\'nd-logo-gold.jpg\'">' +
           '<div class="nd-st-info">' +
             '<div class="nd-st-name" id="ndNameView">' + name + '</div>' +
             '<div class="nd-st-id">ID: ' + idp + '</div>' +
@@ -82,7 +82,7 @@
           var updated = await NDRoles.updateProfile(user.uid, { name: newName, photo: newPhoto });
           msg.textContent = 'Tersimpan. Sisa ganti: ' + Math.max(0, 3 - Number(updated.profileChangeCount || 0)) + '/3';
           document.getElementById('ndNameView').textContent = updated.name || newName;
-          document.getElementById('ndAvPreview').src = updated.photo || newPhoto || 'nd-logo-glass.jpg';
+          document.getElementById('ndAvPreview').src = updated.photo || newPhoto || 'nd-logo-gold.jpg';
           setTimeout(function () { boot(); }, 400);
         } catch (e) {
           msg.textContent = e.message || String(e);
@@ -99,7 +99,7 @@
       if (!user && typeof firebase !== 'undefined' && firebase.auth) user = firebase.auth().currentUser;
     } catch (e) {}
     if (!user) {
-      mount({ role: 'pengunjung', name: 'Tamu', idPublic: 'ND------', photo: 'nd-logo-glass.jpg', profileChangeCount: 0 }, null);
+      mount({ role: 'pengunjung', name: 'Tamu', idPublic: 'ND------', photo: 'nd-logo-gold.jpg', profileChangeCount: 0 }, null);
       return;
     }
     var profile = await NDRoles.ensureUserProfile(user);
