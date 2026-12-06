@@ -1,4 +1,178 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="nd-theme-overrides.css"><link rel="stylesheet" href="nd-maintenance.css"><style>.jf-wrap{max-width:560px;margin:0 auto;padding:18px 14px 110px}.jf-card{background:#fffaf0;border:1px solid #ded4c2;border-radius:20px;padding:18px}.jf-card h1{font-size:20px;margin:0 0 6px}.jf-muted{font-size:13px;color:#625d52;line-height:1.5;margin-bottom:16px}.jf-format{margin-top:14px;padding:16px;border:1px dashed #98896e;border-radius:14px;background:#f7f0e3;font-size:13px;line-height:1.8;user-select:none;-webkit-user-select:none}.jf-submit{display:block;width:100%;padding:14px;margin-top:16px;background:#e4bd39;border:1px solid #171717;border-radius:12px;font-weight:900;color:#171717;text-align:center;text-decoration:none}</style></head><body><header class="header header-logo-only"><div class="brand brand-centered"><div class="logo-text-wrap"><img src="nd-logo-gold.jpg" class="logo-full" alt="ND"><div class="nd-brand-text">𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</div></div></div></header><main class="jf-wrap"><section class="jf-card"><h1><i class="fa-solid fa-file-signature"></i> Lengkapi Format SV</h1><p class="jf-muted">Masukkan nama toko dan nomor WhatsApp. Format akan terisi otomatis sesuai durasi paket yang dipilih.</p><label for="store">Nama store</label><input id="store" class="form-input" maxlength="60" placeholder="Nama toko kamu"><label for="wa">Nomor WhatsApp</label><input id="wa" class="form-input" inputmode="numeric" maxlength="16" placeholder="628xxxxxxxxxx"><div id="preview" class="jf-format" aria-label="Format SV otomatis"></div><a id="continue" class="jf-submit" href="#">Lanjut Pesan <i class="fa-solid fa-arrow-right"></i></a></section></main><nav class="bottom-nav nav-5"></nav><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script><script src="global-orders.js"></script><script src="nav.js"></script><script src="header-bar.js"></script><script>
-(function(){var q=new URLSearchParams(location.search),id=q.get('id')||'',duration=q.get('duration')||'1 hari';var store=document.getElementById('store'),wa=document.getElementById('wa'),preview=document.getElementById('preview'),go=document.getElementById('continue');function esc(v){return String(v||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}function update(){var n=wa.value.replace(/\D/g,'');if(n.charAt(0)==='0')n='62'+n.slice(1);var st=store.value.trim()||'NAMA STORE';preview.innerHTML='<b>𝚂𝚅 𝙱𝚄𝚈𝙴𝚁 𝙵𝚁𝙴𝚂𝙷 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻 🐣</b><br><br>['+esc(duration)+']<br><br>𝚂𝚅 ; '+esc(st)+'<br>wa.me/'+esc(n||'628')+'<br><br>#𝙽𝙰𝙼𝙱𝙰𝙷 𝚅𝙸𝙴𝚆 𝚂𝚆 + 𝙺𝙾𝙽𝚃𝙰𝙺 + 𝚂𝙴𝙻𝙻𝙴𝚁 + 𝙱𝚄𝚈𝚈𝙴𝚁 + 𝙳𝙻𝙻 👾🐥';var valid=store.value.trim().length>0&&n.length>=10;go.style.opacity=valid?'1':'.55';go.href=valid?'pesan.html?id='+encodeURIComponent(id)+'&svStore='+encodeURIComponent(store.value.trim())+'&svWa='+encodeURIComponent(n)+'&svDuration='+encodeURIComponent(duration):'#'}[store,wa].forEach(function(x){x.addEventListener('input',update)});['copy','cut','contextmenu','selectstart'].forEach(function(e){preview.addEventListener(e,function(ev){ev.preventDefault()})});go.addEventListener('click',function(e){if(go.getAttribute('href')==='#'){e.preventDefault();alert('Isi nama store dan nomor WhatsApp yang valid terlebih dahulu.')}});update()})();
-</script><script src="maintenance.js"></script><script src="nd-polish.js"></script></body></html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Isi Format Joki · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
+  <link rel="icon" href="nd-logo-gold.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nd-v2.css">
+  <style>
+    .jf-wrap { padding: 4px 14px 24px; max-width: 720px; margin: 0 auto; }
+    .jf-step { font-size: 13px; font-weight: 800; margin: 6px 0 12px; }
+    .jf-card { background: #FFFDF6; border: 2px solid #111; border-radius: 16px; box-shadow: 3px 3px 0 #111; padding: 14px; margin-bottom: 14px; }
+    .jf-card h3 { font-size: 15px; margin-bottom: 8px; }
+    .jf-card label { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 6px; }
+    .jf-card input, .jf-card select {
+      width: 100%; padding: 12px; font-size: 15px; border: 2px solid #111; border-radius: 12px;
+      background: #fff; color: #111; font-family: inherit;
+    }
+    .jf-hint { font-size: 12px; color: #111; opacity: .75; margin-top: 6px; }
+    .jf-preview {
+      background: #FFFDF6; border: 2px dashed #111; border-radius: 14px; padding: 14px;
+      font-size: 14px; line-height: 1.7; white-space: pre-wrap; word-break: break-word;
+      -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: default;
+    }
+    .jf-lock { font-size: 12px; font-weight: 700; margin-top: 8px; }
+    .jf-price { font-size: 18px; font-weight: 800; }
+    .jf-btn {
+      display: block; width: 100%; text-align: center; padding: 14px; margin-top: 14px;
+      background: #FFD600; color: #111; border: 2px solid #111; border-radius: 14px;
+      box-shadow: 3px 3px 0 #111; font-weight: 800; font-size: 15px; text-decoration: none; cursor: pointer;
+    }
+    .jf-btn[disabled] { opacity: .45; pointer-events: none; }
+    .jf-err { color: #B71C1C; font-size: 13px; font-weight: 700; margin-top: 8px; display: none; }
+    .jf-err.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <header class="header header-logo-only">
+    <div class="brand brand-centered">
+      <div class="logo-text-wrap">
+        <img src="nd-logo-gold.jpg" alt="ND" class="logo-full">
+        <div class="nd-brand-text">𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="jf-wrap">
+    <div class="jf-step">Langkah 2 dari 3 · Isi format joki</div>
+    <h2 class="page-title" style="margin-bottom:6px;">Isi Format Joki</h2>
+    <p style="font-size:14px;margin-bottom:14px;">Cukup isi nama store dan nomor WA. Format di bawah akan berubah otomatis. Bagian lain format tidak bisa diubah atau disalin.</p>
+
+    <div class="jf-card">
+      <h3><i class="fa-solid fa-list-check"></i> Pilih paket</h3>
+      <label for="jfPaket">Durasi / paket</label>
+      <select id="jfPaket"></select>
+      <div class="jf-price" id="jfHarga" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="jf-card">
+      <h3><i class="fa-solid fa-pen"></i> Isi data kamu</h3>
+      <label for="jfStore">Nama store</label>
+      <input type="text" id="jfStore" maxlength="40" placeholder="Contoh: Toko Nailong" autocomplete="off">
+      <label for="jfWa">Nomor WA</label>
+      <input type="tel" id="jfWa" maxlength="20" placeholder="Contoh: 08123456789" inputmode="numeric" autocomplete="off">
+      <div class="jf-hint">Boleh diawali 08 atau 628. Otomatis diubah jadi 628.</div>
+      <div class="jf-err" id="jfErr">Lengkapi nama store dan nomor WA yang benar (minimal 10 angka).</div>
+    </div>
+
+    <div class="jf-card">
+      <h3><i class="fa-solid fa-file-lines"></i> Hasil format</h3>
+      <div class="jf-preview" id="jfPreview" aria-readonly="true"></div>
+      <div class="jf-lock"><i class="fa-solid fa-lock"></i> Format dikunci. Tidak bisa diedit atau disalin.</div>
+    </div>
+
+    <a href="#" class="jf-btn" id="jfNext" aria-disabled="true">Lanjut ke Pesan</a>
+    <a href="joki.html" style="display:block;text-align:center;margin-top:12px;font-weight:700;font-size:14px;">← Kembali ke paket joki</a>
+  </main>
+
+  <script src="joki-produk.js"></script>
+  <script src="nav.js"></script>
+  <script src="header-bar.js"></script>
+  <script>
+    (function () {
+      var BRAND = '𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻';
+      var $ = function (id) { return document.getElementById(id); };
+      var paketSel = $('jfPaket'), storeEl = $('jfStore'), waEl = $('jfWa'),
+          prevEl = $('jfPreview'), errEl = $('jfErr'), nextEl = $('jfNext'), hargaEl = $('jfHarga');
+
+      function durasiText(p) {
+        var l = String(p.label || '').toLowerCase().trim();
+        if (/permanen/.test(l)) return 'permanen';
+        return l || 'joki';
+      }
+      function normWa(raw) {
+        var d = String(raw || '').replace(/\D/g, '');
+        if (d.indexOf('0') === 0) d = '62' + d.slice(1);
+        return d;
+      }
+      function rp(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
+      function selectedPaket() {
+        var list = (typeof paketJoki !== 'undefined') ? paketJoki : [];
+        var id = paketSel.value;
+        return list.filter(function (p) { return String(p.id) === String(id); })[0] || list[0];
+      }
+
+      function fillSelect() {
+        var list = (typeof paketJoki !== 'undefined') ? paketJoki : [];
+        var fromUrl = new URLSearchParams(location.search).get('id');
+        paketSel.innerHTML = list.map(function (p) {
+          return '<option value="' + p.id + '">' + durasiText(p).toUpperCase() + ' · ' + rp(p.harga) + '</option>';
+        }).join('');
+        if (fromUrl) paketSel.value = fromUrl;
+      }
+
+      function render() {
+        var p = selectedPaket();
+        var store = storeEl.value.replace(/\s+/g, ' ').trim();
+        var wa = normWa(waEl.value);
+        hargaEl.textContent = p ? 'Harga: ' + rp(p.harga) : '';
+        var store_txt = store || '𝙽𝙰𝙼𝙰 𝚂𝚃𝙾𝚁𝙴';
+        var wa_txt = wa.length >= 10 ? wa : '628';
+        var text =
+          '𝚂𝚅 𝙱𝚄𝚈𝙴𝚁 𝙵𝚁𝙴𝚂𝙷 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻 🐣\n\n' +
+          '[' + (p ? durasiText(p) : '1 hari') + ']\n\n' +
+          '𝚂𝚅 ; ' + store_txt + '\n' +
+          'wa.me/' + wa_txt + '\n\n' +
+          '#𝙽𝙰𝙼𝙱𝙰𝙷 𝚅𝙸𝙴𝚆 𝚂𝚆 + 𝙺𝙾𝙽𝚃𝙰𝙺 + 𝚂𝙴𝙻𝙻𝙴𝚁 + 𝙱𝚄𝚈𝚈𝙴𝚁 + 𝙳𝙻𝙻 👾🐥';
+        prevEl.textContent = text;
+
+        var ok = store.length >= 2 && wa.length >= 10;
+        errEl.classList.toggle('show', (storeEl.value.length > 0 || waEl.value.length > 0) && !ok);
+        nextEl.setAttribute('aria-disabled', ok ? 'false' : 'true');
+        nextEl.classList.toggle('jf-disabled', !ok);
+        nextEl.style.opacity = ok ? '1' : '.45';
+        nextEl.style.pointerEvents = ok ? 'auto' : 'none';
+        nextEl.dataset.ready = ok ? '1' : '0';
+        nextEl.href = 'pesan.html?id=' + encodeURIComponent(p ? p.id : '');
+        nextEl.dataset.text = text;
+      }
+
+      nextEl.addEventListener('click', function (e) {
+        if (nextEl.dataset.ready !== '1') { e.preventDefault(); return; }
+        try {
+          sessionStorage.setItem('ndJokiFormat', JSON.stringify({
+            paketId: selectedPaket() && selectedPaket().id,
+            store: storeEl.value.trim(),
+            wa: normWa(waEl.value),
+            text: nextEl.dataset.text,
+            at: Date.now()
+          }));
+        } catch (err) {}
+      });
+
+      // Format tidak bisa disalin
+      ['copy', 'cut', 'contextmenu', 'dragstart'].forEach(function (ev) {
+        prevEl.addEventListener(ev, function (e) { e.preventDefault(); });
+      });
+
+      document.addEventListener('DOMContentLoaded', function () {
+        fillSelect();
+        paketSel.addEventListener('change', render);
+        storeEl.addEventListener('input', render);
+        waEl.addEventListener('input', render);
+        render();
+      });
+    })();
+  </script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="global-orders.js"></script>
+<script src="nd-db.js"></script>
+<script src="nd-maintenance.js"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
+  <title>Ruangan Kerja Founder · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
@@ -22,8 +22,7 @@
     .row-app button{margin:4px 4px 0 0;padding:8px 12px;border:2px solid #111;border-radius:10px;font-weight:800;box-shadow:2px 2px 0 #111;background:#FFD600}
     .row-app button.rej{background:#ffcdd2}
   </style>
-  <link rel="stylesheet" href="nd-theme-overrides.css">
-<link rel="stylesheet" href="nd-maintenance.css">
+  <link rel="stylesheet" href="nd-v2.css">
 </head>
 <body>
   <header class="header header-logo-only">
@@ -35,19 +34,6 @@
   <div class="f-page" id="app">
     <div class="lock" id="lock"><i class="fa-solid fa-lock" style="font-size:40px"></i><p style="font-weight:800">Hanya Role Founder</p></div>
     <div id="panel" style="display:none">
-      <div class="f-card" id="contactControl">
-        <h2><i class="fa-solid fa-headset"></i> Nomor kontak website</h2>
-        <label style="font-size:12px;font-weight:800">Nomor WhatsApp (format 62…)</label>
-        <input id="founderContactNumber" inputmode="numeric" placeholder="628xxxxxxxxxx">
-        <button class="f-btn" id="saveContactNumber" type="button" style="text-align:center;background:#FFD600">Simpan nomor kontak</button>
-        <p id="contactNumberMsg" style="font-size:12px;font-weight:800"></p>
-      </div>
-      <div class="f-card" id="maintenanceControl">
-        <h2><i class="fa-solid fa-screwdriver-wrench"></i> Status website</h2>
-        <p style="font-size:12px;margin:0 0 10px">Saat maintenance aktif, semua halaman publik terkunci. Ruangan Founder dan panel Admin tetap bisa dibuka.</p>
-        <label style="display:flex;align-items:center;gap:10px;font-weight:800"><input id="maintenanceToggle" type="checkbox" style="width:20px;height:20px"> Aktifkan maintenance</label>
-        <p id="maintenanceState" style="font-size:12px;font-weight:800">Memuat status…</p>
-      </div>
       <div class="f-card">
         <h2><i class="fa-solid fa-chart-line"></i> Keuangan otomatis</h2>
         <div class="stat-grid">
@@ -71,6 +57,33 @@
         <a class="f-btn" href="admin.html"><i class="fa-solid fa-list"></i> Panel order lama</a>
         <a class="f-btn" href="buyer-manen.html"><i class="fa-solid fa-pen"></i> Buyer Manen (edit teks)</a>
         <a class="f-btn" href="kontak-partner.html"><i class="fa-solid fa-address-book"></i> Nomor kontak Partner/PP</a>
+      </div>
+      <div class="f-card" id="ndMaintCard">
+        <h3><i class="fa-solid fa-wrench"></i> Mode maintenance</h3>
+        <p style="font-size:12px;margin-bottom:8px;">Kalau aktif, semua halaman dialihkan ke halaman perbaikan. Hanya Ruangan Founder yang tetap bisa dibuka.</p>
+        <label style="display:flex;align-items:center;gap:8px;font-weight:800;"><input type="checkbox" id="mtOn" style="width:auto;"> Maintenance AKTIF</label>
+        <label style="font-size:11px;font-weight:800">Pesan untuk pengunjung</label>
+        <textarea id="mtPesan" rows="2" placeholder="Kami sedang perbaikan, mohon tunggu sebentar."></textarea>
+        <button class="f-btn" type="button" id="btnMt" style="text-align:center;background:#FFD600">Simpan maintenance</button>
+        <p id="mtMsg" style="font-weight:800;font-size:12px"></p>
+      </div>
+      <div class="f-card" id="ndKontakCard">
+        <h3><i class="fa-brands fa-whatsapp"></i> Nomor WA founder</h3>
+        <p style="font-size:12px;margin-bottom:8px;">Dipakai di halaman Hubungi Kami dan tombol Sewa. Isi dengan format 628xxxx.</p>
+        <input id="kontakWa" placeholder="628xxxxxxxxxx" inputmode="numeric">
+        <button class="f-btn" type="button" id="btnKontak" style="text-align:center;background:#FFD600">Simpan nomor</button>
+        <p id="kontakMsg" style="font-weight:800;font-size:12px"></p>
+      </div>
+      <div class="f-card" id="ndAccCard">
+        <h3><i class="fa-solid fa-circle-check"></i> ACC pesanan</h3>
+        <p style="font-size:12px;margin-bottom:8px;">Pesanan yang belum di-ACC. Setelah di-ACC, pesanan diteruskan ke proses.</p>
+        <div id="listAcc">Memuat...</div>
+      </div>
+      <div class="f-card" id="ndMidtransCard">
+        <h3><i class="fa-solid fa-credit-card"></i> Pembayaran Midtrans</h3>
+        <p style="font-size:12px;margin-bottom:6px;">Pasang URL ini di dashboard Midtrans (Settings → Configuration → Payment Notification URL):</p>
+        <div class="f-code" id="mtWebhook" style="word-break:break-all;font-weight:800;padding:10px;border:2px solid #111;border-radius:10px;background:#fff;"></div>
+        <p style="font-size:12px;margin-top:8px;">Kunci server Midtrans <b>jangan</b> ditaruh di website. Isi di Vercel → Environment Variables: <b>MIDTRANS_SERVER_KEY</b>, <b>FIREBASE_DB_SECRET</b>.</p>
       </div>
       <div class="f-card" id="verPartner">
         <h3>Antrian Partner (pending)</h3>
@@ -102,28 +115,6 @@
   <script src="roles.js"></script>
   <script src="nav.js"></script>
   <script>
-  (function(){
-    function initContactControl(){
-      var input=document.getElementById('founderContactNumber'),btn=document.getElementById('saveContactNumber'),msg=document.getElementById('contactNumberMsg');
-      if(!input||!btn||!window.firebase||!firebase.database)return;
-      var ref=firebase.database().ref('siteConfig/contact/whatsapp');
-      ref.once('value').then(function(s){input.value=s.val()||'6285124697215'});
-      btn.onclick=async function(){var n=input.value.replace(/\D/g,'');if(n.charAt(0)==='0')n='62'+n.slice(1);if(!/^62[0-9]{8,14}$/.test(n)){msg.textContent='Nomor harus format 62… dan valid.';return;}btn.disabled=true;try{await ref.set(n);input.value=n;msg.textContent='Nomor kontak berhasil diperbarui.';}catch(e){msg.textContent='Gagal menyimpan. Periksa Firebase Rules.';}finally{btn.disabled=false;}};
-    }
-    function initMaintenanceControl(){
-      var toggle=document.getElementById('maintenanceToggle'), state=document.getElementById('maintenanceState');
-      if(!toggle||!window.firebase||!firebase.database)return;
-      var ref=firebase.database().ref('siteConfig/maintenance');
-      ref.on('value',function(s){var v=s.val()||{};toggle.checked=!!v.enabled;state.textContent=v.enabled?'Maintenance aktif':'Website online';});
-      toggle.addEventListener('change',async function(){
-        toggle.disabled=true;
-        try{await ref.set({enabled:toggle.checked,updatedAt:Date.now(),updatedBy:(firebase.auth().currentUser||{}).uid||'founder'});}
-        catch(e){toggle.checked=!toggle.checked;state.textContent='Gagal mengubah status: '+(e.message||'periksa rules Firebase');}
-        finally{toggle.disabled=false;}
-      });
-    }
-    document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){initContactControl();initMaintenanceControl()},400)});
-  })();
   function rupiah(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
   function renderApps(el, rows, type){
     if(!rows.length){el.innerHTML='<p style="font-weight:700;font-size:12px">Kosong</p>';return}
@@ -197,7 +188,51 @@
     renderApps(document.getElementById('listPartner'), partners, 'partner');
     renderApps(document.getElementById('listPaid'), paids, 'paid_promote');
     await calcFinance();
+    try{ await loadMaint(); await loadKontak(); await loadAcc(); }catch(e){}
   }
+
+  async function loadMaint(){
+    var v=(await NDDB.get('nd_settings/maintenance'))||{};
+    document.getElementById('mtOn').checked=v.on===true;
+    document.getElementById('mtPesan').value=v.pesan||'';
+  }
+  document.getElementById('btnMt').onclick=async function(){
+    var on=document.getElementById('mtOn').checked;
+    var pesan=document.getElementById('mtPesan').value.trim().slice(0,300);
+    await NDDB.db().ref('nd_settings/maintenance').set({on:on,pesan:pesan,updatedAt:Date.now()});
+    document.getElementById('mtMsg').textContent=on?'Maintenance AKTIF. Pengunjung dialihkan.':'Maintenance mati. Website normal.';
+  };
+  async function loadKontak(){
+    var wa=(await NDDB.get('nd_settings/kontak/wa'))||'';
+    document.getElementById('kontakWa').value=wa;
+  }
+  document.getElementById('btnKontak').onclick=async function(){
+    var wa=document.getElementById('kontakWa').value.replace(/\D/g,'');
+    if(wa.indexOf('0')===0) wa='62'+wa.slice(1);
+    if(wa.length<10){document.getElementById('kontakMsg').textContent='Nomor belum valid';return}
+    await NDDB.db().ref('nd_settings/kontak').update({wa:wa,updatedAt:Date.now()});
+    document.getElementById('kontakMsg').textContent='Nomor tersimpan: '+wa;
+  };
+  async function loadAcc(){
+    var el=document.getElementById('listAcc');
+    var all=(await NDDB.get('orders'))||{};
+    var rows=Object.keys(all).map(function(k){return Object.assign({_k:k},all[k])})
+      .filter(function(o){return !o.acc && !/selesai|batal|gagal|done|cancel/i.test(String(o.status||''))})
+      .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)}).slice(0,30);
+    if(!rows.length){el.innerHTML='<p style="font-weight:700;font-size:12px">Tidak ada pesanan yang perlu di-ACC.</p>';return}
+    el.innerHTML=rows.map(function(o){
+      return '<div class="row-app"><b>'+(o.kode||o._k)+'</b><br><span style="font-size:11px">'+(o.paket||o.judul||'Order')+' · '+rupiah(o.amount||o.harga||o.total||0)+' · '+(o.status||'menunggu')+'</span>'+
+        '<div><button type="button" data-acc="'+o._k+'">ACC</button></div></div>';
+    }).join('');
+    el.querySelectorAll('[data-acc]').forEach(function(b){
+      b.onclick=async function(){
+        var user=firebase.auth().currentUser;
+        await NDDB.db().ref('orders/'+b.getAttribute('data-acc')).update({acc:true,accAt:Date.now(),accBy:user?user.uid:''});
+        loadAcc();
+      };
+    });
+  }
+  document.getElementById('mtWebhook').textContent=location.origin+'/api/midtrans-notification';
   document.getElementById('btnSavePct').onclick=async function(){
     await firebase.database().ref('nd_finance').update({
       pctOps:Number(document.getElementById('pctOps').value)||0,
@@ -221,8 +256,7 @@
     setTimeout(boot,400);
   });
   </script>
-  <script src="header-bar.js"></script>
-  <script src="maintenance.js"></script>
-  <script src="nd-polish.js"></script>
+<script src="nd-db.js"></script>
+<script src="nd-maintenance.js"></script>
 </body>
 </html>

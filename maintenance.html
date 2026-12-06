@@ -2,37 +2,69 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Maintenance - 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sedang Perbaikan · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
+  <link rel="icon" href="nd-logo-gold.jpg" type="image/jpeg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nd-v2.css">
   <style>
-    body { margin:0; background:#F5E6C8; }
+    html, body { background: #F6EEDB !important; }
+    body { padding-bottom: 0 !important; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .mt-card {
+      width: calc(100% - 32px); max-width: 420px; text-align: center; padding: 28px 20px 24px;
+      background: #FFFDF6; border: 2px solid #111; border-radius: 22px; box-shadow: 5px 5px 0 #111;
+    }
+    .mt-stage { position: relative; width: 120px; height: 120px; margin: 0 auto 14px; }
+    .mt-ring {
+      position: absolute; inset: 0; border-radius: 50%; border: 2px dashed #111;
+      animation: mtSpin 14s linear infinite;
+    }
+    .mt-wrench {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 54px; color: #111;
+      animation: mtWrench 1.6s ease-in-out infinite; transform-origin: 50% 60%;
+    }
+    .mt-dot {
+      position: absolute; right: 8px; bottom: 10px; width: 16px; height: 16px; border-radius: 50%;
+      background: #FFD600; border: 2px solid #111; animation: mtPulse 1.2s ease-in-out infinite;
+    }
+    @keyframes mtWrench { 0%,100% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } }
+    @keyframes mtSpin { to { transform: rotate(360deg); } }
+    @keyframes mtPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+    .mt-title { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    .mt-text { font-size: 15px; line-height: 1.6; margin-bottom: 16px; }
+    .mt-note { font-size: 13px; font-weight: 700; padding: 10px 12px; border: 2px solid #111; border-radius: 12px; background: #FFD600; display: inline-block; }
+    @media (prefers-reduced-motion: reduce) { .mt-ring, .mt-wrench, .mt-dot { animation: none; } }
   </style>
 </head>
 <body>
-  <div class="nd-maintenance-wrap">
-    <div class="nd-lock-anim"><i class="fa-solid fa-lock"></i></div>
-    <div class="nd-maintenance-title">𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</div>
-    <h2 style="margin:8px 0;color:#111;">Website Sedang Maintenance</h2>
-    <p class="nd-maintenance-sub">
-      Kami sedang melakukan perbaikan / update sistem.
-      Silakan kembali beberapa saat lagi.
-      <br><br>
-      <strong>Founder / Admin</strong> tetap bisa masuk ke panel.
-    </p>
-    <p style="margin-top:24px;font-size:12px;color:#555;font-family:monospace;">v2.0.0</p>
-  </div>
+  <main class="mt-card" role="status" aria-live="polite">
+    <div class="mt-stage" aria-hidden="true">
+      <div class="mt-ring"></div>
+      <div class="mt-wrench"><i class="fa-solid fa-wrench"></i></div>
+      <div class="mt-dot"></div>
+    </div>
+    <h1 class="mt-title">Website Sedang Perbaikan</h1>
+    <p class="mt-text" id="mtText">Kami sedang melakukan perawatan dan pembaruan. Mohon tunggu sebentar, website akan kembali normal.</p>
+    <span class="mt-note"><i class="fa-solid fa-clock"></i> Coba lagi beberapa saat lagi</span>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="global-orders.js"></script>
+  <script src="nd-db.js"></script>
   <script>
-  (function(){
-    try {
-      var m = localStorage.getItem('nd_maintenance');
-      if (m !== '1' && m !== 'true') {
-        // if not maintenance, go home
-        // location.href = 'index.html';
-      }
-    } catch(e){}
-  })();
+    // Pesan dari founder + otomatis kembali saat maintenance dimatikan
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!window.NDDB) return;
+      NDDB.on('nd_settings/maintenance', function (v) {
+        if (v && v.pesan) document.getElementById('mtText').textContent = v.pesan;
+        if (!v || v.on !== true) location.replace('home.html');
+      });
+    });
   </script>
+<script src="nd-maintenance.js"></script>
 </body>
 </html>

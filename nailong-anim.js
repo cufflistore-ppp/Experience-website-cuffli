@@ -4,6 +4,8 @@
  */
 (function () {
   function init() {
+    // Animasi lari Nailong dinonaktifkan (tampilan dibuat lebih rapi).
+    return;
     if (document.getElementById('nailongTrack')) return;
     // skip admin
     var page = (location.pathname.split('/').pop() || '').toLowerCase();

@@ -1,0 +1,112 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "nd_settings": {
+      ".read": true,
+      "maintenance": {
+        ".write": "auth != null && auth.token.email === 'raffliraffli649@gmail.com'",
+        ".validate": "newData.hasChildren(['on']) && newData.child('on').isBoolean()"
+      },
+      "kontak": {
+        ".write": "auth != null && auth.token.email === 'raffliraffli649@gmail.com'"
+      }
+    },
+    "orders": {
+      ".read": true,
+      "$kode": {
+        ".write": "auth != null"
+      }
+    },
+    "stores": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "store_products": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "store_reviews": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "store_reports": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "product_chats": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "presence": {
+      ".read": true,
+      ".write": true
+    },
+    "group": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "bukti_tf": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "jaspost": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "laporan": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "nd_rental": {
+      ".read": true,
+      "$id": {
+        ".write": "auth != null && (!data.exists() || data.child('ownerUid').val() === auth.uid || auth.token.email === 'raffliraffli649@gmail.com')",
+        ".validate": "newData.hasChildren(['judul','harga','ownerUid']) || !newData.exists()"
+      }
+    },
+    "nd_users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'raffliraffli649@gmail.com')",
+        ".write": "auth != null && auth.uid === $uid && (!newData.child('role').exists() || newData.child('role').val() === 'pengunjung' || data.child('role').val() === newData.child('role').val() || auth.token.email === 'raffliraffli649@gmail.com')",
+        "role": {
+          ".write": "auth != null && auth.token.email === 'raffliraffli649@gmail.com'"
+        }
+      }
+    },
+    "nd_stores": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "nd_testimoni": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "nd_applications": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "nd_blacklist": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'raffliraffli649@gmail.com'"
+    },
+    "nd_finance": {
+      ".read": "auth != null && auth.token.email === 'raffliraffli649@gmail.com'",
+      ".write": "auth != null && auth.token.email === 'raffliraffli649@gmail.com'"
+    },
+    "nd_buyer_manen": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'raffliraffli649@gmail.com'"
+    },
+    "seller_balance": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "user_profiles": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}

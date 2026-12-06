@@ -1,5 +1,5 @@
 /**
- * Header: kontak headset, notifikasi, hamburger di sisi kanan
+ * Header: hamburger KIRI (menu pilihan fitur) + lonceng KANAN
  * Isi drawer = katalog layanan, BUKAN halaman akun.
  */
 (function () {
@@ -13,26 +13,14 @@
   function ensureHeader() {
     var header = document.querySelector('header.header');
     if (!header) return;
-    if (header.querySelector('.btn-hamburger-left')) return;
+    if (header.querySelector('.header-tools')) return;
     var isAdminPage = /admin\.html/i.test(location.pathname || '') || /admin\.html/i.test(location.href || '');
 
-    var left = document.createElement('button');
-    left.type = 'button';
-    left.className = 'btn-hamburger-left';
-    left.setAttribute('aria-label', 'Menu');
-    left.innerHTML = '<span></span><span></span><span></span>';
-    left.onclick = function () {
-      var d = document.getElementById('sideDrawer');
-      var o = document.getElementById('sideOverlay');
-      if (d) d.classList.add('open');
-      if (o) o.classList.add('show');
-    };
-
-    var contact = document.createElement('button');
-    contact.type = 'button'; contact.className = 'btn-contact-headset';
-    contact.setAttribute('aria-label','Hubungi admin');
-    contact.innerHTML = '<i class="fa-solid fa-headset"></i>';
-    contact.onclick = function(){ var number='6285124697215'; try{if(window.VoxyyOrders&&VoxyyOrders.initFirebase)VoxyyOrders.initFirebase();if(window.firebase&&firebase.database){firebase.database().ref('siteConfig/contact/whatsapp').once('value').then(function(s){var n=String(s.val()||number).replace(/\D/g,'');location.href='https://wa.me/'+n+'?text=Halo%20Nailong%20Digital%2C%20saya%20ingin%20bertanya.';}).catch(function(){location.href='https://wa.me/'+number;});return;}}catch(e){} location.href='https://wa.me/'+number; };
+    var help = document.createElement('a');
+    help.className = 'btn-help';
+    help.href = 'hubungi.html';
+    help.setAttribute('aria-label', 'Hubungi kami');
+    help.innerHTML = '<i class="fa-solid fa-headset"></i>';
 
     var right = document.createElement('button');
     right.type = 'button';
@@ -41,10 +29,26 @@
     right.innerHTML = '<i class="fa-solid fa-bell"></i><span class="bell-dot" id="bellDot" style="display:none;"></span><span class="bell-count" id="bellCount" style="display:none;">0</span>';
     right.onclick = function () { openNotifSheet(); };
 
+    var menu = document.createElement('button');
+    menu.type = 'button';
+    menu.className = 'btn-hamburger-right';
+    menu.setAttribute('aria-label', 'Menu');
+    menu.innerHTML = '<span></span><span></span><span></span>';
+    menu.onclick = function () {
+      var d = document.getElementById('sideDrawer');
+      var o = document.getElementById('sideOverlay');
+      if (d) d.classList.add('open');
+      if (o) o.classList.add('show');
+    };
+
+    var tools = document.createElement('div');
+    tools.className = 'header-tools';
+    tools.appendChild(help);
+    tools.appendChild(right);
+    tools.appendChild(menu);
+
     header.classList.add('header-with-tools');
-    header.appendChild(contact);
-    header.appendChild(right);
-    header.appendChild(left);
+    header.appendChild(tools);
 
     if (!document.getElementById('sideDrawer')) {
       var overlay = document.createElement('div');
@@ -65,9 +69,9 @@
         '<a href="home.html"><i class="fa-solid fa-house"></i><span>Beranda</span></a>' +
         '<a href="channel.html"><i class="fa-solid fa-comments"></i><span>Channel Testimoni</span><em class="side-tag">Live</em></a>' +
         '<a href="leaderboard.html"><i class="fa-solid fa-trophy"></i><span>Leaderboard</span></a>' +
-        '<a href="music.html"><i class="fa-solid fa-music"></i><span>Music</span></a>' +
+                        '<a href="music.html"><i class="fa-solid fa-music"></i><span>Music</span></a>' +
         '<a href="game.html"><i class="fa-solid fa-gamepad"></i><span>Game</span></a>' +
-
+                
         '<div class="side-section">LAYANAN BOT</div>' +
         '<a href="botwa.html"><i class="fa-brands fa-whatsapp"></i><span>Sewa Bot (JPM / Jaga)</span></a>' +
         
@@ -91,7 +95,7 @@
         '<a href="laporan.html"><i class="fa-solid fa-flag"></i><span>Laporan</span></a>' +
         '<a href="https://wa.me/6285124697215" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span>Hubungi Admin</span></a>' +
 
-        '<div class="side-foot">Garis tiga = menu layanan, bukan halaman akun.<br>Akun ada di nav bawah.</div>';
+        '<div class="side-foot">Menu lain ada di sini. Akun ada di menu bawah.</div>';
 
       document.body.appendChild(overlay);
       document.body.appendChild(drawer);

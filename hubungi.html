@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hubungi Kami · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
+  <link rel="icon" href="nd-logo-gold.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nd-v2.css">
+  <style>
+    .hb-wrap { padding: 6px 14px 24px; max-width: 640px; margin: 0 auto; }
+    .hb-title { font-size: 22px; font-weight: 800; margin: 6px 0 6px; }
+    .hb-sub { font-size: 14px; margin-bottom: 16px; }
+    .hb-card { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #111; background: #FFFDF6; border: 2px solid #111; border-radius: 16px; box-shadow: 3px 3px 0 #111; padding: 14px; margin-bottom: 12px; }
+    .hb-ic { width: 48px; height: 48px; flex: 0 0 48px; border: 2px solid #111; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: #FFD600; font-size: 20px; }
+    .hb-t { font-size: 15px; font-weight: 800; }
+    .hb-s { font-size: 13px; }
+  </style>
+</head>
+<body>
+
+  <header class="header header-logo-only">
+    <div class="brand brand-centered">
+      <div class="logo-text-wrap">
+        <img src="nd-logo-gold.jpg" alt="ND" class="logo-full">
+        <div class="nd-brand-text">𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="hb-wrap">
+    <h1 class="hb-title">Hubungi Kami</h1>
+    <p class="hb-sub">Ada pertanyaan, kendala order, atau ide fitur? Pilih salah satu di bawah.</p>
+
+    <a class="hb-card" id="hbWa" href="https://wa.me/6285124697215" target="_blank" rel="noopener">
+      <div class="hb-ic"><i class="fa-brands fa-whatsapp"></i></div>
+      <div><div class="hb-t">WhatsApp Founder</div><div class="hb-s">Chat langsung untuk order dan pembayaran</div></div>
+    </a>
+    <a class="hb-card" href="laporan.html">
+      <div class="hb-ic"><i class="fa-solid fa-flag"></i></div>
+      <div><div class="hb-t">Kirim laporan</div><div class="hb-s">Lapor order bermasalah atau toko yang curang</div></div>
+    </a>
+    <a class="hb-card" href="ajukan-fitur.html">
+      <div class="hb-ic"><i class="fa-solid fa-lightbulb"></i></div>
+      <div><div class="hb-t">Ajukan fitur</div><div class="hb-s">Kirim ide fitur untuk website ini</div></div>
+    </a>
+    <a class="hb-card" href="riwayat.html">
+      <div class="hb-ic"><i class="fa-solid fa-clock-rotate-left"></i></div>
+      <div><div class="hb-t">Riwayat pesanan</div><div class="hb-s">Cek status order kamu</div></div>
+    </a>
+  </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="global-orders.js"></script>
+  <script src="nd-db.js"></script>
+  <script src="nav.js"></script>
+  <script src="header-bar.js"></script>
+  <script>
+    // Nomor WA bisa diubah founder di Ruangan Founder (nd_settings/kontak/wa)
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!window.NDDB) return;
+      NDDB.get('nd_settings/kontak/wa').then(function (wa) {
+        wa = String(wa || '').replace(/\D/g, '');
+        if (wa.length >= 10) document.getElementById('hbWa').href = 'https://wa.me/' + wa;
+      }).catch(function () {});
+    });
+  </script>
+<script src="nd-maintenance.js"></script>
+</body>
+</html>

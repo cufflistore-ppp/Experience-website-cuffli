@@ -47,6 +47,7 @@
 
   
   function ensureIntro() {
+    return; // intro video dimatikan: langsung ke landing page
     try {
       if (sessionStorage.getItem('nd_intro_seen') === '1') return;
       // video full screen only — no logo animation
@@ -148,6 +149,8 @@
 
   // --- FAB Chat Admin ---
   function injectFabChat() {
+    // FAB melayang dinonaktifkan. Bantuan dipindah ke ikon headset di header.
+    return;
     if (document.getElementById('fabChat')) return;
     var fab = document.createElement('button');
     fab.id = 'fabChat';

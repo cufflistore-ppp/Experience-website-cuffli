@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
+  <title>Nailong Digital · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <meta name="description" content="Nailong Digital — Botwa, Joki, Produk Digital & Jasweb. Order online, bayar QRIS atau saldo.">
+    <meta name="description" content="Nailong Digital — Sewabot, Joki, Produk Digital & Jasweb. Order online, bayar QRIS atau saldo.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nailong Digital">
-  <meta property="og:title" content="Nailong Digital | Botwa, Joki & Produk Digital">
-  <meta property="og:description" content="Nailong Digital menyediakan Botwa, Joki, Produk Digital & Jasweb terpercaya. Order online, bayar QRIS atau saldo, cek riwayat pesanan.">
+  <meta property="og:title" content="Nailong Digital | Sewabot, Joki & Produk Digital">
+  <meta property="og:description" content="Nailong Digital menyediakan Sewabot, Joki, Produk Digital & Jasweb terpercaya. Order online, bayar QRIS atau saldo, cek riwayat pesanan.">
   <meta property="og:image" content="/og-banner.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -29,8 +29,7 @@
 .api-form-card *, .warning-box *, .page-desc, .page-title { color:#111!important; }
 .joki-format-box { background:#111!important; color:#FFD600!important; }
 .joki-format-box * { color:#FFD600!important; }
-</style>  <link rel="stylesheet" href="nd-theme-overrides.css">
-<link rel="stylesheet" href="nd-maintenance.css">
+</style>  <link rel="stylesheet" href="nd-v2.css">
 </head>
 <body>
 <header class="header header-logo-only">
@@ -41,12 +40,14 @@
     </div>
   </div>
   </header>
+  <!-- Notif (hanya muncul jika ada order real) -->
+  <div class="top-notif" id="topNotif" style="display:none;"></div>
 
 
   <div class="page-content">
     <div class="badge">JASA JOKI KONTAK</div>
     <h2 class="page-title">Paket Joki Kontak.</h2>
-    <p class="page-desc">Pilih durasi paket. Setelah menekan Pesan Sekarang, lengkapi nama toko dan nomor WhatsApp untuk membuat format otomatis.</p>
+    <p class="page-desc">Pilih paket. Lalu isi nama store dan nomor WA di langkah berikutnya.</p>
 
     <div class="warning-box">
       <i class="fa-solid fa-triangle-exclamation"></i>
@@ -57,35 +58,13 @@
 
     <!-- Daftar Paket (diisi JS) -->
     
-
     <div id="paketList"></div>
   </div>
 
   <!-- Form order pindah ke pesan.html / detail.html -->
 
-  <nav class="bottom-nav nav-5">
-    <a href="botwa.html" class="nav-item" data-nav="botwa">
-      <span class="nav-icon-wrap"><i class="fa-brands fa-whatsapp"></i></span>
-      <span>Botwa</span>
-    </a>
-    <a href="joki.html" class="nav-item active" data-nav="joki">
-      <span class="nav-icon-wrap"><i class="fa-solid fa-shield-halved"></i></span>
-      <span>Joki Kontak</span>
-    </a>
-    <a href="home.html" class="nav-item" data-nav="home">
-      <span class="nav-icon-wrap"><i class="fa-solid fa-house"></i></span>
-      <span>Home</span>
-    </a>
-    <a href="jasweb.html" class="nav-item" data-nav="jasweb">
-      <span class="nav-icon-wrap"><i class="fa-solid fa-globe"></i></span>
-      <span>JasWeb</span>
-    </a>
-    <a href="akun.html" class="nav-item" data-nav="akun">
-      <span class="nav-icon-wrap"><i class="fa-solid fa-user"></i></span>
-      <span>Akun</span>
-    </a>
-    <div class="nav-indicator" id="navIndicator"></div>
-  </nav>
+
+  <nav class="bottom-nav nd-nav"></nav>
 
   <script src="joki-produk.js"></script>
   <script src="telegram.js"></script>
@@ -109,9 +88,8 @@
   <script src="header-bar.js"></script>
   <script src="nailong-anim.js"></script>
 
-
   <script src="protect.js"></script>
-  <script src="maintenance.js"></script>
-  <script src="nd-polish.js"></script>
+<script src="nd-db.js"></script>
+<script src="nd-maintenance.js"></script>
 </body>
 </html>

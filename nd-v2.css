@@ -1,0 +1,308 @@
+/* =========================================================
+   NAILONG DIGITAL — Tema v2.0.0 (dimuat paling akhir)
+   Krem + teks & ikon hitam + nav 7 menu + banner sesuai video
+   ========================================================= */
+:root {
+  --nd-cream: #F6EEDB;
+  --nd-card: #FFFDF6;
+  --nd-ink: #111111;
+  --nd-yellow: #FFD600;
+  --nd-border: 2px solid #111111;
+  --nd-shadow: 3px 3px 0 #111111;
+}
+
+/* ---------- Latar & warna dasar ---------- */
+html, body {
+  background: #F6EEDB !important;
+  background-image: none !important;
+  color: #111111 !important;
+}
+/* spesifisitas tinggi agar mengalahkan aturan lama di style.css */
+html body:not(#ndNeverMatch), html body:not(#ndNeverMatch).has-video-bg {
+  background: #F6EEDB !important;
+  background-image: none !important;
+  background-color: #F6EEDB !important;
+  color: #111111 !important;
+}
+body {
+  padding-bottom: 104px !important;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+
+/* Hapus elemen melayang / animasi yang mengganggu */
+.bg-video-wrap, .bg-video-overlay, #bgVideoWrap,
+.nailong-track, #nailongTrack, .nailong-runner,
+.fab-chat, #fabChat, #chatSheetOverlay,
+.nd-buy-ticker, #ndBuyTicker,
+.top-notif, #topNotif,
+.nailong-run-track, #nailongRunTrack,
+#ndSkeleton.nd-skeleton-overlay {
+  display: none !important;
+}
+
+/* Teks & ikon hitam */
+body h1, body h2, body h3, body h4, body h5, body h6,
+body p, body li, body label, body td, body th, body small,
+body span, body b, body strong, body em, body a, body small {
+  color: var(--nd-ink);
+}
+body i, body [class*="fa-"], body .fa, body .fas, body .fab, body .far {
+  color: var(--nd-ink) !important;
+}
+
+/* Kartu gaya neo-brutal yang rapi */
+.menu-item, .produk-card, .saldo-card, .info-box, .syam-stat,
+.syam-profile, .card, .panel, .box, .notif-sheet, .side-drawer .side-foot {
+  background: var(--nd-card);
+  border: var(--nd-border);
+  border-radius: 16px;
+  box-shadow: var(--nd-shadow);
+}
+
+/* ---------- Header: judul + ikon kanan ---------- */
+header.header {
+  background: var(--nd-cream) !important;
+  background-image: none !important;
+  border-bottom: var(--nd-border);
+  box-shadow: none !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px !important;
+  min-height: 60px;
+}
+header.header .brand, header.header .logo-text-wrap { margin: 0; }
+header.header .nd-brand-text {
+  background: none !important;
+  -webkit-text-fill-color: var(--nd-ink) !important;
+  color: var(--nd-ink) !important;
+  text-shadow: none !important;
+  animation: none !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1px;
+}
+header.header .nd-brand-text span { color: var(--nd-ink) !important; }
+header.header .logo-full, header.header img.logo-full {
+  width: 34px !important; height: 34px !important; max-height: 34px !important;
+  border-radius: 10px; border: var(--nd-border);
+}
+
+header.header .header-tools {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+header.header .btn-help,
+header.header .btn-bell,
+header.header .btn-hamburger-right {
+  position: relative;
+  width: 40px; height: 40px;
+  display: inline-flex !important;
+  align-items: center; justify-content: center;
+  border: var(--nd-border);
+  border-radius: 12px;
+  background: var(--nd-card) !important;
+  box-shadow: 2px 2px 0 #111;
+  color: var(--nd-ink) !important;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0;
+  transform: none !important;
+  animation: none !important;
+}
+header.header .btn-help i,
+header.header .btn-bell i { color: var(--nd-ink) !important; }
+header.header .btn-hamburger-right span {
+  display: block; width: 18px; height: 2px;
+  background: var(--nd-ink); border-radius: 2px; margin: 2.5px 0;
+}
+header.header .btn-bell .bell-count {
+  position: absolute; top: -7px; right: -7px;
+  min-width: 18px; height: 18px; padding: 0 4px;
+  border-radius: 9px; background: #E53935; color: #fff !important;
+  font-size: 10px; font-weight: 800;
+  align-items: center; justify-content: center;
+  border: 2px solid #111;
+}
+header.header .btn-bell .bell-dot { display: none !important; }
+/* Pastikan tombol lama tidak menyembunyikan ikon baru */
+header.header .btn-hamburger-left { display: none !important; }
+
+/* ---------- Banner: ukuran mengikuti video asli (960x538) ---------- */
+.banner.banner-video {
+  width: calc(100% - 24px) !important;
+  max-width: 720px;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: 960 / 538;
+  margin: 12px auto !important;
+  border: var(--nd-border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #111;
+  box-shadow: var(--nd-shadow);
+}
+.banner.banner-video video.banner-full {
+  width: 100% !important; height: 100% !important;
+  object-fit: cover !important;
+  display: block;
+  border-radius: 0;
+}
+
+/* ---------- Grid menu: 2 kolom di HP, melebar di laptop ---------- */
+.menu-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  padding: 0 12px !important;
+}
+.menu-grid .menu-item {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; min-height: 96px; padding: 14px 10px;
+  text-decoration: none; font-weight: 700; font-size: 14px;
+  color: var(--nd-ink) !important;
+}
+.menu-grid .menu-item i { font-size: 22px; }
+@media (min-width: 700px) {
+  .menu-grid {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)) !important;
+  }
+}
+
+/* ---------- Nav bawah 7 menu, tanpa efek kaca hitam ---------- */
+body .bottom-nav.nd-nav {
+  position: fixed !important;
+  left: 50%; transform: translateX(-50%) !important;
+  bottom: 10px;
+  width: calc(100% - 16px) !important;
+  max-width: 720px;
+  height: auto !important;
+  min-height: 64px;
+  display: flex !important;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 2px;
+  padding: 6px 4px !important;
+  background: var(--nd-card) !important;
+  background-image: none !important;
+  border: var(--nd-border) !important;
+  border-radius: 18px !important;
+  box-shadow: 4px 4px 0 #111 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  z-index: 1000;
+}
+body .bottom-nav.nd-nav::before, body .bottom-nav.nd-nav::after { content: none !important; display: none !important; }
+body .bottom-nav.nd-nav .nav-active-pill,
+body .bottom-nav.nd-nav .nav-indicator { display: none !important; }
+body .bottom-nav.nd-nav .nav-item {
+  flex: 1 1 0; min-width: 0;
+  display: flex !important; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 3px; padding: 6px 2px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: transparent !important;
+  color: var(--nd-ink) !important;
+  text-decoration: none;
+  transform: none !important;
+}
+body .bottom-nav.nd-nav .nav-item.active {
+  background: var(--nd-yellow) !important;
+  border-color: #111 !important;
+}
+body .bottom-nav.nd-nav .nav-icon-wrap { display: inline-flex; background: none !important; border: 0 !important; box-shadow: none !important; }
+body .bottom-nav.nd-nav .nav-icon-wrap i,
+body .bottom-nav.nd-nav .nav-item i { font-size: 17px; color: var(--nd-ink) !important; }
+body .bottom-nav.nd-nav .nav-label {
+  font-size: 10px; font-weight: 700; line-height: 1.1;
+  text-align: center; white-space: normal;
+  color: var(--nd-ink) !important;
+}
+
+/* ---------- Footer versi ---------- */
+.nd-version-footer {
+  position: static !important;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--nd-ink) !important;
+  padding: 14px 0 6px;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- Drawer menu ---------- */
+.side-drawer { background: var(--nd-cream) !important; border-left: var(--nd-border); }
+.side-drawer a {
+  color: var(--nd-ink) !important;
+  border-bottom: 1px solid rgba(17,17,17,0.15);
+  font-weight: 600;
+}
+.side-drawer a i { color: var(--nd-ink) !important; }
+.side-drawer .side-section { color: var(--nd-ink) !important; font-weight: 800; letter-spacing: .5px; }
+.side-drawer .side-tag { background: var(--nd-yellow) !important; color: var(--nd-ink) !important; border: 2px solid #111; }
+
+/* ---------- Tombol & input ---------- */
+button, .btn, .btn-pesan, .btn-topup {
+  border: var(--nd-border);
+  box-shadow: 2px 2px 0 #111;
+}
+input, select, textarea {
+  background: #fff !important;
+  color: var(--nd-ink) !important;
+  border: var(--nd-border) !important;
+  border-radius: 12px;
+}
+
+/* ---------- Judul brand: pakai font yang sama, tanpa efek ---------- */
+.nd-brand-text, .nd-brand-text span { font-family: inherit !important; }
+
+/* Tombol laporan melayang sudah dihapus (bantuan ada di ikon headset) */
+.floating-laporan, .btn-laporan, .fab-chat { display: none !important; }
+
+/* ---------- Halaman akun: profil polos tanpa ring/indent ---------- */
+.profil-avatar, .nd-st-avatar {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 50% !important;
+  background: var(--nd-yellow) !important;
+  object-fit: cover;
+}
+.profil-avatar.ph { color: var(--nd-ink) !important; font-weight: 800; }
+.profil-badge-dot { border: 2px solid #111 !important; background: #4CAF50 !important; }
+.profil-card, .nd-stadium-card {
+  background: var(--nd-card) !important;
+  border: var(--nd-border) !important;
+  box-shadow: var(--nd-shadow) !important;
+  border-radius: 16px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: 14px !important;
+}
+.profil-name, .nd-st-name, .profil-email, .profil-meta, .nd-st-id, .nd-st-role, .nd-st-limit, .profil-status-pill {
+  color: var(--nd-ink) !important;
+}
+.stat-box {
+  background: var(--nd-card) !important;
+  border: var(--nd-border) !important;
+  border-radius: 14px !important;
+  box-shadow: 2px 2px 0 #111 !important;
+}
+.stat-num, .stat-label { color: var(--nd-ink) !important; }
+.nd-role-btn {
+  color: var(--nd-ink) !important;
+  border: var(--nd-border) !important;
+  box-shadow: 2px 2px 0 #111 !important;
+}
+.nd-role-btn.accent { background: var(--nd-yellow) !important; }
+.nd-role-btn.founder { background: #111 !important; color: #FFD600 !important; }
+.nd-role-btn.founder i { color: #FFD600 !important; }
+
+/* Kartu pp home dimatikan (tanpa indent) */
+.home-profile, .syam-profile { display: none !important; }

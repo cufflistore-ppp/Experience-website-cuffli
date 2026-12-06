@@ -247,7 +247,6 @@
   async function postPartnerTestimoni(payload) {
     // payload: {uid, storeName, role, product, amount, tfPhoto, photo, name, trxCount}
     if (!db()) throw new Error('Offline');
-    if (!payload || !payload.uid || !/^https:\/\//i.test(String(payload.tfPhoto || ''))) throw new Error('Bukti transfer wajib diunggah sebelum TRX dihitung.');
     var id = 'tes_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
     var row = Object.assign({
       id: id,

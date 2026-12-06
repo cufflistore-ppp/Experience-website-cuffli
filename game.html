@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
+  <title>Game Catalog · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="icon" href="nailong-digital-logo.png" type="image/png">
   <link rel="stylesheet" href="style.css">
@@ -41,8 +41,7 @@
     .gc-note { font-size:12px; color:#555555; margin-bottom:12px; line-height:1.45; }
     .gc-count { font-size:12px; color:#FFC107; margin-bottom:10px; font-weight:700; }
   </style>
-  <link rel="stylesheet" href="nd-theme-overrides.css">
-<link rel="stylesheet" href="nd-maintenance.css">
+  <link rel="stylesheet" href="nd-v2.css">
 </head>
 <body>
   <header class="header header-logo-only">
@@ -67,7 +66,7 @@
     <div class="gc-grid" id="grid"></div>
   </div>
   <nav class="bottom-nav nav-5">
-    <a href="botwa.html" class="nav-item" data-nav="botwa"><span class="nav-icon-wrap"><i class="fa-brands fa-whatsapp"></i></span><span>Botwa</span></a>
+    <a href="botwa.html" class="nav-item" data-nav="botwa"><span class="nav-icon-wrap"><i class="fa-brands fa-whatsapp"></i></span><span>Sewabot</span></a>
     <a href="joki.html" class="nav-item" data-nav="joki"><span class="nav-icon-wrap"><i class="fa-solid fa-shield-halved"></i></span><span>Joki Kontak</span></a>
     <a href="home.html" class="nav-item" data-nav="home"><span class="nav-icon-wrap"><i class="fa-solid fa-house"></i></span><span>Home</span></a>
     <a href="music.html" class="nav-item" data-nav="music"><span class="nav-icon-wrap"><i class="fa-solid fa-music"></i></span><span>Music</span></a>
@@ -110,9 +109,11 @@
     render();
   })();
   </script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-  <script src="maintenance.js"></script>
-  <script src="nd-polish.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="global-orders.js"></script>
+<script src="nd-db.js"></script>
+<script src="nd-maintenance.js"></script>
 </body>
 </html>

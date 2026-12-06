@@ -83,3 +83,41 @@ Panel Admin → tab "Saldo User"
 - Tambah / kurangi / set saldo per UID
 - Daftar saldo semua user tersimpan
 
+
+========================================
+UPDATE v2.0.0
+========================================
+MENU BAWAH (7):
+Sewabot | Joki kontak | Antrian | Home | Rental | Riwayat | Akun
+
+HEADER: ikon headset (Hubungi) | lonceng notif | garis tiga (menu)
+
+ALUR JOKI:
+Paket → Pesan Sekarang → Isi Format Joki (nama store + nomor WA)
+      → Pesan. Format dikunci (tidak bisa diedit / disalin).
+
+RENTAL: akun dari partner (nd_rental). Kalau kosong muncul tanda X.
+
+RUANGAN FOUNDER (founder.html):
+- Mode maintenance ON/OFF (semua halaman dialihkan ke maintenance.html)
+- Nomor WA founder (nd_settings/kontak/wa)
+- ACC pesanan
+- URL webhook Midtrans
+
+MIDTRANS (api/midtrans-notification.js):
+Set di Vercel → Environment Variables:
+  MIDTRANS_SERVER_KEY, FIREBASE_DB_SECRET
+Pasang URL https://DOMAIN/api/midtrans-notification di dashboard Midtrans.
+
+FIREBASE RULES BARU: firebase-rules.json
+Firebase Console → Realtime Database → Rules → tempel isi file → Publish.
+Uji dulu di Rules Playground. Founder dikenali dari email di roles.js.
+Catatan: rules ini MASIH longgar untuk beberapa node (mis. orders, seller_balance)
+karena fitur klien menulis langsung ke sana. Perketat bertahap.
+
+UPDATE LANDING & LOGIN (v2.0.1)
+- index.html  = landing page (halaman pertama). Tidak ada video intro lagi.
+- home.html   = Home (dulu index.html). Tombol Home di nav mengarah ke sini.
+- login.html  = masuk / daftar (Google, email, lupa password). Sekali login tidak diminta lagi.
+- vercel.json : rewrite /__/auth/ sudah ke project nailongjoki.
+- Firebase Console → Authentication → Settings → Authorized domains: pastikan domain Vercel terdaftar.

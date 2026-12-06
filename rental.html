@@ -1,3 +1,163 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="nd-theme-overrides.css"><link rel="stylesheet" href="nd-maintenance.css"><style>.rental-page{max-width:1100px;margin:0 auto;padding:18px 14px 110px}.rental-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rental-card{display:block;background:#fffaf0;border:1px solid #ded4c2;border-radius:16px;overflow:hidden;text-decoration:none;color:#171717}.rental-card img{width:100%;aspect-ratio:1.35;object-fit:cover;background:#eee4d3}.rental-info{padding:11px}.rental-info b{display:block;font-size:14px;line-height:1.4}.rental-info small{display:block;color:#625d52;margin:5px 0}.rental-price{font-weight:900;color:#8b6900}.rental-empty{grid-column:1/-1;padding:28px 16px;text-align:center;background:#fffaf0;border:1px dashed #b9ad97;border-radius:16px;color:#625d52}@media(min-width:850px){.rental-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}</style></head><body><header class="header header-logo-only"><div class="brand brand-centered"><div class="logo-text-wrap"><img src="nd-logo-gold.jpg" class="logo-full" alt="ND"><div class="nd-brand-text">𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</div></div></div></header><main class="rental-page"><h1 class="page-title">Rental Akun</h1><p class="page-desc">Pilih akun yang tersedia. Jika belum ada stok, halaman ini akan menampilkan status kosong.</p><div class="rental-grid" id="rentalGrid"><div class="rental-empty"><i class="fa-solid fa-spinner fa-spin"></i><p>Memuat akun rental…</p></div></div></main><nav class="bottom-nav nav-5"></nav><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script><script src="global-orders.js"></script><script src="toko.js"></script><script src="nav.js"></script><script src="header-bar.js"></script><script>
-(async function(){var grid=document.getElementById('rentalGrid');function esc(v){return String(v||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}try{if(window.VoxyyOrders)VoxyyOrders.initFirebase();var all=await NailongToko.getPublicProducts();var list=(all||[]).filter(function(p){return String(p.category||p.type||'').toLowerCase()==='rental'&&Number(p.stock||0)>0&&p.status!=='deleted'});if(!list.length){grid.innerHTML='<div class="rental-empty"><i class="fa-solid fa-box-open" style="font-size:28px"></i><p><b>Belum ada akun rental tersedia.</b></p><small>Coba periksa kembali nanti.</small></div>';return}grid.innerHTML=list.map(function(p){return '<a class="rental-card" href="produk-toko.html?id='+encodeURIComponent(p.productId)+'"><img src="'+esc(p.img||'nailong-digital-logo.png')+'" alt="'+esc(p.title)+'" loading="lazy"><div class="rental-info"><b>'+esc(p.title)+'</b><small>'+esc(p.rentalDuration||'Durasi sesuai kesepakatan')+' · Stok '+Number(p.stock||0)+'</small><span class="rental-price">Rp '+Number(p.price||0).toLocaleString('id-ID')+'</span></div></a>'}).join('')}catch(e){grid.innerHTML='<div class="rental-empty">Gagal memuat katalog. Coba muat ulang halaman.</div>';console.error(e)}})();
-</script><script src="maintenance.js"></script><script src="nd-polish.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rental · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
+  <link rel="icon" href="nd-logo-gold.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nd-v2.css">
+  <style>
+    .rt-wrap { padding: 4px 12px 24px; }
+    .rt-title { font-size: 22px; font-weight: 800; margin: 6px 0 4px; }
+    .rt-sub { font-size: 14px; margin-bottom: 14px; }
+    .rt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (min-width: 700px) { .rt-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); } }
+    .rt-card { background: #FFFDF6; border: 2px solid #111; border-radius: 16px; box-shadow: 3px 3px 0 #111; overflow: hidden; display: flex; flex-direction: column; }
+    .rt-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 2px solid #111; background: #F6EEDB; display: block; }
+    .rt-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .rt-name { font-size: 15px; font-weight: 800; line-height: 1.3; }
+    .rt-desc { font-size: 12px; opacity: .85; }
+    .rt-price { font-size: 15px; font-weight: 800; margin-top: auto; }
+    .rt-btn { display: block; text-align: center; padding: 10px; background: #FFD600; border: 2px solid #111; border-radius: 12px; font-weight: 800; font-size: 13px; text-decoration: none; color: #111; box-shadow: 2px 2px 0 #111; }
+    .rt-empty { grid-column: 1 / -1; background: #FFFDF6; border: 2px dashed #111; border-radius: 16px; padding: 28px 16px; text-align: center; }
+    .rt-empty .x { width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 50%; border: 2px solid #111; display: flex; align-items: center; justify-content: center; font-size: 26px; background: #fff; }
+    .rt-form { background: #FFFDF6; border: 2px solid #111; border-radius: 16px; box-shadow: 3px 3px 0 #111; padding: 14px; margin-bottom: 16px; display: none; }
+    .rt-form.show { display: block; }
+    .rt-form label { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 6px; }
+    .rt-form input, .rt-form textarea { width: 100%; padding: 11px; border: 2px solid #111; border-radius: 12px; background: #fff; font-family: inherit; font-size: 15px; }
+    .rt-form button.rt-save { width: 100%; margin-top: 14px; padding: 13px; background: #FFD600; border: 2px solid #111; border-radius: 12px; font-weight: 800; font-size: 15px; box-shadow: 3px 3px 0 #111; cursor: pointer; }
+    .rt-msg { font-size: 13px; font-weight: 700; margin-top: 8px; }
+    .rt-toggle { width: 100%; margin-bottom: 14px; padding: 12px; background: #FFFDF6; border: 2px solid #111; border-radius: 14px; box-shadow: 3px 3px 0 #111; font-weight: 800; font-size: 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="header header-logo-only">
+    <div class="brand brand-centered">
+      <div class="logo-text-wrap">
+        <img src="nd-logo-gold.jpg" alt="ND" class="logo-full">
+        <div class="nd-brand-text">𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="rt-wrap">
+    <h1 class="rt-title">Rental Akun</h1>
+    <p class="rt-sub">Akun yang disewakan oleh partner. Pilih akun, lalu hubungi kami lewat WhatsApp.</p>
+
+    <button type="button" class="rt-toggle" id="rtToggle" style="display:none;"><i class="fa-solid fa-upload"></i> Upload akun rental</button>
+
+    <section class="rt-form" id="rtForm">
+      <h3 style="font-size:15px;margin-bottom:4px;">Upload akun rental</h3>
+      <label for="rtJudul">Judul akun</label>
+      <input id="rtJudul" maxlength="60" placeholder="Contoh: Akun Sultan 2 Tahun">
+      <label for="rtHarga">Harga sewa (Rp)</label>
+      <input id="rtHarga" type="number" min="0" placeholder="Contoh: 25000">
+      <label for="rtDesc">Keterangan</label>
+      <textarea id="rtDesc" rows="3" maxlength="300" placeholder="Isi detail akun"></textarea>
+      <label for="rtFoto">Foto akun</label>
+      <input id="rtFoto" type="file" accept="image/*">
+      <button type="button" class="rt-save" id="rtSave">Simpan akun</button>
+      <div class="rt-msg" id="rtMsg"></div>
+    </section>
+
+    <div class="rt-grid" id="rtGrid"></div>
+  </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="global-orders.js"></script>
+  <script src="nd-db.js"></script>
+  <script src="nav.js"></script>
+  <script src="header-bar.js"></script>
+  <script>
+  (function () {
+    var BRAND_WA = '6285124697215';
+    var grid = document.getElementById('rtGrid');
+    var toggle = document.getElementById('rtToggle');
+    var form = document.getElementById('rtForm');
+    var msg = document.getElementById('rtMsg');
+    var role = 'pengunjung';
+
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+    function rp(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
+
+    function render(list) {
+      var items = Object.keys(list || {}).map(function (k) { return Object.assign({ id: k }, list[k]); })
+        .filter(function (x) { return x.aktif !== false && x.judul; })
+        .sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+      if (!items.length) {
+        grid.innerHTML = '<div class="rt-empty"><div class="x"><i class="fa-solid fa-xmark"></i></div>' +
+          '<b>Belum ada akun rental</b><div style="font-size:13px;margin-top:4px;">Partner belum mengupload akun. Cek lagi nanti.</div></div>';
+        return;
+      }
+      grid.innerHTML = items.map(function (it) {
+        var wa = 'https://wa.me/' + BRAND_WA + '?text=' + encodeURIComponent('Halo, saya mau sewa: ' + it.judul);
+        return '<article class="rt-card">' +
+          (it.gambar ? '<img class="rt-img" src="' + esc(it.gambar) + '" alt="' + esc(it.judul) + '" loading="lazy">' : '<div class="rt-img"></div>') +
+          '<div class="rt-body">' +
+            '<div class="rt-name">' + esc(it.judul) + '</div>' +
+            (it.deskripsi ? '<div class="rt-desc">' + esc(it.deskripsi) + '</div>' : '') +
+            '<div class="rt-price">' + rp(it.harga) + '</div>' +
+            '<a class="rt-btn" href="' + wa + '" target="_blank" rel="noopener">Sewa lewat WA</a>' +
+          '</div></article>';
+      }).join('');
+    }
+
+    function compress(file) {
+      return new Promise(function (resolve, reject) {
+        var img = new Image();
+        img.onload = function () {
+          var max = 640, r = Math.min(1, max / Math.max(img.width, img.height));
+          var c = document.createElement('canvas');
+          c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          resolve(c.toDataURL('image/jpeg', 0.75));
+        };
+        img.onerror = reject;
+        img.src = URL.createObjectURL(file);
+      });
+    }
+
+    document.getElementById('rtSave').addEventListener('click', async function () {
+      var judul = document.getElementById('rtJudul').value.trim();
+      var harga = Number(document.getElementById('rtHarga').value || 0);
+      var desc = document.getElementById('rtDesc').value.trim();
+      var file = document.getElementById('rtFoto').files[0];
+      if (judul.length < 3) { msg.style.color = '#B71C1C'; msg.textContent = 'Judul minimal 3 huruf.'; return; }
+      if (!harga || harga < 1) { msg.style.color = '#B71C1C'; msg.textContent = 'Isi harga sewa.'; return; }
+      var auth = NDDB.auth();
+      var user = auth && auth.currentUser;
+      if (!user) { msg.style.color = '#B71C1C'; msg.textContent = 'Login dulu untuk upload.'; return; }
+      msg.style.color = '#111'; msg.textContent = 'Menyimpan…';
+      try {
+        var gambar = file ? await compress(file) : '';
+        var ref = NDDB.db().ref('nd_rental').push();
+        await ref.set({ judul: judul, harga: harga, deskripsi: desc, gambar: gambar,
+          ownerUid: user.uid, ownerName: user.displayName || '', aktif: true, createdAt: Date.now() });
+        msg.textContent = 'Akun tersimpan. Sudah tampil di daftar.';
+        document.getElementById('rtJudul').value = '';
+        document.getElementById('rtHarga').value = '';
+        document.getElementById('rtDesc').value = '';
+        document.getElementById('rtFoto').value = '';
+      } catch (e) {
+        msg.style.color = '#B71C1C';
+        msg.textContent = 'Gagal menyimpan: ' + (e && e.message ? e.message : e);
+      }
+    });
+
+    toggle.addEventListener('click', function () { form.classList.toggle('show'); });
+
+    document.addEventListener('DOMContentLoaded', async function () {
+      NDDB.on('nd_rental', render);
+      role = await NDDB.myRole();
+      if (role === 'partner' || role === 'founder') toggle.style.display = 'block';
+    });
+  })();
+  </script>
+<script src="nd-maintenance.js"></script>
+</body>
+</html>

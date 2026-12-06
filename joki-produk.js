@@ -1,4 +1,15 @@
-const JOKI_CATALOG_VER = "7";
+const JOKI_CATALOG_VER = "8";
+
+(function(){
+  try {
+    var v = localStorage.getItem("voxyy_paket_ver");
+    if (v !== JOKI_CATALOG_VER) {
+      localStorage.removeItem("voxyy_paket");
+      localStorage.setItem("voxyy_paket_ver", JOKI_CATALOG_VER);
+    }
+  } catch(e) {}
+})();
+
 
 const paketJoki = [
   
@@ -130,7 +141,7 @@ function renderPaketJoki() {
         ${p.fitur.map(f => `<li><span style="color:#FFC107;margin-right:6px;">✓</span> ${f}</li>`).join("")}
       </ul>
       <div class="harga">${formatRp(p.harga)}</div>
-      <a href="joki-format.html?id=${p.id}&duration=${encodeURIComponent(p.label.toLowerCase())}" class="btn-pesan" style="display:block;text-align:center;text-decoration:none;">
+      <a href="joki-format.html?id=${p.id}" class="btn-pesan" style="display:block;text-align:center;text-decoration:none;">
         Pesan Sekarang
       </a>
     </div>
@@ -149,27 +160,29 @@ function tambahPaket(data) {
     fitur: data.fitur || ["Order langsung di web", "Status dapat dipantau"]
   });
   renderPaketJoki();
-  localStorage.setItem("voxyy_paket", JSON.stringify(paketJoki));
+  localStorage.setItem("voxyy_paket_ver", JOKI_CATALOG_VER); localStorage.setItem("voxyy_paket", JSON.stringify(paketJoki));
 }
 
 function loadPaketFromStorage() {
-  try {
-    if (localStorage.getItem("voxyy_paket_ver") !== JOKI_CATALOG_VER) {
-      localStorage.removeItem("voxyy_paket");
-      localStorage.setItem("voxyy_paket_ver", JOKI_CATALOG_VER);
-    }
-    const saved = localStorage.getItem("voxyy_paket");
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length) {
-        paketJoki.length = 0;
-        parsed.forEach(p => paketJoki.push(p));
-      }
-    }
-  } catch (e) {}
+  // Sumber utama: daftar paket di kode ini. Bila founder mengatur paket di Firebase,
+  // daftar realtime di bawah yang menimpa, supaya paket baru langsung muncul di semua HP.
+  try { localStorage.removeItem("voxyy_paket"); } catch (e) {}
+}
+
+function listenPaketRealtime() {
+  if (!window.NDDB || !NDDB.on) return;
+  NDDB.on("nd_settings/paket", function (arr) {
+    if (!Array.isArray(arr) || !arr.length) return;
+    const list = arr.filter(p => p && p.id != null && p.harga != null);
+    if (!list.length) return;
+    paketJoki.length = 0;
+    list.forEach(p => paketJoki.push(p));
+    renderPaketJoki();
+  });
 }
 
 document.addEventListener("DOMContentLoaded", function() {
   loadPaketFromStorage();
   renderPaketJoki();
+  listenPaketRealtime();
 });

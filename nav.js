@@ -1,15 +1,91 @@
-/* Navigation: Sewabot | Joki kontak | Antrian | Home | Rental | Riwayat | Akun */
-(function(){
- var ITEMS=[
-  ['botwa.html','fa-brands fa-whatsapp','Sewabot','sewabot'],
-  ['joki.html','fa-solid fa-wand-magic-sparkles','Joki kontak','joki'],
-  ['antrian.html','fa-solid fa-list-check','Antrian','antrian'],
-  ['home.html','fa-solid fa-house','Home','home'],
-  ['rental.html','fa-solid fa-clock','Rental','rental'],
-  ['riwayat.html','fa-solid fa-clock-rotate-left','Riwayat','riwayat'],
-  ['akun.html','fa-solid fa-user','Akun','akun']
- ];
- function key(){var p=(location.pathname.split('/').pop()||'home.html').toLowerCase();if(/botwa|pairing|dual|fun|jpm/.test(p))return'sewabot';if(/joki|push-kontak/.test(p))return'joki';if(/antrian/.test(p))return'antrian';if(/rental/.test(p))return'rental';if(/riwayat|jasweb/.test(p))return'riwayat';if(/akun|login|register|topup|pembayaran/.test(p))return'akun';if(/index|home|^$/.test(p))return'home';return'';}
- function render(){var n=document.querySelector('.bottom-nav');if(!n||/admin|founder/i.test(location.pathname))return;n.className='bottom-nav nav-5 nav-float-neo nav-seven';var k=key();n.innerHTML=ITEMS.map(function(x){return '<a href="'+x[0]+'" class="nav-item'+(k===x[3]?' active':'')+'" data-nav="'+x[3]+'"><span class="nav-icon-wrap"><i class="'+x[1]+'"></i></span><span class="nav-label">'+x[2]+'</span></a>';}).join('');}
- document.addEventListener('DOMContentLoaded',render);
+/**
+ * Nav bawah (7 menu) + footer versi v2.0.0 + skeleton saat pindah halaman.
+ */
+(function () {
+  var VERSION = 'v2.0.0';
+  var ITEMS = [
+    { href: 'botwa.html',   icon: 'fa-brands fa-whatsapp',      label: 'Sewabot',     key: 'sewabot' },
+    { href: 'joki.html',    icon: 'fa-solid fa-shield-halved',  label: 'Joki kontak', key: 'joki' },
+    { href: 'antrian.html', icon: 'fa-solid fa-list-check',     label: 'Antrian',     key: 'antrian' },
+    { href: 'home.html',   icon: 'fa-solid fa-house',          label: 'Home',        key: 'home' },
+    { href: 'rental.html',  icon: 'fa-solid fa-key',            label: 'Rental',      key: 'rental' },
+    { href: 'riwayat.html', icon: 'fa-solid fa-clock-rotate-left', label: 'Riwayat', key: 'riwayat' },
+    { href: 'akun.html',    icon: 'fa-solid fa-user',           label: 'Akun',        key: 'akun' }
+  ];
+
+  function currentKey() {
+    var p = (location.pathname || '').split('/').pop() || 'home.html';
+    p = p.split('?')[0].toLowerCase();
+    if (/^$|^home\.html$/.test(p)) return "home";
+    if (/botwa|pairing|dual|fun|jpm|push-kontak/.test(p)) return 'sewabot';
+    if (/^joki|push-kontak/.test(p)) return 'joki';
+    if (/antrian/.test(p)) return 'antrian';
+    if (/rental/.test(p)) return 'rental';
+    if (/riwayat/.test(p)) return 'riwayat';
+    if (/akun|login|register|topup|pembayaran/.test(p)) return 'akun';
+    return '';
+  }
+
+  function ensureNav() {
+    var nav = document.querySelector('.bottom-nav');
+    if (!nav) {
+      nav = document.createElement('nav');
+      document.body.appendChild(nav);
+    }
+    var key = currentKey();
+    nav.className = 'bottom-nav nd-nav nav-7';
+    nav.setAttribute('aria-label', 'Menu utama');
+    nav.innerHTML = ITEMS.map(function (it) {
+      var active = it.key === key ? ' active' : '';
+      var aria = it.key === key ? ' aria-current="page"' : '';
+      return '<a href="' + it.href + '" class="nav-item' + active + '" data-nav="' + it.key + '"' + aria + '>' +
+        '<span class="nav-icon-wrap"><i class="' + it.icon + '"></i></span>' +
+        '<span class="nav-label">' + it.label + '</span>' +
+      '</a>';
+    }).join('');
+  }
+
+  function ensureVersion() {
+    if (document.getElementById('ndVersionFooter')) return;
+    var foot = document.createElement('div');
+    foot.id = 'ndVersionFooter';
+    foot.className = 'nd-version-footer';
+    foot.textContent = VERSION;
+    document.body.appendChild(foot);
+  }
+
+  function showSkeleton() {
+    if (document.getElementById('ndSkeleton')) return;
+    var sk = document.createElement('div');
+    sk.id = 'ndSkeleton';
+    sk.className = 'nd-skeleton-overlay';
+    sk.innerHTML =
+      '<div class="nd-skel-inner">' +
+        '<div class="nd-skel-bar nd-skel-logo"></div>' +
+        '<div class="nd-skel-bar nd-skel-banner"></div>' +
+        '<div class="nd-skel-row"><div class="nd-skel-card"></div><div class="nd-skel-card"></div></div>' +
+      '</div>';
+    document.body.appendChild(sk);
+  }
+
+  function bindNavSkeleton() {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('javascript:') === 0) return;
+      if (/^https?:\/\//i.test(href) && href.indexOf(location.host) < 0) return;
+      if (a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      var target = href.split('#')[0].split('?')[0];
+      var cur = (location.pathname || '').split('/').pop() || 'home.html';
+      if (!target || target === cur) return;
+      showSkeleton();
+    }, true);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    ensureNav();
+    ensureVersion();
+    bindNavSkeleton();
+  });
 })();

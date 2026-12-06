@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <meta name="description" content="Nailong Digital — Botwa, Joki, Produk Digital & Jasweb. Order online, bayar QRIS atau saldo.">
+    <meta name="description" content="Nailong Digital — Sewabot, Joki, Produk Digital & Jasweb. Order online, bayar QRIS atau saldo.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nailong Digital">
-  <meta property="og:title" content="Nailong Digital | Botwa, Joki & Produk Digital">
-  <meta property="og:description" content="Nailong Digital menyediakan Botwa, Joki, Produk Digital & Jasweb terpercaya. Order online, bayar QRIS atau saldo, cek riwayat pesanan.">
+  <meta property="og:title" content="Nailong Digital | Sewabot, Joki & Produk Digital">
+  <meta property="og:description" content="Nailong Digital menyediakan Sewabot, Joki, Produk Digital & Jasweb terpercaya. Order online, bayar QRIS atau saldo, cek riwayat pesanan.">
   <meta property="og:image" content="/og-banner.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,8 +23,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
 <script src="dev-config.js"></script>
-  <link rel="stylesheet" href="nd-theme-overrides.css">
-<link rel="stylesheet" href="nd-maintenance.css">
+  <link rel="stylesheet" href="nd-v2.css">
 </head>
 <body>
 
@@ -39,7 +38,10 @@
 
   
 <!-- theme toggle removed -->
-<div class="banner" style="overflow:hidden;border-radius:18px;margin:12px"><img src="banner.jpg" alt="Nailong Digital" style="display:block;width:100%;height:auto;object-fit:cover"></div>
+  <div class="banner banner-video">
+    <video class="banner-full" src="welcome-nailong.mp4" autoplay muted loop playsinline poster="banner-poster.jpg"></video>
+  </div>
+  <div id="ndBuyTicker" class="nd-buy-ticker" aria-live="polite"><div class="nd-buy-track" id="ndBuyTrack"></div></div>
   <div class="top-notif" id="topNotif" style="display:none;"></div>
 
   <div id="homeProfileCard" style="display:none!important"></div>
@@ -77,18 +79,22 @@
     <a href="grup.html" style="color:#FFC107;font-size:12px;font-weight:600;text-decoration:none;"><i class="fa-solid fa-users"></i> Masuk Grup</a>
   </div>
 
-  <div class="menu-grid menu-grid-4 menu-grid-clean">
+  <div class="menu-grid menu-grid-clean">
     <a href="botwa.html" class="menu-item">
       <i class="fa-brands fa-whatsapp"></i>
-      <span>Sewa Bot</span>
+      <span>Sewabot</span>
     </a>
     <a href="joki.html" class="menu-item">
       <i class="fa-solid fa-shield-halved"></i>
-      <span>Joki</span>
+      <span>Joki kontak</span>
     </a>
     <a href="digital.html" class="menu-item">
       <i class="fa-solid fa-box"></i>
-      <span>Produk</span>
+      <span>Produk digital</span>
+    </a>
+    <a href="rental.html" class="menu-item">
+      <i class="fa-solid fa-key"></i>
+      <span>Rental</span>
     </a>
     <a href="riwayat.html" class="menu-item">
       <i class="fa-solid fa-clock-rotate-left"></i>
@@ -96,7 +102,7 @@
     </a>
     <a href="music.html" class="menu-item">
       <i class="fa-solid fa-music"></i>
-      <span>Music</span>
+      <span>Musik</span>
     </a>
     <a href="game.html" class="menu-item">
       <i class="fa-solid fa-gamepad"></i>
@@ -107,12 +113,12 @@
       <span>Channel</span>
     </a>
   </div>
-  <p style="text-align:center;font-size:11px;color:#555555;margin:4px 12px 12px;">Fitur tambahan tersedia melalui menu garis tiga di kanan atas. · <a href="ajukan-fitur.html" style="color:#111;font-weight:800;">Ajukan Fitur 🐣</a></p>
+  <p style="text-align:center;font-size:13px;margin:4px 12px 14px;">Menu lain ada di <b>☰ garis tiga</b> pojok kanan atas. Ada ide fitur? <a href="ajukan-fitur.html" style="color:#111;font-weight:800;">Ajukan fitur</a></p>
 
   
   <section class="produk-section" id="tokoMarketSection">
     <h3>PRODUK TOKO</h3>
-    <p class="subtitle">Dari toko member · <a href="buka-toko.html" title="Buka toko" class="theme-link">Buka toko</a> · <a href="keranjang.html" class="theme-link">Keranjang (<span id="cartBadgeTop">0</span>)</a></p>
+    <p class="subtitle">Dari toko member · <a href="home.html" title="Toko nonaktif" class="theme-link">Buka toko</a> · <a href="keranjang.html" class="theme-link">Keranjang (<span id="cartBadgeTop">0</span>)</a></p>
     <div class="filter-chips" id="homeFilterChips">
       <button type="button" class="chip active" data-f="all">Semua</button>
       <button type="button" class="chip" data-f="apk">apk</button>
@@ -124,34 +130,11 @@
   </section>
 
   <div class="info-box">
-    <h4>Website jadi pusat proses order.</h4>
-    <p>Order Botwa, Joki & produk digital terpusat. Saldo berkurang otomatis saat order. Riwayat hanya untuk Anda.</p>
+    <h4>Semua order di satu tempat</h4>
+    <p>Order Sewabot, Joki & produk digital terpusat. Saldo berkurang otomatis saat order. Riwayat hanya untuk Anda.</p>
   </div>
 
-
-  <nav class="bottom-nav nav-5">
-    <a href="botwa.html" class="nav-item" data-nav="botwa">
-      <span class="nav-icon-wrap"><i class="fa-brands fa-whatsapp"></i></span>
-      <span>Botwa</span>
-    </a>
-    <a href="joki.html" class="nav-item" data-nav="joki">
-      <span class="nav-icon-wrap"><i class="fa-solid fa-shield-halved"></i></span>
-      <span>Joki Kontak</span>
-    </a>
-    <a href="home.html" class="nav-item active" data-nav="home">
-      <span class="nav-icon-wrap"><i class="fa-solid fa-house"></i></span>
-      <span>Home</span>
-    </a>
-    <a href="riwayat.html" class="nav-item" data-nav="jasweb">
-      <span class="nav-icon-wrap"><i class="fa-solid fa-clock-rotate-left"></i></span>
-      <span>Riwayat</span>
-    </a>
-    <a href="akun.html" class="nav-item" data-nav="akun">
-      <span class="nav-icon-wrap"><i class="fa-solid fa-user"></i></span>
-      <span>Akun</span>
-    </a>
-    <div class="nav-indicator" id="navIndicator"></div>
-  </nav>
+  <nav class="bottom-nav nd-nav"></nav>
 
   <script src="produk.js"></script>
   <script src="toko.js"></script>
@@ -193,7 +176,7 @@
         return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
       }
       if (!list.length) {
-        grid.innerHTML = '<p style="grid-column:1/-1;color:var(--text-muted,#8aa0b8);font-size:13px;padding:8px;">Belum ada produk toko. <a href="buka-toko.html" title="Buka toko" class="theme-link">Buka toko &amp; pasang produk</a> biar muncul di sini.</p>';
+        grid.innerHTML = '<p style="grid-column:1/-1;color:var(--text-muted,#8aa0b8);font-size:13px;padding:8px;">Belum ada produk toko. <a href="home.html" title="Toko nonaktif" class="theme-link">Buka toko &amp; pasang produk</a> biar muncul di sini.</p>';
         return;
       }
       grid.innerHTML = list.map(function (p) {
@@ -202,7 +185,7 @@
         var price = p.price != null ? p.price : (p.harga || 0);
         var name = p.title || p.name || p.nama || 'Produk';
         return '<a class="produk-card produk-card-uniform" href="produk-toko.html?id=' + encodeURIComponent(p.productId) + '">' +
-          '<div class="produk-thumb-wrap"><img src="' + esc(img) + '" alt="" loading="lazy" onerror="this.src=&quot;nailong-digital-logo.png&quot;"></div>' +
+          '<div class="produk-thumb-wrap"><img src="' + esc(img) + '" alt="" loading="lazy" onerror="this.src=\'nailong-digital-logo.png\'"></div>' +
           '<div class="produk-badge-store">' + esc(store) + '</div>' +
           '<div class="produk-info">' +
           '<div class="produk-name">' + esc(name) + '</div>' +
@@ -237,8 +220,37 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 
-
-  <script src="maintenance.js"></script>
-  <script src="nd-polish.js"></script>
+<script>
+(function ndBuyTickerInit(){
+  var colors = ['#FFD600','#FF8C00','#69f0ae','#82b1ff','#ff80ab','#b388ff','#ffd54f'];
+  async function load(){
+    var box = document.getElementById('ndBuyTicker');
+    var track = document.getElementById('ndBuyTrack');
+    if(!box||!track) return;
+    var orders = [];
+    try {
+      if (window.VoxyyOrders && VoxyyOrders.getAllOrders) orders = await VoxyyOrders.getAllOrders() || [];
+      else orders = JSON.parse(localStorage.getItem('voxyy_orders')||'[]');
+    } catch(e){}
+    var recent = (orders||[]).filter(function(o){
+      var st = String(o.status||'').toLowerCase();
+      return /paid|sukses|success|done|selesai|proses/.test(st);
+    }).slice(0, 12);
+    if (!recent.length) { box.classList.remove('show'); track.innerHTML=''; return; }
+    function item(o, i){
+      var name = (o.nama||o.userName||o.name||'Buyer').toString().slice(0,12);
+      var pak = (o.paket||o.product||o.judul||'Order').toString().slice(0,18);
+      var bg = colors[i % colors.length];
+      return '<span style="background:'+bg+';padding:4px 12px;border-radius:8px;margin-right:10px;border:2px solid #111">🛒 '+name+' beli '+pak+'</span>';
+    }
+    var html = recent.map(item).join('') + recent.map(item).join('');
+    track.innerHTML = html;
+    box.classList.add('show');
+  }
+  document.addEventListener('DOMContentLoaded', function(){ setTimeout(load, 800); setInterval(load, 20000); });
+})();
+</script>
+<script src="nd-db.js"></script>
+<script src="nd-maintenance.js"></script>
 </body>
 </html>
