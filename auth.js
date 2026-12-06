@@ -9,15 +9,22 @@
   var _redirectDone = false;
   var _redirectUser = null;
 
+  function getConfig() {
+    if (typeof FIREBASE_CONFIG !== "undefined" && FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey) {
+      return FIREBASE_CONFIG;
+    }
+    return null;
+  }
+
   function ensureAuth() {
     if (typeof firebase === "undefined") return null;
-    if (!window.VoxyyOrders || !window.VoxyyOrders.isGlobalConfigured()) return null;
+    var cfg = getConfig();
+    if (!cfg) return null;
     try {
-      if (!firebase.apps.length) {
-        firebase.initializeApp(window.VoxyyOrders.FIREBASE_CONFIG || {});
-      }
-      if (window.VoxyyOrders.initFirebase) window.VoxyyOrders.initFirebase();
+      if (!firebase.apps.length) firebase.initializeApp(cfg);
+      if (window.VoxyyOrders && window.VoxyyOrders.initFirebase) window.VoxyyOrders.initFirebase();
       var auth = firebase.auth();
+      try { auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL); } catch (e) {}
       return auth;
     } catch (e) {
       console.error("[Nailong Auth]", e);
@@ -123,10 +130,7 @@
         });
       }
 
-      // Pastikan persistence LOCAL selesai sebelum OAuth dimulai.
-      auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(function () {
-      // Browser mobile lebih stabil memakai redirect penuh daripada popup.
-      if (isMobile()) { doRedirect(); return; }
+      // Coba popup dulu (lebih stabil sesinya). Kalau gagal → redirect.
       auth
         .signInWithPopup(provider)
         .then(function (result) {
@@ -148,7 +152,6 @@
           }
           reject(err);
         });
-      }).catch(reject);
     });
   }
 
@@ -211,20 +214,26 @@
     _redirectUser = null;
   }
 
+  /** Panggil fn hanya setelah Firebase selesai memulihkan sesi (tidak pernah null palsu). */
   function onAuthChange(fn) {
-    var auth = ensureAuth();
-    if (!auth) {
-      fn(null);
-      return function () {};
+    var unsub = null, stopped = false, tries = 0;
+    function attach() {
+      if (stopped) return;
+      var auth = ensureAuth();
+      if (!auth) {
+        if (++tries < 80) setTimeout(attach, 150);
+        else fn(null);
+        return;
+      }
+      unsub = auth.onAuthStateChanged(fn);
     }
-    return auth.onAuthStateChanged(fn);
+    attach();
+    return function () { stopped = true; if (unsub) unsub(); };
   }
-
 
   async function loginEmail(email, password) {
     var auth = ensureAuth();
     if (!auth) throw new Error('Auth belum siap. Coba lagi.');
-    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
     var cred = await auth.signInWithEmailAndPassword(email, password);
     try { localStorage.setItem('nailong_logged_in', '1'); } catch (e) {}
     return cred.user;
@@ -233,7 +242,6 @@
   async function registerEmail(email, password, displayName) {
     var auth = ensureAuth();
     if (!auth) throw new Error('Auth belum siap. Coba lagi.');
-    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
     var cred = await auth.createUserWithEmailAndPassword(email, password);
     if (displayName && cred.user) {
       try { await cred.user.updateProfile({ displayName: displayName }); } catch (e) {}
@@ -259,14 +267,13 @@
     logout: logout,
     onAuth: onAuthChange,
     onAuthChange: onAuthChange,
+    ready: function () { return ensureAuth() ? true : false; },
     handleRedirectResult: handleRedirectResult,
     getClientId: getClientId,
     waitAuthReady: function () {
       return waitAuthReady(ensureAuth());
     }
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { handleRedirectResult().catch(function () {}); }, { once: true });
-  else handleRedirectResult().catch(function () {});
 })();
 
 /* Auto-join channel saat login */

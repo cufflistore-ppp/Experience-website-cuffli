@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
+  <title>Akun · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <meta name="description" content="Nailong Digital — Botwa, Joki, Produk Digital & Jasweb. Order online, bayar QRIS atau saldo.">
+    <meta name="description" content="Nailong Digital — Sewabot, Joki, Produk Digital & Jasweb. Order online, bayar QRIS atau saldo.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nailong Digital">
-  <meta property="og:title" content="Nailong Digital | Botwa, Joki & Produk Digital">
-  <meta property="og:description" content="Nailong Digital menyediakan Botwa, Joki, Produk Digital & Jasweb terpercaya. Order online, bayar QRIS atau saldo, cek riwayat pesanan.">
+  <meta property="og:title" content="Nailong Digital | Sewabot, Joki & Produk Digital">
+  <meta property="og:description" content="Nailong Digital menyediakan Sewabot, Joki, Produk Digital & Jasweb terpercaya. Order online, bayar QRIS atau saldo, cek riwayat pesanan.">
   <meta property="og:image" content="/og-banner.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -374,8 +374,7 @@
     .login-menu-links a i { display:block; color:#FFC107; margin-bottom:4px; font-size:16px; }
     </style>
 <script src="dev-config.js"></script>
-  <link rel="stylesheet" href="nd-theme-overrides.css">
-<link rel="stylesheet" href="nd-maintenance.css">
+  <link rel="stylesheet" href="nd-v2.css">
 </head>
 <body>
   <header class="header header-logo-only">
@@ -436,7 +435,54 @@
         </div>
       </div>
 
-      <div class="menu-section-title">Pesanan &amp; Dompet</div>
+      <div class="api-form-card" id="ndLocaleBox" style="margin:14px 0;">
+      <h3 style="margin:0 0 8px;font-size:14px;color:var(--nd-accent,#FFC107);"><i class="fa-solid fa-globe"></i> Negara &amp; agama</h3>
+      <label style="font-size:12px;color:#555555;">Cari negara</label>
+      <input type="text" id="akunCountrySearch" class="form-input" placeholder="Cari negara…">
+      <input type="hidden" id="akunCountryCode" value="ID">
+      <label style="font-size:12px;color:#555555;margin-top:8px;display:block;">Agama</label>
+      <select id="akunReligion" class="form-input">
+        <option value="islam">Islam</option>
+        <option value="kristen">Kristen</option>
+        <option value="katolik">Katolik</option>
+        <option value="hindu">Hindu</option>
+        <option value="buddha">Buddha</option>
+        <option value="konghucu">Konghucu</option>
+        <option value="lain">Lainnya</option>
+      </select>
+      <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:#555555;">
+        <input type="checkbox" id="akunRamadan"> Mode Ramadan (pengingat sahur / berbuka)
+      </label>
+      <button type="button" class="btn-pesan" id="btnSaveLocale" style="width:100%;margin-top:10px;">Simpan</button>
+    </div>
+    <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      if (!window.NDLocale) return;
+      var p = NDLocale.load();
+      var c = NDLocale.countryOf(p.country||'ID');
+      document.getElementById('akunCountryCode').value = c.code;
+      document.getElementById('akunCountrySearch').value = c.flag+' '+c.name;
+      document.getElementById('akunReligion').value = p.religion||'islam';
+      document.getElementById('akunRamadan').checked = !!p.ramadan;
+      document.getElementById('btnSaveLocale').onclick = function(){
+        NDLocale.saveProfile({
+          country: document.getElementById('akunCountryCode').value,
+          religion: document.getElementById('akunReligion').value,
+          ramadan: document.getElementById('akunRamadan').checked
+        });
+        alert('Profil negara & agama disimpan');
+        NDLocale.showNudgeBanner();
+      };
+      var inp = document.getElementById('akunCountrySearch');
+      inp.addEventListener('change', function(){
+        var q = inp.value.toLowerCase();
+        var hit = (NDLocale.COUNTRIES||[]).find(function(x){ return x.name.toLowerCase().indexOf(q)>=0||x.code.toLowerCase()===q; });
+        if (hit) { document.getElementById('akunCountryCode').value = hit.code; inp.value = hit.flag+' '+hit.name; }
+      });
+    });
+    </script>
+    
+    <div class="menu-section-title">Pesanan &amp; Dompet</div>
       <div class="menu-list">
         <a class="menu-item" href="riwayat.html">
           <span class="mi-icon"><i class="fa-solid fa-receipt"></i></span>
@@ -492,7 +538,7 @@
   <nav class="bottom-nav nav-5">
     <a href="botwa.html" class="nav-item" data-nav="botwa">
       <span class="nav-icon-wrap"><i class="fa-brands fa-whatsapp"></i></span>
-      <span>Botwa</span>
+      <span>Sewabot</span>
     </a>
     <a href="joki.html" class="nav-item" data-nav="joki">
       <span class="nav-icon-wrap"><i class="fa-solid fa-shield-halved"></i></span>
@@ -742,20 +788,10 @@ document.addEventListener("DOMContentLoaded", function(){
       var c=document.getElementById("ndRoleCard"); if(c) c.remove();
     });
   }
-  // jangan anggap localStorage sebagai login tanpa firebase user
-  setTimeout(function(){
-    try {
-      var u = firebase.auth && firebase.auth().currentUser;
-      if (!u) {
-        var g=document.getElementById("viewGuest"), l=document.getElementById("viewLoggedIn");
-        if(g) g.style.display="block"; if(l) l.style.display="none";
-        localStorage.removeItem("nailong_logged_in");
-      }
-    } catch(e){}
-  }, 900);
+  // status login diatur oleh onAuthChange (tidak dihapus di sini)
 });
 </script>
-  <script src="maintenance.js"></script>
-  <script src="nd-polish.js"></script>
+<script src="nd-db.js"></script>
+<script src="nd-maintenance.js"></script>
 </body>
 </html>

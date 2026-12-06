@@ -5,9 +5,10 @@
  */
 (function () {
   var FREE = [
-    'login.html', 'register.html', 'index.html', 'game.html', 'play.html', 'music.html',
-    'baca.html', 'tema.html', 'channel.html', 'donasi.html',
-    'leaderboard.html', 'tools.html'
+    'login.html', 'register.html', 'game.html', 'play.html', 'music.html',
+    'baca.html', 'tema.html', 'home.html', 'channel.html', 'donasi.html',
+    'leaderboard.html', 'tools.html', 'home.html', 'home.html', 'landing.html',
+    'rental.html', 'hubungi.html', 'maintenance.html', 'akun.html', 'botwa.html', 'antrian.html'
   ];
   var path = (location.pathname || '').split('/').pop() || 'home.html';
   path = path.toLowerCase();
@@ -78,32 +79,15 @@
     return;
   }
 
-  // Halaman terproteksi
-  if (loggedFlag() || currentUser()) {
-    markLogged();
-    bindAuthWatcher();
-    return;
+  // Halaman terproteksi: tunggu status login pertama dari Firebase (sesi dipulihkan dulu)
+  function goLogin() {
+    try { sessionStorage.setItem('nailong_return_after_login', location.pathname.split('/').pop() + location.search + location.hash); } catch (e) {}
+    location.replace('login.html');
   }
-
-  // Tunggu restore Firebase (jangan langsung tendang)
-  var waited = 0;
-  var iv = setInterval(function () {
-    waited += 300;
-    bindAuthWatcher();
-    if (currentUser() || loggedFlag()) {
-      markLogged();
-      clearInterval(iv);
-      return;
-    }
-    if (waited >= 5000) {
-      clearInterval(iv);
-      // masih belum — baru arahkan login sekali
-      try {
-        if (sessionStorage.getItem('nailong_login_gate') === '1') return;
-        sessionStorage.setItem('nailong_login_gate', '1');
-        sessionStorage.setItem('nailong_return_after_login', location.href);
-      } catch (e) {}
-      location.href = 'login.html';
-    }
-  }, 300);
+  if (!window.VoxyyAuth || !VoxyyAuth.onAuthChange) return;
+  VoxyyAuth.onAuthChange(function (user) {
+    if (user) { markLogged(); return; }
+    try { localStorage.removeItem('nailong_logged_in'); } catch (e) {}
+    goLogin();
+  });
 })();
