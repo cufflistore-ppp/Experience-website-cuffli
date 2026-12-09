@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Nailong Digital · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <meta name="description" content="Nailong Digital — Sewabot, Joki, Produk Digital & Jasweb. Order online, bayar QRIS atau saldo.">
@@ -18,7 +18,7 @@
   <meta name="twitter:title" content="Nailong Digital">
   <meta name="twitter:description" content="Pusat layanan Nailong Digital. Order online, bayar QRIS atau saldo.">
   <meta name="twitter:image" content="/og-banner.jpg">
-  <link rel="icon" href="nd-logo-gold.jpg" type="image/jpeg">
+  <link rel="icon" href="nd-logo-search.png" type="image/png">
   <link rel="apple-touch-icon" href="nd-logo-gold.jpg">
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
@@ -75,6 +75,14 @@
       margin-right: 8px;
     }
     .fitur-list li:last-child { border-bottom: none; }
+    .det-actions { display: grid; gap: 8px; margin-top: 14px; }
+    .det-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: #FFFDF6; color: #111; border: 2.5px solid #111;
+      border-radius: 12px; padding: 11px 12px; font-weight: 800; font-size: 14px;
+      text-decoration: none; cursor: pointer; box-shadow: 3px 3px 0 #111;
+    }
+    .det-btn-main { background: #FFD600; }
   </style>
   <link rel="stylesheet" href="nd-v2.css">
 </head>
@@ -135,6 +143,45 @@
   <script src="auth-guard.js"></script>
   <script src="account-widget.js"></script>
   <script>
+
+    let detWa = "6285124697215";
+    async function loadDetWa() {
+      try {
+        if (window.NDDB) {
+          const w = await NDDB.get("nd_settings/kontak/wa");
+          if (w) detWa = String(w).replace(/\D/g, "");
+        }
+      } catch (e) {}
+    }
+
+    function setDetMsg(t) {
+      const m = document.getElementById("detMsg");
+      if (m) m.textContent = t;
+    }
+
+    function bindDetailActions(item, shareUrl) {
+      const cartBtn = document.getElementById("detCart");
+      if (cartBtn) cartBtn.onclick = function () {
+        try {
+          const cart = JSON.parse(localStorage.getItem("nd_cart") || "[]");
+          if (!cart.some(c => c.id === item.id)) {
+            cart.push({ id: item.id, judul: item.judul, harga: item.harga, toko: item.toko || item.store || "Nailong Digital", at: Date.now() });
+            localStorage.setItem("nd_cart", JSON.stringify(cart));
+          }
+          setDetMsg("Ditambahkan ke keranjang. Buka menu Keranjang untuk bayar.");
+        } catch (e) { setDetMsg("Gagal menyimpan keranjang di perangkat ini."); }
+      };
+      const shareBtn = document.getElementById("detShare");
+      if (shareBtn) shareBtn.onclick = async function () {
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          setDetMsg("Link produk sudah disalin.");
+        } catch (e) {
+          setDetMsg("Salin manual: " + shareUrl);
+        }
+      };
+    }
+
     function loadDetailProduk() {
       const params = new URLSearchParams(window.location.search);
       const id = parseInt(params.get("id") || "1", 10);
@@ -152,45 +199,55 @@
 
       const harga = "Rp " + Number(item.harga).toLocaleString("id-ID");
 
+      const toko = item.toko || item.store || "Nailong Digital";
+      const shareUrl = location.origin + location.pathname.replace(/[^\/]*$/, "") + "detail-produk.html?id=" + item.id;
+      const waText = encodeURIComponent("Halo, saya mau tanya produk: " + item.judul);
+
       el.innerHTML = `
         <div class="order-header" style="margin-bottom:16px;">
           <img src="nd-logo-gold.jpg" class="order-logo" alt="Nailong">
           <div>
             <h3>${item.judul}</h3>
-            <p>Nailong · <span class="tag">${item.status || "Digital"}</span> · <span class="tag aman">Aman</span></p>
+            <p>Toko: <b>${toko}</b> · <span class="tag">${item.status || "Digital"}</span> · <span class="tag aman">Aman</span></p>
           </div>
         </div>
 
         <div class="badge">PRODUK DIGITAL</div>
         <div class="produk-detail-card" style="margin-top:12px;">
-          ${item.img ? `<img src="${item.img}" alt="${item.judul}" class="produk-detail-img" onerror="this.style.display=\'none\'">` : ""}
+          ${item.img ? `<img src="${item.img}" alt="${item.judul}" class="produk-detail-img" onerror="this.style.display='none'">` : ""}
           <span class="produk-status">${item.status || "TERSEDIA"}</span>
           <h2>${item.judul}</h2>
-          <p style="font-size:13px;color:#bbb;line-height:1.5;">${item.deskripsi || ""}</p>
-          
+          <p style="font-size:13px;color:#111;line-height:1.5;">${item.deskripsi || ""}</p>
+
           <div class="produk-harga-big">${harga}</div>
 
-          <h4 style="font-size:14px;margin-top:8px;color:#FF6F00;">Yang kamu dapat:</h4>
+          <h4 style="font-size:14px;margin-top:8px;color:#111;">Yang kamu dapat:</h4>
           <ul class="fitur-list">
             ${(item.fitur || []).map(f => `<li> ${f}</li>`).join("")}
           </ul>
 
-          <a href="pesan.html?type=produk&id=${item.id}" class="btn-pesan" style="display:block;text-align:center;text-decoration:none;margin-top:16px;">
-            Pesan Produk Ini
-          </a>
+          <div class="det-actions">
+            <a href="pesan.html?type=produk&id=${item.id}" class="det-btn det-btn-main"><i class="fa-solid fa-credit-card"></i> Bayar Sekarang</a>
+            <button type="button" class="det-btn" id="detCart"><i class="fa-solid fa-cart-plus"></i> Masukkan Keranjang</button>
+            <a href="https://wa.me/${detWa}?text=${waText}" target="_blank" rel="noopener" class="det-btn"><i class="fa-brands fa-whatsapp"></i> Tanya lewat WhatsApp</a>
+            <a href="hubungi.html?produk=${item.id}" class="det-btn"><i class="fa-solid fa-comments"></i> Chat lewat website</a>
+            <button type="button" class="det-btn" id="detShare"><i class="fa-solid fa-link"></i> Salin link produk</button>
+          </div>
+          <p id="detMsg" style="font-size:12px;font-weight:700;margin-top:8px;color:#111;"></p>
         </div>
 
         <div class="info-box" style="margin-top:16px;">
           <h4>Bedanya dengan Joki?</h4>
-          <p style="font-size:12px;color:#bbb;">
+          <p style="font-size:12px;color:#111;">
             <b>Produk Digital</b> = file / jasa sekali beli, dikirim setelah bayar.<br>
             <b>Joki Kontak</b> = layanan push kontak berdurasi (1 hari, 2 hari, dst).
           </p>
         </div>
-      `;
+`;
+      bindDetailActions(item, shareUrl);
     }
 
-    document.addEventListener("DOMContentLoaded", loadDetailProduk);
+    document.addEventListener("DOMContentLoaded", async function () { await loadDetWa(); loadDetailProduk(); });
   </script>
 
   <script src="chat-system.js"></script>
@@ -202,5 +259,6 @@
   <script src="nav.js"></script>
 <script src="nd-db.js"></script>
 <script src="nd-maintenance.js"></script>
+<script src="nd-light.js"></script>
 </body>
 </html>

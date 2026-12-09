@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Bot Custom · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" href="nd-logo-search.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <style>
+    .bc-wrap { padding: 14px 16px 110px; max-width: 520px; margin: 0 auto; }
+    .bc-title { font-size: 22px; font-weight: 900; color: #111; margin: 8px 0 4px; }
+    .bc-sub { font-size: 13px; color: #111; font-weight: 700; margin-bottom: 14px; }
+    .bc-card { background: #FFFDF6; border: 2.5px solid #111; border-radius: 14px; box-shadow: 3px 3px 0 #111; padding: 14px; }
+    .bc-card label { font-size: 13px; font-weight: 800; color: #111; display: block; margin-top: 10px; }
+    .bc-input { width: 100%; padding: 10px; border: 2.5px solid #111; border-radius: 10px; font-size: 14px; margin-top: 6px; box-sizing: border-box; background: #fff; color: #111; }
+    .bc-btn { display: block; width: 100%; margin-top: 14px; padding: 11px; border: 2.5px solid #111; border-radius: 12px; background: #FFD600; color: #111; font-weight: 900; font-size: 14px; cursor: pointer; box-shadow: 2px 2px 0 #111; }
+    .bc-msg { font-size: 12px; font-weight: 800; color: #111; margin-top: 8px; min-height: 16px; }
+  </style>
+  <link rel="stylesheet" href="nd-v2.css">
+</head>
+<body>
+  <header class="header header-logo-only">
+    <div class="brand brand-centered">
+      <div class="logo-text-wrap">
+        <img src="nd-logo-gold.jpg" alt="ND" class="logo-full">
+        <div class="nd-brand-text">𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="bc-wrap">
+    <div class="bc-title">Bot Custom</div>
+    <div class="bc-sub">Gratis, tanpa langganan. Ganti nama bot sesuai keinginanmu.</div>
+    <div class="bc-card">
+      <label for="bcName">Nama bot</label>
+      <input id="bcName" class="bc-input" maxlength="40" placeholder="Contoh: Bot Toko Saya">
+      <label for="bcType">Jenis bot</label>
+      <select id="bcType" class="bc-input">
+        <option value="wa">Bot WhatsApp</option>
+        <option value="tg">Bot Telegram</option>
+      </select>
+      <button type="button" class="bc-btn" id="bcSave">Simpan nama bot</button>
+      <p class="bc-msg" id="bcMsg"></p>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="global-orders.js"></script>
+  <script src="auth.js"></script>
+  <script src="nd-db.js"></script>
+  <script>
+    function setMsg(t) { document.getElementById('bcMsg').textContent = t; }
+    function waitUser() {
+      return new Promise(function (resolve) {
+        if (window.VoxyyAuth && VoxyyAuth.onAuthChange) VoxyyAuth.onAuthChange(function (u) { resolve(u); });
+        else resolve(null);
+      });
+    }
+    async function boot() {
+      var user = await waitUser();
+      if (!user) { location.replace('login.html?next=bot-custom.html'); return; }
+      var cur = (await NDDB.get('nd_users/' + user.uid + '/customBot')) || {};
+      if (cur.name) document.getElementById('bcName').value = cur.name;
+      if (cur.type) document.getElementById('bcType').value = cur.type;
+      document.getElementById('bcSave').onclick = async function () {
+        var name = document.getElementById('bcName').value.trim();
+        var type = document.getElementById('bcType').value;
+        if (name.length < 2) { setMsg('Nama bot minimal 2 karakter.'); return; }
+        try {
+          await NDDB.db().ref('nd_users/' + user.uid + '/customBot').set({ name: name, type: type, updatedAt: Date.now() });
+          setMsg('Nama bot tersimpan: ' + name);
+        } catch (e) { setMsg('Gagal menyimpan: ' + (e.message || e)); }
+      };
+    }
+    document.addEventListener('DOMContentLoaded', boot);
+  </script>
+
+  <script src="nav.js"></script>
+  <script src="nd-maintenance.js"></script>
+  <script src="nd-light.js"></script>
+</body>
+</html>

@@ -5,7 +5,7 @@
  */
 (function () {
   var FREE = [
-    'login.html', 'register.html', 'game.html', 'play.html', 'music.html',
+    'login.html', 'register.html', 'music.html',
     'baca.html', 'tema.html', 'home.html', 'channel.html', 'donasi.html',
     'leaderboard.html', 'tools.html', 'home.html', 'home.html', 'landing.html',
     'rental.html', 'hubungi.html', 'maintenance.html', 'akun.html', 'botwa.html', 'antrian.html'

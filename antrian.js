@@ -36,11 +36,15 @@ async function fetchOrders() {
   }
 }
 
+function normKode(k) {
+  return String(k || "").trim().toUpperCase().replace(/^(EJ|NJ)-/, "NJ-");
+}
+
 function findOrderByKode(orders, kode) {
   if (!kode) return null;
-  const target = String(kode).trim().toUpperCase();
+  const target = normKode(kode);
   return (orders || []).find(
-    (o) => String(o.kode || "").toUpperCase() === target
+    (o) => normKode(o.kode) === target
   ) || null;
 }
 
@@ -355,7 +359,7 @@ function row(label, value, extraClass) {
 function syncSearchInput(kode) {
   const input = document.getElementById("searchOrder");
   if (!input) return;
-  input.value = kode || "";
+  input.value = String(kode || "").replace(/^EJ-/i, "NJ-");
 }
 
 async function restoreSavedKodeToInput() {
