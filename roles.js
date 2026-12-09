@@ -1,18 +1,29 @@
 /**
  * Nailong Digital — Role & Partner system
- * Roles: pengunjung | partner | paid_promote | founder | buyer_sultan_1|2|3
+ * Roles: founder | owner | partner | paid_promote | buyer_sultan | pengunjung
  * Data di Firebase RTDB agar tidak hilang saat update website.
  */
 (function () {
+  // 6 role: founder, owner (diangkat founder), partner, paid_promote, buyer_sultan, pengunjung
   var ROLES = {
-    pengunjung: { label: 'Pengunjung', color: '#555' },
+    founder: { label: 'Founder', color: '#111' },
+    owner: { label: 'Owner', color: '#111' },
     partner: { label: 'Partner', color: '#FF8C00' },
     paid_promote: { label: 'Paid Promote', color: '#FFD600' },
-    founder: { label: 'Founder', color: '#111' },
-    buyer_sultan_1: { label: 'Buyer Sultan #1', color: '#FFD600' },
-    buyer_sultan_2: { label: 'Buyer Sultan #2', color: '#FF8C00' },
-    buyer_sultan_3: { label: 'Buyer Sultan #3', color: '#c9a227' }
+    buyer_sultan: { label: 'Buyer Sultan', color: '#c9a227' },
+    pengunjung: { label: 'Pengunjung', color: '#555' }
   };
+
+  // role lama (buyer_sultan_1/2/3) dianggap buyer_sultan
+  function normRole(r) {
+    r = String(r || '');
+    if (r.indexOf('buyer_sultan') === 0) return 'buyer_sultan';
+    return ROLES[r] ? r : 'pengunjung';
+  }
+
+  function emailKey(e) {
+    return String(e || '').trim().toLowerCase().replace(/[.#$\[\]\/]/g, '_');
+  }
 
   var FOUNDER_EMAILS = [
     'raffliraffli649@gmail.com'
@@ -47,7 +58,13 @@
     var ref = db().ref('nd_users/' + uid);
     var snap = await ref.once('value');
     var cur = snap.val() || {};
-    var role = cur.role || 'pengunjung';
+    var role = normRole(cur.role);
+    var em = String(user.email || '').toLowerCase();
+    if (role === 'owner' || role === 'pengunjung') {
+      // owner diangkat founder lewat email (nd_owners/{email})
+      var ownSnap = em ? await db().ref('nd_owners/' + emailKey(em)).once('value') : null;
+      role = (ownSnap && ownSnap.val()) ? 'owner' : (role === 'owner' ? 'pengunjung' : role);
+    }
     if (isFounder(user)) role = 'founder';
     var patch = {
       uid: uid,
@@ -66,6 +83,25 @@
       localStorage.setItem('nd_profile_cache', JSON.stringify(cache));
     } catch (e) {}
     return Object.assign({}, cur, patch);
+  }
+
+  async function appointOwner(email) {
+    if (!db()) throw new Error('Database offline');
+    var k = emailKey(email);
+    if (!k || k.indexOf('@') < 0) throw new Error('Email tidak valid');
+    await db().ref('nd_owners/' + k).set({ email: String(email).trim().toLowerCase(), at: Date.now() });
+  }
+
+  async function removeOwner(email) {
+    if (!db()) throw new Error('Database offline');
+    await db().ref('nd_owners/' + emailKey(email)).remove();
+  }
+
+  async function listOwners() {
+    if (!db()) return [];
+    var snap = await db().ref('nd_owners').once('value');
+    var all = snap.val() || {};
+    return Object.keys(all).map(function (k) { return all[k]; });
   }
 
   async function getProfile(uid) {
@@ -191,6 +227,16 @@
 
   async function saveStore(uid, data) {
     if (!db() || !uid) return;
+    var want = String((data && data.name) || '').trim().toLowerCase();
+    if (want) {
+      var all = (await db().ref('nd_stores').once('value')).val() || {};
+      var dup = Object.keys(all).some(function (k) {
+        if (k === uid) return false;
+        var nm = String((all[k] && all[k].name) || '').trim().toLowerCase();
+        return nm && nm === want;
+      });
+      if (dup) throw new Error('Nama toko sudah digunakan, pilih nama lain');
+    }
     await db().ref('nd_stores/' + uid).update(Object.assign({}, data, { updatedAt: Date.now() }));
     await db().ref('nd_users/' + uid).update({
       storeName: data.name || '',
@@ -205,9 +251,9 @@
     for (var i = 0; i < top3.length && i < 3; i++) {
       var t = top3[i];
       if (!t.uid) continue;
-      var role = 'buyer_sultan_' + (i + 1);
+      var role = 'buyer_sultan';
       var cur = await getProfile(t.uid);
-      if (cur && (cur.role === 'founder' || cur.role === 'partner' || cur.role === 'paid_promote')) continue;
+      if (cur && (cur.role === 'founder' || cur.role === 'owner' || cur.role === 'partner' || cur.role === 'paid_promote')) continue;
       await setRole(t.uid, role, { trxCount: t.trxCount || 0 });
     }
   }
@@ -294,6 +340,10 @@
 
   window.NDRoles = {
     ROLES: ROLES,
+    normRole: normRole,
+    appointOwner: appointOwner,
+    removeOwner: removeOwner,
+    listOwners: listOwners,
     PRICE: PRICE,
     FOUNDER_EMAILS: FOUNDER_EMAILS,
     isFounder: isFounder,

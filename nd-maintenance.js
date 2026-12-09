@@ -32,12 +32,8 @@
       if (!u) {
         // tamu juga dihitung; go() dipanggil lagi saat data maintenance datang
       }
-      if (u && !isFounder) {
-        NDDB.db().ref('nd_users/' + u.uid + '/role').once('value').then(function (s) {
-          if (s.val() === 'founder') isFounder = true;
-          go();
-        }).catch(function () { go(); });
-      }
+      // bypass maintenance hanya untuk email founder (tanpa cek role di database)
+      if (u && !isFounder) go();
     });
     NDDB.on('nd_settings/maintenance', function (v) {
       maintOn = !!(v && v.on === true);

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Paket Langganan Bot · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" href="nd-logo-search.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <style>
+    .lb-wrap { padding: 14px 16px 110px; max-width: 520px; margin: 0 auto; }
+    .lb-title { font-size: 22px; font-weight: 900; color: #111; margin: 8px 0 4px; }
+    .lb-sub { font-size: 13px; color: #111; font-weight: 700; margin-bottom: 14px; }
+    .lb-card {
+      background: #FFFDF6; border: 2.5px solid #111; border-radius: 14px;
+      box-shadow: 3px 3px 0 #111; padding: 14px; margin-bottom: 14px;
+    }
+    .lb-card h3 { font-size: 17px; color: #111; margin: 0 0 6px; }
+    .lb-card p { font-size: 13px; color: #111; margin: 4px 0; font-weight: 600; }
+    .lb-price { font-size: 22px; font-weight: 900; color: #111; margin: 8px 0; }
+    .lb-btn {
+      display: block; width: 100%; text-align: center; padding: 11px; border: 2.5px solid #111;
+      border-radius: 12px; background: #FFD600; color: #111; font-weight: 900; font-size: 14px;
+      text-decoration: none; cursor: pointer; box-shadow: 2px 2px 0 #111; margin-top: 8px;
+    }
+    .lb-btn.alt { background: #FFFDF6; }
+    .lb-input { width: 100%; padding: 10px; border: 2.5px solid #111; border-radius: 10px; font-size: 14px; margin-top: 6px; box-sizing: border-box; }
+    .lb-msg { font-size: 12px; font-weight: 800; color: #111; margin-top: 8px; min-height: 16px; }
+  </style>
+  <link rel="stylesheet" href="nd-v2.css">
+</head>
+<body>
+  <header class="header header-logo-only">
+    <div class="brand brand-centered">
+      <div class="logo-text-wrap">
+        <img src="nd-logo-gold.jpg" alt="ND" class="logo-full">
+        <div class="nd-brand-text">𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="lb-wrap">
+    <div class="lb-title">Sewabot</div>
+    <div class="lb-sub">Bot hanya bisa dipakai setelah langganan aktif. Pilih paket di bawah.</div>
+
+    <div class="lb-card">
+      <h3><i class="fa-brands fa-whatsapp"></i> Paket Langganan Bot WA</h3>
+      <p>Bot WhatsApp untuk JPM / Jaga. Aktif 30 hari setelah pembayaran di-ACC founder.</p>
+      <div class="lb-price" id="priceWa">Memuat harga...</div>
+      <button type="button" class="lb-btn" data-plan="wa">Langganan Bot WA</button>
+    </div>
+
+    <div class="lb-card">
+      <h3><i class="fa-brands fa-telegram"></i> Paket Langganan Bot Telegram</h3>
+      <p>Bot Telegram. Aktif 30 hari setelah pembayaran di-ACC founder.</p>
+      <div class="lb-price" id="priceTg">Memuat harga...</div>
+      <button type="button" class="lb-btn" data-plan="tg">Langganan Bot Telegram</button>
+    </div>
+
+    <div class="lb-card">
+      <h3><i class="fa-solid fa-robot"></i> Bot Custom (gratis, tanpa langganan)</h3>
+      <p>Ganti nama bot sesuai keinginanmu, misalnya bukan Nailong lagi. Tidak perlu langganan.</p>
+      <a href="bot-custom.html" class="lb-btn alt">Atur Bot Custom</a>
+    </div>
+
+    <p class="lb-msg" id="lbMsg"></p>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="global-orders.js"></script>
+  <script src="auth.js"></script>
+  <script src="nd-db.js"></script>
+  <script>
+    var PLAN = {
+      wa: { judul: 'Langganan Bot WA', kind: 'botsub_wa' },
+      tg: { judul: 'Langganan Bot Telegram', kind: 'botsub_tg' }
+    };
+    var PRICES = {};
+    function rupiah(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
+    function setMsg(t) { document.getElementById('lbMsg').textContent = t; }
+
+    async function loadPrices() {
+      var v = {};
+      try { v = (await NDDB.get('nd_settings/paket_bot')) || {}; } catch (e) {}
+      PRICES = v;
+      document.getElementById('priceWa').textContent = v.wa && v.wa.harga ? rupiah(v.wa.harga) + ' / 30 hari' : 'Harga belum diatur founder';
+      document.getElementById('priceTg').textContent = v.tg && v.tg.harga ? rupiah(v.tg.harga) + ' / 30 hari' : 'Harga belum diatur founder';
+    }
+
+    async function order(plan) {
+      var user = firebase.auth().currentUser;
+      if (!user) { location.href = 'login.html?next=langganan-bot.html'; return; }
+      var p = PLAN[plan];
+      var harga = PRICES[plan] && PRICES[plan].harga;
+      if (!harga) { setMsg('Harga paket ini belum diatur founder. Hubungi founder dulu.'); return; }
+      var kode = 'NJ-' + Date.now().toString().slice(-8);
+      try {
+        await VoxyyOrders.addOrder({
+          kode: kode, judul: p.judul, paket: p.judul, kind: p.kind, uid: user.uid,
+          harga: Number(harga), amount: Number(harga), status: 'Belum Bayar', acc: false,
+          createdAt: Date.now()
+        });
+        setMsg('Pesanan ' + kode + ' dibuat. Bayar lalu kirim bukti ke founder, langganan aktif setelah di-ACC.');
+        var wa = (await NDDB.get('nd_settings/kontak/wa')) || '6285124697215';
+        var txt = encodeURIComponent('Halo, saya mau bayar ' + p.judul + ' kode ' + kode);
+        setTimeout(function () { location.href = 'https://wa.me/' + wa + '?text=' + txt; }, 900);
+      } catch (e) {
+        setMsg('Gagal membuat pesanan: ' + (e.message || e));
+      }
+    }
+
+    document.querySelectorAll('[data-plan]').forEach(function (b) {
+      b.onclick = function () { order(b.getAttribute('data-plan')); };
+    });
+    document.addEventListener('DOMContentLoaded', loadPrices);
+  </script>
+
+  <script src="nav.js"></script>
+  <script src="nd-maintenance.js"></script>
+  <script src="nd-light.js"></script>
+</body>
+</html>

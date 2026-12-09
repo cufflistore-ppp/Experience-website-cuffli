@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Ruangan Kerja Founder · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
@@ -78,6 +78,27 @@
         <h3><i class="fa-solid fa-circle-check"></i> ACC pesanan</h3>
         <p style="font-size:12px;margin-bottom:8px;">Pesanan yang belum di-ACC. Setelah di-ACC, pesanan diteruskan ke proses.</p>
         <div id="listAcc">Memuat...</div>
+      </div>
+      <div class="f-card" id="ndReactCard">
+        <h3><i class="fa-solid fa-server"></i> Server & API Reaction Saluran</h3>
+        <p style="font-size:12px;margin-bottom:8px;">Data ini hanya bisa dibaca founder. Dipakai server untuk kirim reaction. Kosongkan kolom API key kalau tidak ingin mengganti.</p>
+        <label style="font-size:12px;font-weight:800">IP server</label>
+        <input id="reIp" placeholder="contoh: 203.0.113.10">
+        <label style="font-size:12px;font-weight:800">API key reaction</label>
+        <input id="reKey" type="password" placeholder="tempel API key">
+        <label style="font-size:12px;font-weight:800">Limit reaction per hari</label>
+        <input id="reLimit" type="number" min="0" placeholder="contoh: 100">
+        <button class="f-btn" type="button" id="btnReSave" style="text-align:center;background:#FFD600">Simpan</button>
+        <p id="reMsg" style="font-weight:800;font-size:12px"></p>
+        <p id="reNow" style="font-size:12px"></p>
+      </div>
+      <div class="f-card" id="ndOwnerCard">
+        <h3><i class="fa-solid fa-user-shield"></i> Angkat Owner</h3>
+        <p style="font-size:12px;margin-bottom:8px;">Masukkan email akun Google/email yang mau dijadikan owner. Owner membantu founder (fitur lebih sedikit dari founder).</p>
+        <input id="ownerEmail" placeholder="email@contoh.com" inputmode="email">
+        <button class="f-btn" type="button" id="btnOwnerAdd" style="text-align:center;background:#FFD600">Angkat jadi owner</button>
+        <p id="ownerMsg" style="font-weight:800;font-size:12px"></p>
+        <div id="listOwner" style="margin-top:8px">Memuat...</div>
       </div>
       <div class="f-card" id="ndMidtransCard">
         <h3><i class="fa-solid fa-credit-card"></i> Pembayaran Midtrans</h3>
@@ -176,13 +197,20 @@
       return;
     }
     var prof=await NDRoles.ensureUserProfile(user);
-    if(!NDRoles.isFounder(user) && (!prof||prof.role!=='founder')){
+    // Founder room hanya untuk email founder (bukan dari role di database)
+    var isOwner=false;
+    if(!NDRoles.isFounder(user)){
       document.getElementById('lock').style.display='block';
       document.getElementById('panel').style.display='none';
       return;
     }
     document.getElementById('lock').style.display='none';
     document.getElementById('panel').style.display='block';
+    if(isOwner){
+      // owner: tanpa maintenance & kelola owner (hanya founder)
+      ['ndMaintCard','ndOwnerCard'].forEach(function(id){var el=document.getElementById(id); if(el) el.style.display='none';});
+    }
+    if(!isOwner) await loadOwners();
     var partners=await NDRoles.listApplications('partner','pending');
     var paids=await NDRoles.listApplications('paid_promote','pending');
     renderApps(document.getElementById('listPartner'), partners, 'partner');
@@ -213,6 +241,70 @@
     await NDDB.db().ref('nd_settings/kontak').update({wa:wa,updatedAt:Date.now()});
     document.getElementById('kontakMsg').textContent='Nomor tersimpan: '+wa;
   };
+  // Aktivasi setelah ACC: langganan bot (30 hari) atau role partner/paid promote
+  async function activateOrder(o){
+    if(!o||!o.uid) return;
+    var kind=String(o.kind||'');
+    var now=Date.now();
+    if(kind==='botsub_wa'||kind==='botsub_tg'){
+      var k=kind==='botsub_wa'?'wa':'tg';
+      await NDDB.db().ref('nd_users/'+o.uid+'/botSub/'+k).set({until:now+30*86400000,paidAt:now,orderKode:o.kode||''});
+    }else if(kind==='role_partner'||kind==='role_paid_promote'){
+      await NDRoles.setRole(o.uid, kind==='role_partner'?'partner':'paid_promote', {storeEnabled:true,groupJoined:true,roleOrderKode:o.kode||''});
+    }
+  }
+
+  async function loadOwners(){
+    var el=document.getElementById('listOwner');
+    var rows=await NDRoles.listOwners();
+    if(!rows.length){el.innerHTML='<p style="font-size:12px;font-weight:700">Belum ada owner.</p>';return}
+    el.innerHTML=rows.map(function(r){
+      return '<div class="row-app"><b>'+(r.email||'-')+'</b><div><button type="button" data-rm="'+(r.email||'')+'">Cabut</button></div></div>';
+    }).join('');
+    el.querySelectorAll('[data-rm]').forEach(function(b){
+      b.onclick=async function(){
+        await NDRoles.removeOwner(b.getAttribute('data-rm'));
+        loadOwners();
+      };
+    });
+  }
+
+  async function loadReaction(){
+    var v=(await NDDB.get('nd_secrets/reaction'))||{};
+    document.getElementById('reIp').value=v.ip||'';
+    document.getElementById('reLimit').value=v.limit!=null?v.limit:'';
+    var k=v.apiKey?('••••'+String(v.apiKey).slice(-4)):'belum diisi';
+    document.getElementById('reNow').textContent='API key tersimpan: '+k+(v.updatedAt?' · update '+new Date(v.updatedAt).toLocaleString('id-ID'):'');
+  }
+  document.getElementById('btnReSave').onclick=async function(){
+    var msg=document.getElementById('reMsg');
+    try{
+      var cur=(await NDDB.get('nd_secrets/reaction'))||{};
+      var key=document.getElementById('reKey').value.trim();
+      var data={
+        ip:document.getElementById('reIp').value.trim(),
+        limit:Number(document.getElementById('reLimit').value)||0,
+        apiKey:key||cur.apiKey||'',
+        updatedAt:Date.now()
+      };
+      await NDDB.db().ref('nd_secrets/reaction').set(data);
+      document.getElementById('reKey').value='';
+      msg.textContent='Tersimpan.';
+      loadReaction();
+    }catch(e){ msg.textContent=e.message||'Gagal menyimpan'; }
+  };
+  loadReaction().catch(function(){});
+  document.getElementById('btnOwnerAdd').onclick=async function(){
+    var em=document.getElementById('ownerEmail').value.trim().toLowerCase();
+    var msg=document.getElementById('ownerMsg');
+    try{
+      await NDRoles.appointOwner(em);
+      msg.textContent='Owner tersimpan: '+em+' (berlaku saat orang itu login)';
+      document.getElementById('ownerEmail').value='';
+      loadOwners();
+    }catch(e){ msg.textContent=e.message||'Gagal'; }
+  };
+
   async function loadAcc(){
     var el=document.getElementById('listAcc');
     var all=(await NDDB.get('orders'))||{};
@@ -227,7 +319,10 @@
     el.querySelectorAll('[data-acc]').forEach(function(b){
       b.onclick=async function(){
         var user=firebase.auth().currentUser;
-        await NDDB.db().ref('orders/'+b.getAttribute('data-acc')).update({acc:true,accAt:Date.now(),accBy:user?user.uid:''});
+        var key=b.getAttribute('data-acc');
+        var ord=(await NDDB.get('orders/'+key))||{};
+        await NDDB.db().ref('orders/'+key).update({acc:true,accAt:Date.now(),accBy:user?user.uid:''});
+        try{ await activateOrder(ord); }catch(e){ alert('ACC tersimpan, tapi aktivasi gagal: '+(e.message||e)); }
         loadAcc();
       };
     });
@@ -258,5 +353,6 @@
   </script>
 <script src="nd-db.js"></script>
 <script src="nd-maintenance.js"></script>
+<script src="nd-light.js"></script>
 </body>
 </html>

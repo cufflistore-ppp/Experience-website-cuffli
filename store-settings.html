@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no, viewport-fit=cover">
 <title>QRIS & Kontak Toko · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="style.css"><script src="theme.js"></script>
@@ -42,8 +42,14 @@ document.addEventListener("DOMContentLoaded", async function() {
     sn.value=st.name||""; sp.value=st.photo||""; sb.value=st.banner||""; sq.value=st.qris||"";
     swa.value=st.wa||""; stg.value=st.telegram||""; sc.value=st.contactMode||"wa"; sg.value=st.groupLink||"";
     save.onclick = async function() {
-      await NDRoles.saveStore(user.uid, {name:sn.value, photo:sp.value, banner:sb.value, qris:sq.value, wa:swa.value, telegram:stg.value, contactMode:sc.value, groupLink:sg.value, enabled:true});
-      m.textContent = "Tersimpan di Firebase (aman saat update website)";
+      m.style.color = "#111";
+      try {
+        await NDRoles.saveStore(user.uid, {name:sn.value.trim(), photo:sp.value, banner:sb.value, qris:sq.value, wa:swa.value, telegram:stg.value, contactMode:sc.value, groupLink:sg.value, enabled:true});
+        m.textContent = "Tersimpan di Firebase (aman saat update website)";
+      } catch (e) {
+        m.style.color = "#E53935";
+        m.textContent = (e && e.message) ? e.message : "Gagal menyimpan";
+      }
     };
   } else if (page === "buyer-manen.html") {
     var snap = await firebase.database().ref("nd_buyer_manen").once("value");
@@ -72,4 +78,5 @@ document.addEventListener("DOMContentLoaded", async function() {
 });
 </script><script src="nd-db.js"></script>
 <script src="nd-maintenance.js"></script>
+<script src="nd-light.js"></script>
 </body></html>

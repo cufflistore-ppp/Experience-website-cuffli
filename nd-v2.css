@@ -306,3 +306,157 @@ input, select, textarea {
 
 /* Kartu pp home dimatikan (tanpa indent) */
 .home-profile, .syam-profile { display: none !important; }
+
+/* Garis tiga: disusun ke bawah (vertikal) */
+header.header .btn-hamburger-right {
+  flex-direction: column !important;
+  gap: 0;
+}
+header.header .btn-hamburger-right span {
+  display: block !important;
+  width: 18px !important;
+  height: 2px !important;
+  margin: 2px 0 !important;
+}
+/* Tidak ada efek kaca */
+* { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+
+/* Garis tiga pojok kanan atas: harus hitam (bukan krem) dan tersusun vertikal */
+html body header.header .btn-hamburger-right {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #FFFDF6 !important;
+  color: #111111 !important;
+}
+html body header.header .btn-hamburger-right span {
+  display: block !important;
+  width: 18px !important;
+  height: 2.5px !important;
+  margin: 2.5px 0 !important;
+  background: #111111 !important;
+  border-radius: 2px !important;
+}
+
+/* ---------- Nav bawah FLOATING: tombol bulat mengambang, kuning hanya di lingkaran aktif ---------- */
+html body .bottom-nav.nd-nav {
+  position: fixed !important;
+  left: 50%; transform: translateX(-50%) !important;
+  bottom: 12px !important;
+  width: calc(100% - 20px) !important;
+  max-width: 560px;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-end !important;
+  gap: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  z-index: 1000;
+}
+html body .bottom-nav.nd-nav .nav-item {
+  flex: 1 1 0; min-width: 0;
+  display: flex !important;
+  flex-direction: column; align-items: center; justify-content: flex-end;
+  gap: 4px; padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #111111 !important;
+  text-decoration: none;
+}
+html body .bottom-nav.nd-nav .nav-item.active {
+  background: transparent !important;
+  border: 0 !important;
+}
+html body .bottom-nav.nd-nav .nav-icon-wrap {
+  display: inline-flex !important;
+  align-items: center; justify-content: center;
+  width: 48px !important; height: 48px !important;
+  min-width: 48px !important; min-height: 48px !important;
+  border-radius: 50% !important;
+  background: #FFFDF6 !important;
+  border: 2.5px solid #111111 !important;
+  box-shadow: 3px 3px 0 #111111 !important;
+}
+html body .bottom-nav.nd-nav .nav-item.active .nav-icon-wrap {
+  background: #FFD600 !important;
+}
+html body .bottom-nav.nd-nav .nav-icon-wrap i,
+html body .bottom-nav.nd-nav .nav-item i {
+  font-size: 18px; color: #111111 !important;
+}
+html body .bottom-nav.nd-nav .nav-label {
+  font-size: 9px; font-weight: 800; line-height: 1.1;
+  text-align: center; color: #111111 !important;
+  max-width: 52px; white-space: normal; word-break: keep-all;
+}
+
+/* Tombol upload foto profil: sembunyikan input file bawaan (teks "1 file dipilih") */
+.nd-upload-btn input[type="file"] { display: none !important; width: 0 !important; height: 0 !important; }
+
+/* Ruang di bawah halaman supaya konten tidak tertutup nav bawah yang floating */
+html body { padding-bottom: 110px !important; }
+
+/* Kotak pencarian persegi panjang tepat di bawah banner */
+html body .nd-search {
+  display: flex !important; align-items: center; gap: 10px;
+  margin: 12px 16px 0; padding: 0 14px; height: 50px; box-sizing: border-box;
+  background: #FFFDF6 !important; border: 2.5px solid #111 !important; border-radius: 12px !important;
+  box-shadow: 3px 3px 0 #111 !important;
+}
+html body .nd-search i { color: #111; font-size: 15px; }
+html body .nd-search input {
+  flex: 1; min-width: 0; border: 0 !important; outline: none; background: transparent !important;
+  font-size: 15px; color: #111 !important; font-weight: 700; box-shadow: none !important;
+}
+html body .nd-search input::placeholder { color: #555 !important; font-weight: 600; }
+
+/* ---------- FULL LAYAR di semua perangkat (HP, iPhone, Android, Windows/desktop) ---------- */
+/* hapus bingkai "HP di tengah" di layar lebar (style.css @media min-width 768px) */
+@media (min-width: 768px) {
+  html body {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    background: #FFFDF6 !important;
+    background-image: none !important;
+  }
+}
+html, body { min-height: 100%; height: auto; }
+html body { min-height: 100vh; min-height: 100dvh; background-attachment: scroll !important; }
+/* area aman untuk notch iPhone / layar penuh Android */
+html body {
+  padding-left: env(safe-area-inset-left) !important;
+  padding-right: env(safe-area-inset-right) !important;
+}
+html body .bottom-nav.nd-nav {
+  bottom: calc(12px + env(safe-area-inset-bottom)) !important;
+}
+/* banner & kotak cari: lebar sama di semua layar (full) */
+html body .banner.banner-video { max-width: none !important; width: calc(100% - 32px) !important; margin-left: 16px !important; margin-right: 16px !important; }
+
+/* Banner video: pas (tidak terpotong, tidak ada ruang kosong), sedikit lebih ke bawah */
+html body .banner.banner-video {
+  aspect-ratio: auto !important;
+  height: auto !important;
+  margin-top: 22px !important;
+  background: #FFD600 !important;
+  line-height: 0;
+}
+html body .banner.banner-video video.banner-full {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 960 / 538;
+  object-fit: contain !important;
+  background: #FFD600;
+}
+html body .banner.banner-video { max-width: 960px !important; margin-left: auto !important; margin-right: auto !important; }
+html body .banner.banner-video video.banner-full { max-height: none !important; min-height: 0 !important; }

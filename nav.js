@@ -4,7 +4,7 @@
 (function () {
   var VERSION = 'v2.0.0';
   var ITEMS = [
-    { href: 'botwa.html',   icon: 'fa-brands fa-whatsapp',      label: 'Sewabot',     key: 'sewabot' },
+    { href: 'botwa.html',   icon: 'fa-solid fa-robot',      label: 'Sewabot',     key: 'sewabot' },
     { href: 'joki.html',    icon: 'fa-solid fa-shield-halved',  label: 'Joki kontak', key: 'joki' },
     { href: 'antrian.html', icon: 'fa-solid fa-list-check',     label: 'Antrian',     key: 'antrian' },
     { href: 'home.html',   icon: 'fa-solid fa-house',          label: 'Home',        key: 'home' },

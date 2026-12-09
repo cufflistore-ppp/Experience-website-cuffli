@@ -9,8 +9,15 @@
         ".validate": "newData.hasChildren(['on']) && newData.child('on').isBoolean()"
       },
       "kontak": {
-        ".write": "auth != null && auth.token.email === 'raffliraffli649@gmail.com'"
+        ".write": "auth != null && (auth.token.email === 'raffliraffli649@gmail.com' || root.child('nd_users').child(auth.uid).child('role').val() === 'owner')"
+      },
+      "paket_bot": {
+        ".write": "auth != null && (auth.token.email === 'raffliraffli649@gmail.com' || root.child('nd_users').child(auth.uid).child('role').val() === 'owner')"
       }
+    },
+    "nd_owners": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email === 'raffliraffli649@gmail.com'"
     },
     "orders": {
       ".read": true,
@@ -61,16 +68,22 @@
     "nd_rental": {
       ".read": true,
       "$id": {
-        ".write": "auth != null && (!data.exists() || data.child('ownerUid').val() === auth.uid || auth.token.email === 'raffliraffli649@gmail.com')",
+        ".write": "auth != null && (!data.exists() || data.child('ownerUid').val() === auth.uid || (auth.token.email === 'raffliraffli649@gmail.com' || root.child('nd_users').child(auth.uid).child('role').val() === 'owner'))",
         ".validate": "newData.hasChildren(['judul','harga','ownerUid']) || !newData.exists()"
       }
     },
     "nd_users": {
       "$uid": {
-        ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'raffliraffli649@gmail.com')",
-        ".write": "auth != null && auth.uid === $uid && (!newData.child('role').exists() || newData.child('role').val() === 'pengunjung' || data.child('role').val() === newData.child('role').val() || auth.token.email === 'raffliraffli649@gmail.com')",
+        ".read": "auth != null && (auth.uid === $uid || (auth.token.email === 'raffliraffli649@gmail.com' || root.child('nd_users').child(auth.uid).child('role').val() === 'owner'))",
+        ".write": "auth != null && ((auth.uid === $uid && (!newData.child('role').exists() || newData.child('role').val() === 'pengunjung' || data.child('role').val() === newData.child('role').val()) && data.child('botSub').val() === newData.child('botSub').val() && data.child('coins').val() === newData.child('coins').val()) || (auth.token.email === 'raffliraffli649@gmail.com' || root.child('nd_users').child(auth.uid).child('role').val() === 'owner'))",
         "role": {
-          ".write": "auth != null && auth.token.email === 'raffliraffli649@gmail.com'"
+          ".write": "auth != null && auth.token.email === 'raffliraffli649@gmail.com' || (root.child('nd_users').child(auth.uid).child('role').val() === 'owner' && data.val() !== 'founder' && newData.val() !== 'founder' && newData.val() !== 'owner')"
+        },
+        "botSub": {
+          ".write": "auth != null && (auth.token.email === 'raffliraffli649@gmail.com' || root.child('nd_users').child(auth.uid).child('role').val() === 'owner')"
+        },
+        "coins": {
+          ".write": "auth != null && (auth.token.email === 'raffliraffli649@gmail.com' || root.child('nd_users').child(auth.uid).child('role').val() === 'owner')"
         }
       }
     },
@@ -88,7 +101,7 @@
     },
     "nd_blacklist": {
       ".read": true,
-      ".write": "auth != null && auth.token.email === 'raffliraffli649@gmail.com'"
+      ".write": "auth != null && (auth.token.email === 'raffliraffli649@gmail.com' || root.child('nd_users').child(auth.uid).child('role').val() === 'owner')"
     },
     "nd_finance": {
       ".read": "auth != null && auth.token.email === 'raffliraffli649@gmail.com'",
@@ -107,6 +120,10 @@
         ".read": "auth != null && auth.uid === $uid",
         ".write": "auth != null && auth.uid === $uid"
       }
+    },
+    "nd_secrets": {
+      ".read": "auth != null && auth.token.email === 'raffliraffli649@gmail.com'",
+      ".write": "auth != null && auth.token.email === 'raffliraffli649@gmail.com'"
     }
   }
 }

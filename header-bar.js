@@ -70,13 +70,14 @@
         '<a href="channel.html"><i class="fa-solid fa-comments"></i><span>Channel Testimoni</span><em class="side-tag">Live</em></a>' +
         '<a href="leaderboard.html"><i class="fa-solid fa-trophy"></i><span>Leaderboard</span></a>' +
                         '<a href="music.html"><i class="fa-solid fa-music"></i><span>Music</span></a>' +
-        '<a href="game.html"><i class="fa-solid fa-gamepad"></i><span>Game</span></a>' +
                 
         '<div class="side-section">LAYANAN BOT</div>' +
         '<a href="botwa.html"><i class="fa-brands fa-whatsapp"></i><span>Sewa Bot (JPM / Jaga)</span></a>' +
         
         '<a href="push-kontak.html"><i class="fa-solid fa-paper-plane"></i><span>Push Kontak Otomatis</span></a>' +
         '<a href="joki.html"><i class="fa-solid fa-shield-halved"></i><span>Joki Kontak</span></a>' +
+        '<a href="reaction.html"><i class="fa-solid fa-heart"></i><span>Reaction Saluran WA</span></a>' +
+        '<a href="jasweb.html"><i class="fa-solid fa-globe"></i><span>Jasa Web</span></a>' +
 
         '<div class="side-section">TOKO</div>' +
         '<a href="buka-toko.html"><i class="fa-solid fa-store"></i><span>Buka / Kelola Toko</span></a>' +
@@ -145,29 +146,65 @@
 
   }
 
-  function countNotifs() {
-    var n = 0;
+  // Kumpulkan semua notifikasi. Tiap item punya key unik (order + status, atau chat + waktu balas)
+  // supaya bisa ditandai sudah dibaca.
+  function collectNotifs() {
+    var items = [];
     try {
       var orders = JSON.parse(localStorage.getItem('voxyy_orders') || '[]');
-      orders.forEach(function (o) {
-        var s = String(o.status || '').toLowerCase();
-        if (s && !s.includes('sukses') && !s.includes('selesai') && !s.includes('batal')) n++;
-      });
-    } catch (e) {}
-    try {
-      var chats = JSON.parse(localStorage.getItem('nailong_product_chats') || '{}');
-      var lastSeen = parseInt(localStorage.getItem('nailong_chat_seen') || '0', 10);
-      Object.keys(chats).forEach(function (k) {
-        (chats[k] || []).forEach(function (m) {
-          if ((m.at || 0) > lastSeen && m.from === 'seller') n++;
+      orders.slice(0, 8).forEach(function (o) {
+        var st = String(o.status || '');
+        var s = st.toLowerCase();
+        if (s.includes('sukses') || s.includes('selesai') || s.includes('batal')) return;
+        items.push({
+          key: 'order:' + (o.kode || o.paket || '') + ':' + st,
+          icon: 'fa-box',
+          title: o.paket || 'Order',
+          sub: (o.kode || '') + ' · ' + (st || 'Proses'),
+          href: 'riwayat.html'
         });
       });
     } catch (e) {}
     try {
-      var unread = parseInt(localStorage.getItem('nailong_unread_admin') || '0', 10);
-      if (unread > 0) n += unread;
+      var chats = JSON.parse(localStorage.getItem('nailong_product_chats') || '{}');
+      Object.keys(chats).forEach(function (k) {
+        var arr = chats[k] || [];
+        var last = arr[arr.length - 1];
+        if (last && last.from === 'seller') {
+          items.push({
+            key: 'chat:' + k + ':' + (last.at || 0),
+            icon: 'fa-comments',
+            title: 'Pesan dibalas penjual',
+            sub: (last.text || '').slice(0, 40),
+            href: 'riwayat.html'
+          });
+        }
+      });
     } catch (e) {}
-    return n;
+    try {
+      var unread = parseInt(localStorage.getItem('nailong_unread_admin') || '0', 10);
+      if (unread > 0) items.push({ key: 'admin:' + unread, icon: 'fa-user-shield', title: 'Pesan dari admin', sub: unread + ' pesan baru', href: 'riwayat.html' });
+    } catch (e) {}
+    return items;
+  }
+
+  function getSeen() {
+    try { return JSON.parse(localStorage.getItem('nailong_notif_seen') || '[]'); } catch (e) { return []; }
+  }
+
+  function markAllSeen(items) {
+    try {
+      var seen = getSeen();
+      items.forEach(function (it) { if (seen.indexOf(it.key) < 0) seen.push(it.key); });
+      localStorage.setItem('nailong_notif_seen', JSON.stringify(seen.slice(-300)));
+      localStorage.removeItem('nailong_unread_admin');
+    } catch (e) {}
+  }
+
+  // hanya yang belum pernah dibuka yang dihitung
+  function countNotifs() {
+    var seen = getSeen();
+    return collectNotifs().filter(function (it) { return seen.indexOf(it.key) < 0; }).length;
   }
 
   function updateBellBadge() {
@@ -186,38 +223,9 @@
   function openNotifSheet() {
     var existing = document.getElementById('notifSheet');
     if (existing) existing.remove();
-    var items = [];
-    try {
-      var orders = JSON.parse(localStorage.getItem('voxyy_orders') || '[]');
-      orders.slice(0, 8).forEach(function (o) {
-        var s = String(o.status || '').toLowerCase();
-        if (s.includes('sukses') || s.includes('selesai') || s.includes('batal')) return;
-        items.push({
-          icon: 'fa-box',
-          title: o.paket || 'Order',
-          sub: (o.kode || '') + ' · ' + (o.status || 'Proses'),
-          href: 'riwayat.html'
-        });
-      });
-    } catch (e) {}
-    try {
-      var chats = JSON.parse(localStorage.getItem('nailong_product_chats') || '{}');
-      var lastSeen = parseInt(localStorage.getItem('nailong_chat_seen') || '0', 10);
-      Object.keys(chats).forEach(function (k) {
-        var arr = chats[k] || [];
-        var last = arr[arr.length - 1];
-        if (last && last.from === 'seller' && (last.at || 0) > lastSeen) {
-          items.push({
-            icon: 'fa-comments',
-            title: 'Pesan dibalas penjual',
-            sub: (last.text || '').slice(0, 40),
-            href: 'riwayat.html'
-          });
-        }
-      });
-    } catch (e) {}
+    var items = collectNotifs();
     if (!items.length) {
-      items.push({ icon: 'fa-bell', title: 'Tidak ada notifikasi baru', sub: 'Cek riwayat pesanan', href: 'riwayat.html' });
+      items.push({ key: 'none', icon: 'fa-bell', title: 'Tidak ada notifikasi baru', sub: 'Cek riwayat pesanan', href: 'riwayat.html' });
     }
     var ov = document.createElement('div');
     ov.id = 'notifSheet';
@@ -233,7 +241,7 @@
     document.body.appendChild(ov);
     ov.onclick = function (e) { if (e.target === ov) ov.remove(); };
     document.getElementById('notifClose').onclick = function () { ov.remove(); };
-    try { localStorage.setItem('nailong_chat_seen', String(Date.now())); } catch (e) {}
+    markAllSeen(items);
     updateBellBadge();
   }
 

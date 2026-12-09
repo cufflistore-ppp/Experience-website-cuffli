@@ -47,8 +47,12 @@
         '<div class="nd-edit-box">' +
           '<label>Ganti nama</label>' +
           '<input id="ndEditName" maxlength="40" value="' + String(name).replace(/"/g, '&quot;') + '" ' + (canEdit ? '' : 'disabled') + '>' +
-          '<label>URL foto profil</label>' +
-          '<input id="ndEditPhoto" placeholder="https://..." value="' + String(photo).replace(/"/g, '&quot;') + '" ' + (canEdit ? '' : 'disabled') + '>' +
+          '<label>Logo / foto profil</label>' +
+          '<label for="ndEditPhotoFile" class="nd-upload-btn" style="display:block;text-align:center;padding:10px;border:2.5px solid #111;border-radius:12px;background:#FFFDF6;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 #111;margin:6px 0">' +
+            '<i class="fa-solid fa-image"></i> Pilih foto dari HP' +
+          '</label>' +
+          '<div style="display:none!important"><input type="file" id="ndEditPhotoFile" accept="image/*" ' + (canEdit ? '' : 'disabled') + '></div>' +
+          '<input id="ndEditPhoto" placeholder="atau tempel URL foto (https://...)" value="' + String(photo).replace(/"/g, '&quot;').slice(0, 300) + '" ' + (canEdit ? '' : 'disabled') + '>' +
           '<button type="button" class="nd-role-btn accent" id="ndSaveProfile" ' + (canEdit ? '' : 'disabled') + '>' +
             (canEdit ? '<i class="fa-solid fa-floppy-disk"></i> Simpan profil (' + left + 'x tersisa)' : '<i class="fa-solid fa-lock"></i> Limit 3x sudah habis') +
           '</button>' +
@@ -83,6 +87,35 @@
     var first = host.firstChild;
     host.insertBefore(card, first);
 
+    // pilih foto dari HP -> kecilkan ke 256px JPEG (data URL) dan simpan lewat updateProfile
+    var pendingPhoto = null;
+    var fileInput = document.getElementById('ndEditPhotoFile');
+    if (fileInput) {
+      fileInput.onchange = function () {
+        var f = fileInput.files && fileInput.files[0];
+        var msg = document.getElementById('ndEditMsg');
+        if (!f) return;
+        if (!/^image\//.test(f.type)) { msg.textContent = 'File harus berupa gambar'; return; }
+        var rd = new FileReader();
+        rd.onload = function () {
+          var img = new Image();
+          img.onload = function () {
+            var max = 256, w = img.width, h = img.height, k = Math.min(1, max / Math.max(w, h));
+            var c = document.createElement('canvas');
+            c.width = Math.round(w * k); c.height = Math.round(h * k);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            pendingPhoto = c.toDataURL('image/jpeg', 0.85);
+            var pv = document.getElementById('ndAvPreview');
+            if (pv) pv.src = pendingPhoto;
+            msg.textContent = 'Foto siap disimpan. Tekan Simpan profil.';
+          };
+          img.onerror = function () { msg.textContent = 'Foto tidak bisa dibaca'; };
+          img.src = rd.result;
+        };
+        rd.readAsDataURL(f);
+      };
+    }
+
     var btn = document.getElementById('ndSaveProfile');
     if (btn) {
       btn.onclick = async function () {
@@ -91,7 +124,7 @@
         try {
           var updated = await NDRoles.updateProfile(user.uid, {
             name: document.getElementById('ndEditName').value.trim(),
-            photo: document.getElementById('ndEditPhoto').value.trim()
+            photo: pendingPhoto || document.getElementById('ndEditPhoto').value.trim()
           });
           msg.textContent = 'Tersimpan. Sisa: ' + Math.max(0, 3 - Number(updated.profileChangeCount || 0)) + '/3';
           setTimeout(boot, 400);
