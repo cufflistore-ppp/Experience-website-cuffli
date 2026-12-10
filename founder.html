@@ -23,6 +23,12 @@
     .row-app button.rej{background:#ffcdd2}
   </style>
   <link rel="stylesheet" href="nd-v2.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#FFFDF6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script src="nd-clean-url.js"></script>
 </head>
 <body>
   <header class="header header-logo-only">
@@ -92,6 +98,22 @@
         <p id="reMsg" style="font-weight:800;font-size:12px"></p>
         <p id="reNow" style="font-size:12px"></p>
       </div>
+      <div class="f-card" id="ndReactCard">
+        <h3><i class="fa-solid fa-server"></i> Reaction Saluran WA: API</h3>
+        <p style="font-size:12px;margin-bottom:8px;">IP server & API key dipakai untuk limit reaction. Data ini hanya bisa dibaca founder.</p>
+        <input id="rxIp" placeholder="IP server (contoh 203.0.113.10)">
+        <input id="rxPort" placeholder="Port (contoh 3000)" inputmode="numeric">
+        <input id="rxApiKey" placeholder="API key reaction">
+        <input id="rxLimit" placeholder="Limit per hari (angka)" inputmode="numeric">
+        <input id="rxCost" placeholder="Biaya coin per permintaan (default 1)" inputmode="numeric">
+        <button class="f-btn" type="button" id="btnRxSave" style="text-align:center;background:#FFD600">Simpan API</button>
+        <p id="rxMsgF" style="font-weight:800;font-size:12px"></p>
+      </div>
+      <div class="f-card" id="ndReactReqCard">
+        <h3><i class="fa-solid fa-list-check"></i> Permintaan Reaction</h3>
+        <p style="font-size:12px;margin-bottom:8px;">Proses = kurangi coin user lalu tandai selesai.</p>
+        <div id="listRx">Memuat...</div>
+      </div>
       <div class="f-card" id="ndOwnerCard">
         <h3><i class="fa-solid fa-user-shield"></i> Angkat Owner</h3>
         <p style="font-size:12px;margin-bottom:8px;">Masukkan email akun Google/email yang mau dijadikan owner. Owner membantu founder (fitur lebih sedikit dari founder).</p>
@@ -135,6 +157,7 @@
   <script src="auth.js"></script>
   <script src="roles.js"></script>
   <script src="nav.js"></script>
+  <script src="founder-menu.js"></script>
   <script>
   function rupiah(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
   function renderApps(el, rows, type){
@@ -354,5 +377,63 @@
 <script src="nd-db.js"></script>
 <script src="nd-maintenance.js"></script>
 <script src="nd-light.js"></script>
+
+<script>
+// Reaction API (founder saja) & proses permintaan reaction
+(function(){
+  function fmsg(t){var el=document.getElementById('rxMsgF'); if(el) el.textContent=t;}
+  async function loadRxApi(){
+    try{
+      var v=(await NDDB.get('nd_secrets/reaction_api'))||{};
+      document.getElementById('rxIp').value=v.ip||'';
+      document.getElementById('rxPort').value=v.port||'';
+      document.getElementById('rxApiKey').value=v.apiKey||'';
+      document.getElementById('rxLimit').value=v.limit||'';
+      document.getElementById('rxCost').value=v.cost||'';
+    }catch(e){ fmsg('Gagal baca API: '+(e.message||e)); }
+  }
+  document.getElementById('btnRxSave').onclick=async function(){
+    try{
+      await NDDB.db().ref('nd_secrets/reaction_api').set({
+        ip:document.getElementById('rxIp').value.trim(),
+        port:Number(document.getElementById('rxPort').value)||0,
+        apiKey:document.getElementById('rxApiKey').value.trim(),
+        limit:Number(document.getElementById('rxLimit').value)||0,
+        cost:Number(document.getElementById('rxCost').value)||1
+      });
+      fmsg('API tersimpan.');
+    }catch(e){ fmsg('Gagal simpan: '+(e.message||e)); }
+  };
+  async function loadRxReq(){
+    var box=document.getElementById('listRx');
+    try{
+      var all=(await NDDB.get('nd_reaction_req'))||{};
+      var keys=Object.keys(all).filter(function(k){return all[k]&&all[k].status==='menunggu'});
+      if(!keys.length){box.innerHTML='<p style="font-size:12px;font-weight:700">Tidak ada permintaan menunggu.</p>';return}
+      box.innerHTML='';
+      keys.forEach(function(k){
+        var r=all[k];
+        var row=document.createElement('div'); row.className='row-app';
+        row.innerHTML='<div><b></b><div style="font-size:12px"></div></div><div><button type="button">Proses</button></div>';
+        row.querySelector('b').textContent='ID '+String(r.uid||'').slice(0,6).toUpperCase()+' · '+((r.emoji||[]).join(' '));
+        row.querySelector('div div').textContent=(r.link||'');
+        row.querySelector('button').onclick=async function(){
+          try{
+            var cost=Number(r.cost)||1;
+            var cur=Number((await NDDB.get('nd_users/'+r.uid+'/coins')))||0;
+            if(cur<cost){ fmsg('Coin user kurang.'); return; }
+            await NDDB.db().ref('nd_users/'+r.uid+'/coins').set(cur-cost);
+            await NDDB.db().ref('nd_reaction_req/'+k+'/status').set('selesai');
+            fmsg('Diproses. Coin user dikurangi '+cost+'.');
+            loadRxReq();
+          }catch(e){ fmsg('Gagal proses: '+(e.message||e)); }
+        };
+        box.appendChild(row);
+      });
+    }catch(e){ box.textContent='Gagal memuat: '+(e.message||e); }
+  }
+  document.addEventListener('DOMContentLoaded',function(){ setTimeout(function(){ loadRxApi(); loadRxReq(); },600); });
+})();
+</script>
 </body>
 </html>

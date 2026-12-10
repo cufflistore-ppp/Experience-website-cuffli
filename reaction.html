@@ -56,6 +56,12 @@
     .rx-faq p { padding: 0 12px 12px; margin: 0; font-size: 13px; color: #111; font-weight: 600; line-height: 1.5; }
   </style>
   <link rel="stylesheet" href="nd-v2.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#FFFDF6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script src="nd-clean-url.js"></script>
 </head>
 <body>
   <header class="header header-logo-only">
@@ -134,9 +140,13 @@
       if (!validLink(link)) { setMsg('Link harus berupa link saluran WhatsApp, contoh: https://whatsapp.com/channel/...'); return; }
       if (!emo.length) { setMsg('Isi minimal 1 emoji.'); return; }
       if (emo.length > 4) { setMsg('Maksimal 4 emoji.'); return; }
-      var txt = buildMsg('Order Reaction Saluran', 'Link: ' + link + '\nEmoji: ' + emo.join(' ') + '\nID: ' + (window.__rxId || '-'));
-      window.open('https://wa.me/' + FOUNDER_WA + '?text=' + txt, '_blank');
-      setMsg('Pesanan dikirim ke founder. Coin dipotong setelah dikonfirmasi.');
+      var user = window.firebase && firebase.auth && firebase.auth().currentUser;
+      if (!user) { setMsg('Login dulu untuk kirim reaction.'); return; }
+      if (rxBalance === null || rxBalance < RX_COST) { setMsg('Coins kamu belum cukup (butuh ' + RX_COST + ' coin). Beli coin di bawah.'); return; }
+      var key = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      NDDB.db().ref('nd_reaction_req/' + key).set({ uid: user.uid, link: link, emoji: emo, cost: RX_COST, status: 'menunggu', createdAt: Date.now() })
+        .then(function () { setMsg('Permintaan terkirim. Coin dipotong saat permintaan diproses.'); })
+        .catch(function (e) { setMsg('Gagal kirim: ' + (e.message || e)); });
     };
 
     async function loadPaket() {
@@ -185,13 +195,14 @@
       });
     }
 
+    var RX_COST = 1; // coin per permintaan (sementara, bisa diatur founder)
     var rxBalance = null;
     function paintCoin() {
       var el = document.getElementById('rxCoin');
       var eye = document.getElementById('rxEye');
       var show = false;
       try { show = localStorage.getItem('nd_rx_show') === '1'; } catch (e) {}
-      var bal = rxBalance === null ? 0 : rxBalance; // awal selalu 0
+      var bal = rxBalance === null ? 0 : rxBalance; // awal selalu 0 (sampai data dibaca)
       el.innerHTML = show
         ? String(bal) + ' <small style="font-size:16px">COIN</small>'
         : '•••••';

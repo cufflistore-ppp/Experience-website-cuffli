@@ -13,6 +13,9 @@
       },
       "paket_bot": {
         ".write": "auth != null && (auth.token.email === 'raffliraffli649@gmail.com' || root.child('nd_users').child(auth.uid).child('role').val() === 'owner')"
+      },
+      "reaction_paket": {
+        ".write": "auth != null && (auth.token.email === 'raffliraffli649@gmail.com' || root.child('nd_users').child(auth.uid).child('role').val() === 'owner')"
       }
     },
     "nd_owners": {
@@ -124,6 +127,63 @@
     "nd_secrets": {
       ".read": "auth != null && auth.token.email === 'raffliraffli649@gmail.com'",
       ".write": "auth != null && auth.token.email === 'raffliraffli649@gmail.com'"
+    },
+    "nd_feature_requests": {
+      ".read": "auth != null",
+      "$id": {
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || (data.exists() && (data.child('uid').val() === auth.uid || auth.token.email === 'raffliraffli649@gmail.com' || root.child('nd_users').child(auth.uid).child('role').val() === 'owner')))"
+      }
+    },
+    "bot_orders": {
+      "$id": {
+        ".read": "auth != null && (data.child('uid').val() === auth.uid || auth.token.email === 'raffliraffli649@gmail.com' || root.child('nd_users').child(auth.uid).child('role').val() === 'owner')",
+        ".write": "auth != null"
+      }
+    },
+    "nd_reaction_req": {
+      ".read": "auth != null && (auth.token.email === 'raffliraffli649@gmail.com' || root.child('nd_users').child(auth.uid).child('role').val() === 'owner')",
+      "$k": {
+        ".read": "auth != null && (data.child('uid').val() === auth.uid || (auth.token.email === 'raffliraffli649@gmail.com' || root.child('nd_users').child(auth.uid).child('role').val() === 'owner'))",
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid && newData.child('status').val() === 'menunggu') || (auth.token.email === 'raffliraffli649@gmail.com' || root.child('nd_users').child(auth.uid).child('role').val() === 'owner'))"
+      }
+    },
+    "nd_produk": {
+      ".read": true,
+      "$id": {
+        ".write": "auth != null && (auth.token.email === 'raffliraffli649@gmail.com' || root.child('nd_users').child(auth.uid).child('role').val() === 'owner')"
+      }
+    },
+    "nd_flash": {
+      ".read": true,
+      "$id": {
+        ".write": "auth != null && (auth.token.email === 'raffliraffli649@gmail.com' || root.child('nd_users').child(auth.uid).child('role').val() === 'owner')"
+      }
+    },
+    "nd_jasweb": {
+      ".read": true,
+      "$id": {
+        ".write": "auth != null && (auth.token.email === 'raffliraffli649@gmail.com' || root.child('nd_users').child(auth.uid).child('role').val() === 'owner')"
+      }
+    },
+    "nd_partner_resmi": {
+      ".read": true,
+      "$id": {
+        ".write": "auth != null && (auth.token.email === 'raffliraffli649@gmail.com' || root.child('nd_users').child(auth.uid).child('role').val() === 'owner')"
+      }
+    },
+    "nd_buyer_list": {
+      ".read": true,
+      "$id": {
+        ".write": "auth != null && (auth.token.email === 'raffliraffli649@gmail.com' || root.child('nd_users').child(auth.uid).child('role').val() === 'owner')"
+      }
+    },
+    "nd_device_signups": {
+      "$device": {
+        ".read": "auth != null",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.isNumber()"
+        }
+      }
     }
   }
 }

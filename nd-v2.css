@@ -460,3 +460,29 @@ html body .banner.banner-video video.banner-full {
 }
 html body .banner.banner-video { max-width: 960px !important; margin-left: auto !important; margin-right: auto !important; }
 html body .banner.banner-video video.banner-full { max-height: none !important; min-height: 0 !important; }
+
+/* ---------- Layar penuh di HP (Android/iOS) & desktop ---------- */
+html, body { width: 100%; min-height: 100%; min-height: 100dvh; }
+body { overflow-x: hidden; padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+
+/* Banner video: turun sedikit supaya isi video tidak terpotong */
+html body .banner.banner-video .banner-full { object-fit: cover; object-position: center 62%; }
+
+/* ---------- Home: menu kartu (gaya referensi, versi Nailong) ---------- */
+html body .hm-grid { display:grid; grid-template-columns: 1fr 1fr; gap:12px; padding: 14px 16px 120px; max-width: 720px; margin: 0 auto; }
+html body .hm-card {
+  display:flex; align-items:center; gap:10px; min-width:0; text-decoration:none;
+  background:#FFFDF6 !important; border:2.5px solid #111 !important; border-radius:16px !important;
+  box-shadow:4px 4px 0 #111 !important; padding:12px !important; color:#111 !important;
+}
+html body .hm-card.hm-wide { grid-column: 1 / -1; }
+html body .hm-ic { flex:0 0 44px; height:44px; border-radius:12px; border:2.5px solid #111; background:#FFD600; display:flex; align-items:center; justify-content:center; font-size:18px; color:#111; }
+html body .hm-txt { flex:1; min-width:0; display:flex; flex-direction:column; }
+html body .hm-txt b { font-size:13px; line-height:1.2; color:#111; }
+html body .hm-txt small { font-size:11px; color:#111; opacity:.8; margin-top:2px; }
+html body .hm-go { font-size:12px; color:#111; }
+
+/* Font semua tulisan mengikuti gaya judul (monospace). Ikon tetap Font Awesome. */
+html body :not(i):not(svg):not(path) { font-family: "Courier New", ui-monospace, SFMono-Regular, Menlo, monospace !important; }
+html body i, html body i[class*="fa-"] { font-family: "Font Awesome 6 Free" !important; }
+html body i.fa-brands, html body i[class*="fa-brands"] { font-family: "Font Awesome 6 Brands" !important; }

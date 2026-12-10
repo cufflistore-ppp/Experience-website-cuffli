@@ -2,141 +2,36 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Jasa Web · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
   <link rel="icon" href="nd-logo-search.png" type="image/png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
-  <script src="theme.js"></script>
-  <style>
-    .jw-wrap { padding: 14px 16px 120px; max-width: 1100px; margin: 0 auto; }
-    .jw-hero { background: #FFD600; border: 2.5px solid #111; border-radius: 18px; box-shadow: 4px 4px 0 #111; padding: 18px; margin-bottom: 16px; }
-    .jw-hero h1 { font-size: 24px; font-weight: 900; color: #111; margin: 0 0 6px; }
-    .jw-hero p { font-size: 13px; font-weight: 700; color: #111; margin: 0; }
-    .jw-title { font-size: 18px; font-weight: 900; color: #111; margin: 18px 0 10px; }
-    .jw-tiers { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    @media (min-width: 768px) { .jw-tiers { grid-template-columns: repeat(4, 1fr); } }
-    .jw-tier {
-      border: 2.5px solid #111; border-radius: 16px; box-shadow: 4px 4px 0 #111; padding: 14px;
-      color: #111; display: flex; flex-direction: column; gap: 8px;
-    }
-    .jw-tier h3 { font-size: 16px; font-weight: 900; margin: 0; }
-    .jw-tier .jw-price { font-size: 20px; font-weight: 900; }
-    .jw-tier ul { margin: 0; padding-left: 18px; font-size: 12px; font-weight: 700; line-height: 1.6; }
-    .jw-tier button {
-      margin-top: auto; border: 2.5px solid #111; background: #FFFDF6; color: #111;
-      font-weight: 900; border-radius: 10px; padding: 9px; cursor: pointer; box-shadow: 2px 2px 0 #111;
-    }
-    /* warna naik sesuai tingkat harga */
-    .t1 { background: #FFFDF6; }
-    .t2 { background: #FFD600; }
-    .t3 { background: #FF9800; }
-    .t4 { background: #111; color: #FFD600 !important; }
-    .t4 ul, .t4 .jw-price, .t4 h3 { color: #FFD600; }
-    .t4 button { background: #FFD600; }
-    .jw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    @media (min-width: 768px) { .jw-grid { grid-template-columns: repeat(4, 1fr); } }
-    .jw-card {
-      aspect-ratio: 3 / 4; border: 2.5px solid #111; border-radius: 14px; box-shadow: 3px 3px 0 #111;
-      background: #FFFDF6; overflow: hidden; display: flex; flex-direction: column;
-    }
-    .jw-card .jw-shot { flex: 1; background: repeating-linear-gradient(45deg, #FFF3C4 0 10px, #FFFDF6 10px 20px); border-bottom: 2.5px solid #111; }
-    .jw-card .jw-cap { padding: 8px; font-size: 12px; font-weight: 900; color: #111; }
-    .jw-faq { border: 2.5px solid #111; border-radius: 12px; background: #fff; margin-bottom: 10px; }
-    .jw-faq summary { padding: 12px; font-weight: 900; color: #111; cursor: pointer; }
-    .jw-faq p { padding: 0 12px 12px; margin: 0; font-size: 13px; color: #111; font-weight: 600; }
-    .jw-msg { font-size: 12px; font-weight: 800; color: #111; min-height: 16px; margin-top: 8px; }
-  </style>
   <link rel="stylesheet" href="nd-v2.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#FFFDF6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script src="theme.js"></script>
+  <script src="nd-clean-url.js"></script>
+  
 </head>
 <body>
   <header class="header header-logo-only">
-    <div class="brand brand-centered">
-      <div class="logo-text-wrap">
-        <img src="nd-logo-gold.jpg" alt="ND" class="logo-full">
-        <div class="nd-brand-text">𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</div>
-      </div>
-    </div>
+    <div class="brand brand-centered"><div class="logo-text-wrap">
+      <img src="nd-logo-gold.jpg" class="logo-full" alt="ND">
+      <div class="nd-brand-text">JASA WEB</div>
+    </div></div>
   </header>
-
-  <div class="jw-wrap">
-    <div class="jw-hero">
-      <h1>Jasa Pembuatan Web</h1>
-      <p>Pilih paket sesuai kebutuhanmu. Semakin tinggi paket, semakin lengkap fiturnya.</p>
-    </div>
-
-    <div class="jw-title">Paket Jasa Web</div>
-    <div class="jw-tiers" id="jwTiers"><p class="jw-msg">Memuat paket...</p></div>
-
-    <div class="jw-title">Contoh Tampilan</div>
-    <div class="jw-grid">
-      <div class="jw-card"><div class="jw-shot"></div><div class="jw-cap">Template Toko</div></div>
-      <div class="jw-card"><div class="jw-shot"></div><div class="jw-cap">Template Portfolio</div></div>
-      <div class="jw-card"><div class="jw-shot"></div><div class="jw-cap">Template Landing</div></div>
-      <div class="jw-card"><div class="jw-shot"></div><div class="jw-cap">Template Undangan</div></div>
-    </div>
-
-    <div class="jw-title">FAQ</div>
-    <details class="jw-faq"><summary>Berapa lama pengerjaan?</summary><p>Tergantung paket dan kebutuhan. Detail dikonfirmasi lewat WhatsApp founder.</p></details>
-    <details class="jw-faq"><summary>Bagaimana cara pesan?</summary><p>Pilih paket, tekan Pesan, lalu lanjutkan chat di WhatsApp.</p></details>
+  <div class="nl-wrap-pre" style="padding:6px 16px 0;max-width:1100px;margin:0 auto;text-align:center">
+    <p style="font-weight:800;font-size:13px;margin:6px 0 12px">Pilih paket website. Harga & paket diatur founder.</p>
   </div>
-
+  <main id="ndList" data-node="nd_jasweb" data-type="jasweb"></main>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="global-orders.js"></script>
-  <script src="auth.js"></script>
   <script src="nd-db.js"></script>
-  <script>
-    var FOUNDER_WA = '6285124697215';
-    var TIER_CLASS = ['t1', 't2', 't3', 't4'];
-    function rupiah(n) { return 'Rp ' + Number(n).toLocaleString('id-ID'); }
-    function fiturList(f) {
-      if (!f) return '';
-      var arr = Array.isArray(f) ? f : String(f).split('\n');
-      return '<ul>' + arr.filter(Boolean).map(function (x) { return '<li></li>'; }).join('') + '</ul>';
-    }
-
-    function render(items) {
-      var box = document.getElementById('jwTiers');
-      box.innerHTML = '';
-      items.forEach(function (p, i) {
-        var card = document.createElement('div');
-        card.className = 'jw-tier ' + TIER_CLASS[Math.min(i, 3)];
-        card.innerHTML = '<h3></h3><div class="jw-price"></div><ul></ul><button type="button">Pesan</button>';
-        card.querySelector('h3').textContent = p.judul || ('Paket ' + (i + 1));
-        card.querySelector('.jw-price').textContent = p.harga ? rupiah(p.harga) : 'Tanya harga';
-        var ul = card.querySelector('ul');
-        var fitur = Array.isArray(p.fitur) ? p.fitur : String(p.fitur || '').split('\n');
-        fitur.filter(Boolean).forEach(function (f) { var li = document.createElement('li'); li.textContent = f; ul.appendChild(li); });
-        card.querySelector('button').onclick = function () {
-          var txt = encodeURIComponent('Halo, saya mau pesan Jasa Web paket: ' + (p.judul || '') + (p.harga ? ' (' + rupiah(p.harga) + ')' : ''));
-          window.open('https://wa.me/' + FOUNDER_WA + '?text=' + txt, '_blank');
-        };
-        box.appendChild(card);
-      });
-    }
-
-    document.addEventListener('DOMContentLoaded', async function () {
-      try { const w = await NDDB.get('nd_settings/kontak/wa'); if (w) FOUNDER_WA = String(w).replace(/\D/g, ''); } catch (e) {}
-      var list = [];
-      try {
-        var v = await NDDB.get('nd_settings/jasweb_paket');
-        if (v) list = Object.keys(v).map(function (k) { return v[k]; });
-      } catch (e) {}
-      if (!list.length) {
-        // belum diatur founder: tampilkan nama paket tanpa harga
-        list = [
-          { judul: 'Basic', harga: 0, fitur: ['Landing page 1 halaman'] },
-          { judul: 'Standar', harga: 0, fitur: ['Hingga 3 halaman', 'Form kontak'] },
-          { judul: 'Premium', harga: 0, fitur: ['Hingga 5 halaman', 'Domain + hosting bantuan'] },
-          { judul: 'Exclusive', harga: 0, fitur: ['Custom penuh', 'Prioritas pengerjaan'] }
-        ];
-      }
-      render(list);
-    });
-  </script>
-
+  <script src="nd-public-list.js"></script>
   <script src="nav.js"></script>
   <script src="nd-maintenance.js"></script>
   <script src="nd-light.js"></script>

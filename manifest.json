@@ -1,1 +1,14 @@
-{"name":"NAILONG TOOLS","short_name":"NAILONG","start_url":"./index.html","display":"standalone","background_color":"#070708","theme_color":"#070708","icons":[{"src":"assets/icon-192.png","sizes":"192x192","type":"image/png"}]}
+{
+  "name": "Nailong Digital",
+  "short_name": "Nailong",
+  "start_url": "/home",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFDF6",
+  "theme_color": "#FFFDF6",
+  "icons": [
+    { "src": "nd-logo-search.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "nd-logo-search.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

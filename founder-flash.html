@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Flash Sale · Founder · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nd-v2.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#FFFDF6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="nd-logo-search.png">
+  <script src="theme.js"></script>
+  <script src="nd-clean-url.js"></script>
+  <style>
+    .cp{padding:14px 14px 110px;max-width:560px;margin:0 auto}
+    .cp h1{font-size:18px;font-weight:900;margin:0}
+    .cp-card{background:#FFF5E0;border:2.5px solid #111;box-shadow:6px 6px 0 #111;border-radius:16px;padding:14px;margin-bottom:12px}
+    .f-save{padding:9px 14px;border:2px solid #111;border-radius:10px;background:#FFD600;font-weight:900;box-shadow:2px 2px 0 #111;cursor:pointer;color:#111}
+    .f-cancel{padding:9px 14px;border:2px solid #111;border-radius:10px;background:#ffcdd2;font-weight:900;box-shadow:2px 2px 0 #111;cursor:pointer;color:#111}
+    input,textarea,select{width:100%;padding:10px;border:2.5px solid #111;border-radius:10px;box-sizing:border-box;font-family:"Courier New",monospace;font-weight:600;margin:4px 0 6px;background:#fff;color:#111}
+    input[type=checkbox]{width:auto}
+    .cp-lock{text-align:center;padding:40px 16px;font-weight:800}
+  </style>
+</head>
+<body>
+  <header class="header header-logo-only">
+    <div class="brand brand-centered"><div class="logo-text-wrap">
+      <img src="nd-logo-gold.jpg" class="logo-full" alt="ND">
+      <div class="nd-brand-text">FOUNDER <span>FLASH SALE</span></div>
+    </div></div>
+  </header>
+  <div class="cp">
+    <div id="crudLock" class="cp-lock cp-card" style="display:none">Halaman ini hanya untuk founder (atau owner).<br><br><a href="akun" style="color:#111">Masuk dulu di Akun</a></div>
+    <div id="crudPanel" style="display:none">
+      <div class="cp-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <h1>Flash Sale</h1>
+        <button type="button" id="crudAdd" class="f-save">+ Tambah</button>
+      </div>
+      <div id="crudBox" class="cp-card" style="display:none"></div>
+      <div id="crudList"></div>
+    </div>
+  </div>
+  <main id="crud" data-node="nd_flash" data-title="Flash Sale" data-title-key="id" data-order="updatedAt" data-fixed-key="1" data-fields='[{"k": "id", "l": "ID produk (lihat ID di Produk Digital)", "t": "text", "req": true}, {"k": "harga", "l": "Harga flash (Rp)", "t": "number"}, {"k": "endsAt", "l": "Berakhir pada", "t": "datetime"}, {"k": "aktif", "l": "Aktifkan flash sale", "t": "bool", "df": true}]'></main>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="global-orders.js"></script>
+  <script src="auth.js"></script>
+  <script src="roles.js"></script>
+  <script src="nd-db.js"></script>
+  <script src="founder-menu.js"></script>
+  <script src="founder-crud.js"></script>
+  <script src="nd-maintenance.js"></script>
+  <script src="nd-light.js"></script>
+</body>
+</html>

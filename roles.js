@@ -52,12 +52,42 @@
     return false;
   }
 
+  // Batas daftar: 1 perangkat maksimal 2 akun baru (anti bot). Login tetap bebas.
+  var SIGNUP_CAP = 2;
+  function deviceId() {
+    try {
+      var id = localStorage.getItem('nd_device_id');
+      if (!id) {
+        id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem('nd_device_id', id);
+      }
+      return id;
+    } catch (e) { return 'd_nostorage'; }
+  }
+  async function claimSignupSlot(uid) {
+    var base = db().ref('nd_device_signups/' + deviceId());
+    var snap = await base.once('value');
+    var list = snap.val() || {};
+    if (list[uid]) return true;
+    if (Object.keys(list).length >= SIGNUP_CAP) return false;
+    await base.child(uid).set(Date.now());
+    return true;
+  }
+
   async function ensureUserProfile(user) {
     if (!user || !db()) return null;
     var uid = uidOf(user);
     var ref = db().ref('nd_users/' + uid);
     var snap = await ref.once('value');
     var cur = snap.val() || {};
+    if (!cur.createdAt && !isFounder(user)) {
+      var okSlot = false;
+      try { okSlot = await claimSignupSlot(uid); } catch (e) { okSlot = true; }
+      if (!okSlot) {
+        try { await user.delete(); } catch (e) { try { await firebase.auth().signOut(); } catch (e2) {} }
+        throw new Error('Batas daftar akun di perangkat ini (maks 2 akun) sudah tercapai.');
+      }
+    }
     var role = normRole(cur.role);
     var em = String(user.email || '').toLowerCase();
     if (role === 'owner' || role === 'pengunjung') {
