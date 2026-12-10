@@ -89,7 +89,9 @@ function renderDigitalList() {
   if (!list) return;
   loadProdukDigital();
 
-  list.innerHTML = produkDigital.map(p => {
+  const cat = new URLSearchParams(location.search).get("cat");
+  const items = cat ? produkDigital.filter(p => (p.kategori || "digital") === cat) : produkDigital;
+  list.innerHTML = items.map(p => {
     const variants = Array.isArray(p.variants) && p.variants.length ? p.variants : null;
     const actions = variants
       ? `<div class="variant-grid">` + variants.map(v =>
@@ -105,7 +107,7 @@ function renderDigitalList() {
       <ul>
         ${(p.fitur || []).map(f => `<li><img src="secure.gif" alt="✓" class="check-img" style="width:14px;height:14px;vertical-align:middle;margin-right:6px;"> ${f}</li>`).join("")}
       </ul>
-      <div class="harga">${variants ? "Mulai " + formatRpDigital(p.harga) : formatRpDigital(p.harga)}</div>
+      <div class="harga">${p.flash && p.flash.endsAt > Date.now() ? `<s style="opacity:.6">${formatRpDigital(p.harga)}</s> <b>FLASH ${formatRpDigital(p.flash.harga)}</b>` : (variants ? "Mulai " + formatRpDigital(p.harga) : formatRpDigital(p.harga))}</div>
       ${actions}
     </div>`;
   }).join("");
