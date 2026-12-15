@@ -7,9 +7,9 @@
  */
 (function () {
   var FOUNDER_EMAIL = 'raffliraffli649@gmail.com';
-  var EXEMPT = ['founder.html', 'login.html', 'register.html', 'maintenance.html', 'admin.html', 'admin-chat.html'];
-  var page = (location.pathname.split('/').pop() || 'home.html').toLowerCase();
-  if (!page) page = 'home.html';
+  // Nama halaman tanpa .html (URL bersih: /akun, /founder) supaya halaman login tidak ikut terkunci
+  var EXEMPT = ['founder', 'login', 'register', 'akun', 'maintenance', 'admin', 'admin-chat'];
+  var page = (location.pathname.split('/').pop() || 'home').toLowerCase().replace(/\.html$/, '') || 'home';
   if (EXEMPT.indexOf(page) >= 0) return;
   if (!window.NDDB) return;
 
@@ -18,8 +18,8 @@
   var authReady = false; // jangan putuskan apa-apa sebelum status login pulih
 
   function go() {
-    if (!authReady || isFounder) return;          // founder selalu bisa masuk semua halaman
-    if (maintOn && page !== 'maintenance.html') location.replace('maintenance.html');
+    if (!authReady) return;                       // tunggu status login pulih dulu
+    if (maintOn && page !== 'maintenance') location.replace('maintenance.html');
   }
 
   function start() {
