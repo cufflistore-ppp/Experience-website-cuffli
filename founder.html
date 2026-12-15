@@ -4,6 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Ruangan Kerja Founder · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nailong Digital">
+  <meta property="og:title" content="Ruangan Kerja Founder · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻">
+  <meta property="og:description" content="Nailong Digital menyediakan Sewabot, Joki, Produk Digital &amp; Jasweb terpercaya. Order online, bayar QRIS atau saldo.">
+  <meta property="og:url" content="https://experience-website-cuffli.vercel.app/founder">
+  <meta property="og:image" content="https://experience-website-cuffli.vercel.app/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ruangan Kerja Founder · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻">
+  <meta name="twitter:description" content="Nailong Digital menyediakan Sewabot, Joki, Produk Digital &amp; Jasweb terpercaya. Order online, bayar QRIS atau saldo.">
+  <meta name="twitter:image" content="https://experience-website-cuffli.vercel.app/og-banner.jpg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
@@ -40,6 +52,19 @@
   <div class="f-page" id="app">
     <div class="lock" id="lock"><i class="fa-solid fa-lock" style="font-size:40px"></i><p style="font-weight:800">Hanya Role Founder</p></div>
     <div id="panel" style="display:none">
+      <div class="f-card">
+        <h2><i class="fa-solid fa-gauge-high"></i> Ringkasan data</h2>
+        <div class="stat-grid">
+          <div class="stat">Pesanan & joki kontak<b id="cntOrders">0</b></div>
+          <div class="stat">Bukti TF<b id="cntBukti">0</b></div>
+          <div class="stat">Hasil Jaspost<b id="cntJp">0</b></div>
+          <div class="stat">Laporan<b id="cntLap">0</b></div>
+        </div>
+        <a class="f-btn" href="founder-lihat.html?n=bukti_tf"><i class="fa-solid fa-receipt"></i> Bukti TF (cek & hapus)</a>
+        <a class="f-btn" href="founder-lihat.html?n=jaspost"><i class="fa-solid fa-pen"></i> Hasil Jaspost</a>
+        <a class="f-btn" href="founder-lihat.html?n=orders"><i class="fa-solid fa-cart-shopping"></i> Pesanan & format joki kontak</a>
+        <a class="f-btn" href="founder-lihat.html?n=laporan"><i class="fa-solid fa-flag"></i> Laporan masuk</a>
+      </div>
       <div class="f-card">
         <h2><i class="fa-solid fa-chart-line"></i> Keuangan otomatis</h2>
         <div class="stat-grid">
@@ -269,6 +294,15 @@
     if(!o||!o.uid) return;
     var kind=String(o.kind||'');
     var now=Date.now();
+    // hadiah Perak dari pembayaran (0–500)
+    if(o.reward&&Number(o.reward)>0){
+      await NDDB.db().ref('nd_users/'+o.uid+'/perak').transaction(function(v){return (Number(v)||0)+Number(o.reward);});
+    }
+    // beli coin Reaction
+    if(kind==='coins'&&Number(o.coins)>0){
+      await NDDB.db().ref('nd_users/'+o.uid+'/coins').transaction(function(v){return (Number(v)||0)+Number(o.coins);});
+      return;
+    }
     if(kind==='botsub_wa'||kind==='botsub_tg'){
       var k=kind==='botsub_wa'?'wa':'tg';
       await NDDB.db().ref('nd_users/'+o.uid+'/botSub/'+k).set({until:now+30*86400000,paidAt:now,orderKode:o.kode||''});
@@ -375,6 +409,14 @@
   });
   </script>
 <script src="nd-db.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  NDDB.ready();
+  [['orders','cntOrders'],['bukti_tf','cntBukti'],['jaspost','cntJp'],['laporan','cntLap']].forEach(function (x) {
+    try { NDDB.on(x[0], function (v) { document.getElementById(x[1]).textContent = Object.keys(v || {}).length; }); } catch (e) {}
+  });
+});
+</script>
 <script src="nd-maintenance.js"></script>
 <script src="nd-light.js"></script>
 

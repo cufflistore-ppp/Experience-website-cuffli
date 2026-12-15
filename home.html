@@ -9,15 +9,16 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nailong Digital">
   <meta property="og:title" content="Nailong Digital | Sewabot, Joki & Produk Digital">
+  <meta property="og:url" content="https://experience-website-cuffli.vercel.app/home">
   <meta property="og:description" content="Nailong Digital menyediakan Sewabot, Joki, Produk Digital & Jasweb terpercaya. Order online, bayar QRIS atau saldo, cek riwayat pesanan.">
-  <meta property="og:image" content="/og-banner.jpg">
+  <meta property="og:image" content="https://experience-website-cuffli.vercel.app/og-banner.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Nailong Digital">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Nailong Digital">
   <meta name="twitter:description" content="Pusat layanan Nailong Digital. Order online, bayar QRIS atau saldo.">
-  <meta name="twitter:image" content="/og-banner.jpg">
+  <meta name="twitter:image" content="https://experience-website-cuffli.vercel.app/og-banner.jpg">
   <link rel="icon" href="nd-logo-search.png" type="image/png">
   <link rel="apple-touch-icon" href="nd-logo-gold.jpg">
   <link rel="stylesheet" href="style.css">
@@ -52,15 +53,11 @@
     <i class="fa-solid fa-magnifying-glass"></i>
     <input type="search" name="q" placeholder="Cari produk atau layanan..." autocomplete="off">
   </form>
-  <section class="hm-grid" aria-label="Menu layanan">
-    <a class="hm-card" href="digital.html?cat=apk-bug"><span class="hm-ic"><i class="fa-solid fa-bug"></i></span><span class="hm-txt"><b>APK BUG</b><small>Apk</small></span><i class="fa-solid fa-chevron-right hm-go"></i></a>
-    <a class="hm-card" href="digital.html?cat=logo-sc"><span class="hm-ic"><i class="fa-regular fa-file"></i></span><span class="hm-txt"><b>LOGO &amp; SC BOT</b><small>File epep &amp; SC bot</small></span><i class="fa-solid fa-chevron-right hm-go"></i></a>
-    <a class="hm-card" href="digital.html"><span class="hm-ic"><i class="fa-solid fa-cube"></i></span><span class="hm-txt"><b>PRODUK DIGITAL</b><small>Produk digital</small></span><i class="fa-solid fa-chevron-right hm-go"></i></a>
-    <a class="hm-card" href="digital.html?cat=apk-premium"><span class="hm-ic"><i class="fa-solid fa-crown"></i></span><span class="hm-txt"><b>APK PREMIUM / SUNTIK SOSMED</b><small>Apk</small></span><i class="fa-solid fa-chevron-right hm-go"></i></a>
-    <a class="hm-card hm-wide" href="joki.html"><span class="hm-ic"><i class="fa-solid fa-bolt"></i></span><span class="hm-txt"><b>JOKI KONTAK</b><small>Paket joki + prioritas + FaceCam</small></span><i class="fa-solid fa-chevron-right hm-go"></i></a>
+  <section id="homeProd" class="hp-grid" aria-label="Produk"></section>
+  <section class="hm-grid hm-slim" aria-label="Menu layanan">
     <a class="hm-card" href="jasweb.html"><span class="hm-ic"><i class="fa-solid fa-globe"></i></span><span class="hm-txt"><b>JASWEB</b><small>Jasa pembuatan website</small></span><i class="fa-solid fa-chevron-right hm-go"></i></a>
     <a class="hm-card" href="partner-resmi.html"><span class="hm-ic"><i class="fa-solid fa-handshake"></i></span><span class="hm-txt"><b>PARTNER RESMI NAILONG DIGITAL</b><small>Daftar jadi partner</small></span><i class="fa-solid fa-chevron-right hm-go"></i></a>
-    <a class="hm-card hm-wide" href="buyer-manen.html"><span class="hm-ic"><i class="fa-solid fa-user-tag"></i></span><span class="hm-txt"><b>BUYER JOKI MANEN NAILONG DIGITAL</b><small>Daftar buyer</small></span><i class="fa-solid fa-chevron-right hm-go"></i></a>
+    <a class="hm-card" href="buyer-manen.html"><span class="hm-ic"><i class="fa-solid fa-user-tag"></i></span><span class="hm-txt"><b>BUYER JOKI MANEN NAILONG DIGITAL</b><small>Daftar buyer</small></span><i class="fa-solid fa-chevron-right hm-go"></i></a>
   </section>
   <nav class="bottom-nav nd-nav"></nav>
 
@@ -178,7 +175,9 @@ document.addEventListener('DOMContentLoaded',function(){
   document.addEventListener('DOMContentLoaded', function(){ setTimeout(load, 800); setInterval(load, 20000); });
 })();
 </script>
+<script src="digital-produk.js"></script>
 <script src="nd-db.js"></script>
+<script src="nd-catalog.js"></script>
 <script src="nd-maintenance.js"></script>
 <script src="nd-light.js"></script>
 </body>

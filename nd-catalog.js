@@ -42,6 +42,27 @@
       produkDigital.push(p);
     });
     if (typeof renderDigitalList === 'function') renderDigitalList();
+    renderHome();
+  }
+
+  function rp(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // Produk langsung tampil di beranda (#homeProd)
+  function renderHome() {
+    var el = document.getElementById('homeProd');
+    if (!el || typeof produkDigital === 'undefined') return;
+    if (!produkDigital.length) { el.innerHTML = ''; return; }
+    el.innerHTML = produkDigital.map(function (p) {
+      var f = p.id ? flashOf(p.id) : null;
+      var price = f ? f.harga : p.harga;
+      var hasVar = Array.isArray(p.variants) && p.variants.length;
+      var href = hasVar
+        ? 'digital.html?cat=' + encodeURIComponent(p.kategori || 'digital')
+        : 'pembayaran.html?paket=' + encodeURIComponent(p.judul || 'Produk') + '&total=' + encodeURIComponent(String(price || 0));
+      return '<a class="hp-card" href="' + esc(href) + '"><img src="' + esc(p.img || 'logo.png') + '" alt="">' +
+        '<div class="hp-b"><b>' + esc(p.judul) + '</b><span>' + (hasVar ? 'Mulai ' : '') + rp(price) + '</span></div></a>';
+    }).join('');
   }
 
   function listen() {
@@ -59,6 +80,6 @@
     setInterval(apply, 60000);
   }
 
-  window.NDCatalog = { flashOf: flashOf };
-  document.addEventListener('DOMContentLoaded', function () { setTimeout(listen, 0); });
+  window.NDCatalog = { flashOf: flashOf, renderHome: renderHome };
+  document.addEventListener('DOMContentLoaded', function () { renderHome(); setTimeout(listen, 0); });
 })();

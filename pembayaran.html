@@ -9,15 +9,16 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nailong Digital">
   <meta property="og:title" content="Nailong Digital | Sewabot, Joki & Produk Digital">
+  <meta property="og:url" content="https://experience-website-cuffli.vercel.app/pembayaran">
   <meta property="og:description" content="Nailong Digital menyediakan Sewabot, Joki, Produk Digital & Jasweb terpercaya. Order online, bayar QRIS atau saldo, cek riwayat pesanan.">
-  <meta property="og:image" content="/og-banner.jpg">
+  <meta property="og:image" content="https://experience-website-cuffli.vercel.app/og-banner.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Nailong Digital">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Nailong Digital">
   <meta name="twitter:description" content="Pusat layanan Nailong Digital. Order online, bayar QRIS atau saldo.">
-  <meta name="twitter:image" content="/og-banner.jpg">
+  <meta name="twitter:image" content="https://experience-website-cuffli.vercel.app/og-banner.jpg">
   <link rel="icon" href="nd-logo-search.png" type="image/png">
   <link rel="apple-touch-icon" href="nd-logo-gold.jpg">
   <link rel="stylesheet" href="style.css">
@@ -249,8 +250,12 @@
         const totalNum = parseInt(String(paramsEarly.get("total") || "0").replace(/[^\d]/g, ""), 10) || 0;
         const kode = (typeof generateOrderCode === "function" ? generateOrderCode() : ("ND-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000) + String(Date.now()).slice(-3)));
         const isWebsite = /website/i.test(paketEarly);
+        const cuPay = await (async () => { try { if (!window.firebase || !firebase.auth) return null; const fa = firebase.auth(); if (fa.currentUser) return fa.currentUser; return await new Promise(res => { const un = fa.onAuthStateChanged(u => { un(); res(u || null); }); setTimeout(() => res(fa.currentUser || null), 3000); }); } catch (e) { return null; } })();
         const order = {
           kode,
+          uid: (cuPay && cuPay.uid) || "",
+          kind: paramsEarly.get("kind") || "",
+          coins: Number(paramsEarly.get("coins") || 0) || 0,
           nama: "Customer",
           wa: "-",
           catatan: paketEarly + " — bayar QRIS dulu, setelah konfirmasi hubungi admin WA",
@@ -508,6 +513,7 @@
       }
     });
   </script>
+  <script src="nd-pay-extras.js"></script>
   <script src="nav.js"></script>
   <script src="header-bar.js"></script>
   <script src="nailong-anim.js"></script>

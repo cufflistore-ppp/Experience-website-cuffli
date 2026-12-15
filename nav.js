@@ -59,13 +59,36 @@
     var sk = document.createElement('div');
     sk.id = 'ndSkeleton';
     sk.className = 'nd-skeleton-overlay';
+    sk.setAttribute('aria-hidden', 'true');
     sk.innerHTML =
       '<div class="nd-skel-inner">' +
-        '<div class="nd-skel-bar nd-skel-logo"></div>' +
+        '<div class="nd-skel-head"><div class="nd-skel-bar nd-skel-logo-c"></div><div class="nd-skel-bar nd-skel-icon"></div><div class="nd-skel-bar nd-skel-icon"></div></div>' +
         '<div class="nd-skel-bar nd-skel-banner"></div>' +
-        '<div class="nd-skel-row"><div class="nd-skel-card"></div><div class="nd-skel-card"></div></div>' +
+        '<div class="nd-skel-bar nd-skel-search"></div>' +
+        '<div class="nd-skel-grid">' +
+          '<div class="nd-skel-card"><div class="nd-skel-img"></div><div class="nd-skel-line"></div><div class="nd-skel-line nd-skel-short"></div></div>' +
+          '<div class="nd-skel-card"><div class="nd-skel-img"></div><div class="nd-skel-line"></div><div class="nd-skel-line nd-skel-short"></div></div>' +
+          '<div class="nd-skel-card"><div class="nd-skel-img"></div><div class="nd-skel-line"></div><div class="nd-skel-line nd-skel-short"></div></div>' +
+          '<div class="nd-skel-card"><div class="nd-skel-img"></div><div class="nd-skel-line"></div><div class="nd-skel-line nd-skel-short"></div></div>' +
+        '</div>' +
+        '<div class="nd-skel-nav"></div>' +
       '</div>';
     document.body.appendChild(sk);
+  }
+
+  // Shimmer saat halaman pertama dibuka: tampil sampai halaman siap, lalu memudar.
+  function hideSkeleton() {
+    var sk = document.getElementById('ndSkeleton');
+    if (!sk || sk.classList.contains('nd-skel-hide')) return;
+    sk.classList.add('nd-skel-hide');
+    setTimeout(function () { if (sk.parentNode) sk.parentNode.removeChild(sk); }, 350);
+  }
+  function initialSkeleton() {
+    showSkeleton();
+    var t0 = Date.now();
+    var done = function () { setTimeout(hideSkeleton, Math.max(0, 650 - (Date.now() - t0))); };
+    if (document.readyState === 'complete') done(); else window.addEventListener('load', done);
+    setTimeout(hideSkeleton, 4000);
   }
 
   function bindNavSkeleton() {
@@ -87,5 +110,6 @@
     ensureNav();
     ensureVersion();
     bindNavSkeleton();
+    initialSkeleton();
   });
 })();

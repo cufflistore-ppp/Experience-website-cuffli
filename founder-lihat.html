@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Data Founder · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nailong Digital">
+  <meta property="og:title" content="Data Founder · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻">
+  <meta property="og:description" content="Nailong Digital menyediakan Sewabot, Joki, Produk Digital &amp; Jasweb terpercaya. Order online, bayar QRIS atau saldo.">
+  <meta property="og:url" content="https://experience-website-cuffli.vercel.app/founder-lihat">
+  <meta property="og:image" content="https://experience-website-cuffli.vercel.app/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Data Founder · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻">
+  <meta name="twitter:description" content="Nailong Digital menyediakan Sewabot, Joki, Produk Digital &amp; Jasweb terpercaya. Order online, bayar QRIS atau saldo.">
+  <meta name="twitter:image" content="https://experience-website-cuffli.vercel.app/og-banner.jpg">
+  <link rel="icon" href="nd-logo-search.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nd-v2.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#FFFDF6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script src="theme.js"></script>
+  <script src="nd-clean-url.js"></script>
+  <style>
+    .lh{padding:14px 14px 110px;max-width:620px;margin:0 auto}
+    .lh-card{background:#FFF5E0;border:2.5px solid #111;box-shadow:6px 6px 0 #111;border-radius:16px;padding:14px;margin-bottom:12px;color:#111}
+    .lh input{width:100%;padding:10px;border:2.5px solid #111;border-radius:10px;box-sizing:border-box;font-family:"Courier New",monospace;font-weight:600;background:#fff;color:#111}
+  </style>
+</head>
+<body>
+  <header class="header header-logo-only">
+    <div class="brand brand-centered"><div class="logo-text-wrap">
+      <img src="nd-logo-gold.jpg" class="logo-full" alt="ND">
+      <div class="nd-brand-text">FOUNDER <span>DATA</span></div>
+    </div></div>
+  </header>
+  <div class="lh">
+    <div id="lhLock" class="lh-card" style="display:none;text-align:center;font-weight:800">Halaman ini hanya untuk founder (atau owner).<br><br><a href="akun" style="color:#111">Masuk dulu di Akun</a></div>
+    <div id="lhPanel" style="display:none">
+      <div class="lh-card">
+        <h1 id="lhTitle" style="font-size:18px;font-weight:900;margin:0 0 10px">Data</h1>
+        <input id="lhSearch" type="search" placeholder="Cari kode / nama / isi data...">
+        <div id="lhCount" style="font-size:11px;font-weight:700;margin-top:8px"></div>
+      </div>
+      <div id="lhList"></div>
+    </div>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="global-orders.js"></script>
+  <script src="auth.js"></script>
+  <script src="roles.js"></script>
+  <script src="nd-db.js"></script>
+  <script src="founder-menu.js"></script>
+  <script src="founder-lihat.js"></script>
+  <script src="nd-maintenance.js"></script>
+  <script src="nd-light.js"></script>
+</body>
+</html>

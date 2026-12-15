@@ -37,8 +37,7 @@ body {
 .fab-chat, #fabChat, #chatSheetOverlay,
 .nd-buy-ticker, #ndBuyTicker,
 .top-notif, #topNotif,
-.nailong-run-track, #nailongRunTrack,
-#ndSkeleton.nd-skeleton-overlay {
+.nailong-run-track, #nailongRunTrack {
   display: none !important;
 }
 
@@ -486,3 +485,79 @@ html body .hm-go { font-size:12px; color:#111; }
 html body :not(i):not(svg):not(path) { font-family: "Courier New", ui-monospace, SFMono-Regular, Menlo, monospace !important; }
 html body i, html body i[class*="fa-"] { font-family: "Font Awesome 6 Free" !important; }
 html body i.fa-brands, html body i[class*="fa-brands"] { font-family: "Font Awesome 6 Brands" !important; }
+
+/* ===== Beranda v2.0.14: produk langsung + menu kecil ===== */
+html body .hp-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:4px 16px 14px; max-width:720px; margin:0 auto; }
+html body .hp-card { background:#FFF5E0; border:2.5px solid #111; border-radius:14px; box-shadow:4px 4px 0 #111; overflow:hidden; color:#111; text-decoration:none; display:flex; flex-direction:column; }
+html body .hp-card img { width:100%; aspect-ratio:1/1; object-fit:cover; border-bottom:2.5px solid #111; background:#fff; }
+html body .hp-b { padding:8px; display:flex; flex-direction:column; gap:2px; }
+html body .hp-b b { font-size:12px; font-weight:900; }
+html body .hp-b span { font-size:12px; font-weight:800; }
+html body .hm-grid.hm-slim { grid-template-columns:repeat(3,1fr); gap:8px; padding:4px 16px 120px; }
+html body .hm-slim .hm-card { flex-direction:column; align-items:center; text-align:center; padding:10px 6px; gap:6px; }
+html body .hm-slim .hm-ic { width:34px; height:34px; font-size:14px; }
+html body .hm-slim .hm-txt small, html body .hm-slim .hm-go { display:none; }
+html body .hm-slim .hm-txt b { font-size:10px; line-height:1.2; }
+
+/* ===== v2.0.15: latar baru (satu lapisan, menimpa latar lama) ===== */
+html, html body, html body.nd-light, html body.nd-neo, html[data-theme] body, html[data-theme] { background-color: #FFF5E0 !important; background-image: none !important; }
+html body:not(#ndNeverMatch), html body:not(#ndNeverMatch).has-video-bg { background: transparent !important; background-color: transparent !important; background-image: none !important; }
+html body { position: relative; }
+html body::before, html body::after { content: none !important; display: none !important; }
+html body::before {
+  content: "" !important; display: block !important;
+  position: fixed !important; inset: 0 !important; z-index: -1 !important; pointer-events: none !important;
+  background:
+    radial-gradient(circle at 1.5px 1.5px, rgba(17,17,17,.16) 1.4px, transparent 1.7px) 0 0 / 22px 22px,
+    radial-gradient(circle at 92% 6%, rgba(255,214,0,.55) 0 110px, transparent 111px),
+    radial-gradient(circle at 4% 94%, rgba(255,214,0,.4) 0 140px, transparent 141px),
+    linear-gradient(180deg, #FFFDF6 0%, #FFF5E0 100%) !important;
+}
+html body::after {
+  content: "" !important; display: block !important;
+  position: fixed !important; inset: 0 !important; z-index: -1 !important; pointer-events: none !important; opacity: .28;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cpath d='M46 14 L52 36 L74 42 L52 48 L46 70 L40 48 L18 42 L40 36 Z' fill='%23FFD600' stroke='%23111' stroke-width='2.5'/%3E%3Cpath d='M196 130 L200 146 L216 150 L200 154 L196 170 L192 154 L176 150 L192 146 Z' fill='%23111'/%3E%3Ccircle cx='128' cy='208' r='7' fill='%23FFD600' stroke='%23111' stroke-width='2.5'/%3E%3Cpath d='M220 36 L223 46 L233 49 L223 52 L220 62 L217 52 L207 49 L217 46 Z' fill='%23FFD600' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E") !important;
+  background-size: 340px 340px !important;
+}
+/* navigasi bawah: pill mengambang */
+html body .bottom-nav.nd-nav {
+  position: fixed !important; left: 50% !important; transform: translateX(-50%) !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  width: calc(100% - 24px) !important; max-width: 560px !important; box-sizing: border-box !important;
+  background: #FFFDF6 !important; border: 2.5px solid #111 !important; border-radius: 999px !important;
+  box-shadow: 5px 5px 0 #111 !important; padding: 8px 8px !important; z-index: 1000 !important;
+  display: flex !important; justify-content: space-between !important; align-items: center !important;
+}
+html body .bottom-nav.nd-nav .nav-item { flex: 1 1 0 !important; min-width: 0 !important; }
+html body .bottom-nav.nd-nav .nav-icon-wrap { width: 40px !important; height: 40px !important; border-radius: 50% !important; border: 2px solid #111 !important; background: #FFFDF6 !important; box-shadow: 2px 2px 0 #111 !important; margin: 0 auto !important; }
+html body .bottom-nav.nd-nav .nav-item.active .nav-icon-wrap { background: #FFD600 !important; }
+html body .bottom-nav.nd-nav .nav-label { font-size: 8px !important; line-height: 1.1 !important; white-space: normal !important; text-align: center !important; }
+html body { padding-bottom: 110px !important; }
+
+/* ===== v2.0.16: shimmer loading (satu overlay, dipakai saat buka & pindah halaman) ===== */
+#ndSkeleton.nd-skeleton-overlay {
+  display: block !important; position: fixed !important; inset: 0 !important; z-index: 99998 !important;
+  background: #FFF5E0 !important; background-image: none !important; padding: 14px 16px 0 !important; overflow: hidden !important;
+  opacity: 1; transition: opacity .3s ease; animation: none !important;
+}
+#ndSkeleton.nd-skel-hide { opacity: 0; pointer-events: none; }
+#ndSkeleton .nd-skel-inner { max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+#ndSkeleton .nd-skel-bar, #ndSkeleton .nd-skel-card, #ndSkeleton .nd-skel-img, #ndSkeleton .nd-skel-line, #ndSkeleton .nd-skel-nav {
+  background: linear-gradient(90deg, #FFF5E0 0%, #FFE8A0 45%, #FFF5E0 90%) !important;
+  background-size: 220% 100% !important; animation: ndShimmerMove 1.2s linear infinite;
+  border: 2.5px solid #111; box-shadow: 4px 4px 0 #111; border-radius: 14px; box-sizing: border-box;
+}
+#ndSkeleton .nd-skel-head { display: flex; gap: 10px; align-items: center; }
+#ndSkeleton .nd-skel-logo-c { width: 46%; height: 42px; border-radius: 12px; }
+#ndSkeleton .nd-skel-icon { width: 42px; height: 42px; border-radius: 50%; margin-left: auto; }
+#ndSkeleton .nd-skel-icon + .nd-skel-icon { margin-left: 0; }
+#ndSkeleton .nd-skel-banner { height: 200px; border-radius: 18px; }
+#ndSkeleton .nd-skel-search { height: 50px; border-radius: 999px; }
+#ndSkeleton .nd-skel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#ndSkeleton .nd-skel-card { padding: 8px; display: flex; flex-direction: column; gap: 8px; box-shadow: 4px 4px 0 #111; background-color: #FFF5E0 !important; }
+#ndSkeleton .nd-skel-card .nd-skel-img { height: 130px; border-radius: 10px; border-width: 2px; box-shadow: none; }
+#ndSkeleton .nd-skel-line { height: 12px; border-radius: 6px; border-width: 2px; box-shadow: none; }
+#ndSkeleton .nd-skel-short { width: 55%; }
+#ndSkeleton .nd-skel-nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; width: calc(100% - 28px); max-width: 560px; height: 62px; border-radius: 999px; }
+@keyframes ndShimmerMove { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@media (prefers-reduced-motion: reduce) { #ndSkeleton .nd-skel-bar, #ndSkeleton .nd-skel-card, #ndSkeleton .nd-skel-img, #ndSkeleton .nd-skel-line, #ndSkeleton .nd-skel-nav { animation: none; } }

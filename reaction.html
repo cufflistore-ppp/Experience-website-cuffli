@@ -4,6 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Reaction Saluran WhatsApp · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nailong Digital">
+  <meta property="og:title" content="Reaction Saluran WhatsApp · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻">
+  <meta property="og:description" content="Nailong Digital menyediakan Sewabot, Joki, Produk Digital &amp; Jasweb terpercaya. Order online, bayar QRIS atau saldo.">
+  <meta property="og:url" content="https://experience-website-cuffli.vercel.app/reaction">
+  <meta property="og:image" content="https://experience-website-cuffli.vercel.app/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Reaction Saluran WhatsApp · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻">
+  <meta name="twitter:description" content="Nailong Digital menyediakan Sewabot, Joki, Produk Digital &amp; Jasweb terpercaya. Order online, bayar QRIS atau saldo.">
+  <meta name="twitter:image" content="https://experience-website-cuffli.vercel.app/og-banner.jpg">
   <link rel="icon" href="nd-logo-search.png" type="image/png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
@@ -94,14 +106,22 @@
     </div>
 
     <div class="rx-card">
-      <div class="rx-title">Paket Reaction</div>
-      <div id="rxPaket"><p class="rx-hint">Memuat paket...</p></div>
-    </div>
-
-    <div class="rx-card">
       <div class="rx-title">Beli Coin</div>
-      <div id="rxCoinList"></div>
+      <p class="rx-hint">Geser untuk pilih jumlah coin (5–250). Harga Rp 60 per coin.</p>
+      <div class="rx-slide-top"><span id="rxQty" class="rx-qty">5</span> <small>coins</small></div>
+      <input type="range" id="rxSlider" min="5" max="250" step="1" value="5" class="rx-range">
+      <div class="rx-slide-scale"><span>5</span><span>250</span></div>
+      <div class="rx-price-line">Total: <b id="rxPrice">Rp 300</b></div>
+      <button type="button" class="rx-btn" id="rxBuy"><i class="fa-solid fa-credit-card"></i> Bayar Sekarang</button>
+      <p class="rx-msg" id="rxBuyMsg"></p>
     </div>
+    <style>
+      .rx-slide-top{text-align:center;font-size:30px;font-weight:900;margin:10px 0 4px}
+      .rx-slide-top small{font-size:14px}
+      .rx-range{width:100%;accent-color:#111}
+      .rx-slide-scale{display:flex;justify-content:space-between;font-size:11px;font-weight:700}
+      .rx-price-line{text-align:center;font-size:16px;margin:12px 0}
+    </style>
 
     <div class="rx-title" style="margin-top:6px">FAQ</div>
     <details class="rx-faq"><summary>Apa itu Reaction Saluran WhatsApp?</summary><p>Reaction adalah kirim emoji ke postingan saluran WhatsApp supaya postingan terlihat ramai. Kamu isi link postingan dan emoji yang mau dikirim.</p></details>
@@ -149,51 +169,47 @@
         .catch(function (e) { setMsg('Gagal kirim: ' + (e.message || e)); });
     };
 
-    async function loadPaket() {
-      var box = document.getElementById('rxPaket');
-      var list = null;
-      try { list = await NDDB.get('nd_settings/reaction_paket'); } catch (e) {}
-      if (!list || !Object.keys(list).length) {
-        box.innerHTML = '<p class="rx-hint">Paket belum diatur founder.</p>';
-        return;
+
+  // Tunggu status login selesai dipulihkan (jangan minta login ulang kalau sudah login)
+  function ndWaitUser() {
+    return new Promise(function (resolve) {
+      try {
+        if (!window.firebase || !firebase.auth) return resolve(null);
+        var fa = firebase.auth();
+        if (fa.currentUser) return resolve(fa.currentUser);
+        var done = false;
+        var unsub = fa.onAuthStateChanged(function (u) { if (done) return; done = true; if (unsub) unsub(); resolve(u || null); });
+        setTimeout(function () { if (!done) { done = true; resolve(fa.currentUser || null); } }, 4000);
+      } catch (e) { resolve(null); }
+    });
+  }
+
+    // Slider beli coin: 5–250 coin, Rp 60 per coin
+    var RX_PRICE_PER_COIN = 60;
+    function setupSlider() {
+      var sl = document.getElementById('rxSlider');
+      var qty = document.getElementById('rxQty');
+      var price = document.getElementById('rxPrice');
+      function paint() {
+        var c = Number(sl.value) || 5;
+        qty.textContent = c;
+        price.textContent = rupiahOf(c * RX_PRICE_PER_COIN);
       }
-      box.innerHTML = '';
-      Object.keys(list).forEach(function (k) {
-        var p = list[k] || {};
-        var row = document.createElement('div');
-        row.className = 'rx-row';
-        row.innerHTML = '<b></b><span></span><button type="button">Pilih</button>';
-        row.querySelector('b').textContent = p.judul || k;
-        row.querySelector('span').textContent = p.harga ? 'Rp ' + Number(p.harga).toLocaleString('id-ID') : '';
-        row.querySelector('button').onclick = function () {
-          var txt = buildMsg('Mau beli paket Reaction', (p.judul || k) + (p.harga ? ' - Rp ' + Number(p.harga).toLocaleString('id-ID') : ''));
-          window.open('https://wa.me/' + FOUNDER_WA + '?text=' + txt, '_blank');
-        };
-        box.appendChild(row);
-      });
+      sl.addEventListener('input', paint);
+      paint();
+      document.getElementById('rxBuy').onclick = async function () {
+        var msg = document.getElementById('rxBuyMsg');
+        msg.textContent = 'Memeriksa login...';
+        var u = await ndWaitUser();
+        if (!u) { msg.textContent = 'Login dulu untuk beli coin.'; return; }
+        msg.textContent = '';
+        var c = Number(sl.value) || 5, total = c * RX_PRICE_PER_COIN;
+        var paket = 'Beli ' + c + ' Coin Reaction';
+        location.href = 'pembayaran.html?paket=' + encodeURIComponent(paket) + '&total=' + total + '&kind=coins&coins=' + c;
+      };
     }
 
-    // Tabel harga coin (10 coins = Rp 1.000, dst.)
-    var COIN_TABLE = [10, 20, 30].concat(Array.from({ length: 21 }, function (_, i) { return 50 + i * 10; }));
     function rupiahOf(n) { return 'Rp ' + Number(n).toLocaleString('id-ID'); }
-
-    function renderCoinList() {
-      var box = document.getElementById('rxCoinList');
-      box.innerHTML = '';
-      COIN_TABLE.forEach(function (c) {
-        var price = (c / 10) * 1000;
-        var row = document.createElement('div');
-        row.className = 'rx-row';
-        row.innerHTML = '<b></b><span></span><button type="button">Pilih</button>';
-        row.querySelector('b').textContent = c + ' coins';
-        row.querySelector('span').textContent = rupiahOf(price);
-        row.querySelector('button').onclick = function () {
-          var txt = buildMsg('Mau beli coin Reaction', c + ' coins - ' + rupiahOf(price) + '\nID: ' + (window.__rxId || '-'));
-          window.open('https://wa.me/' + FOUNDER_WA + '?text=' + txt, '_blank');
-        };
-        box.appendChild(row);
-      });
-    }
 
     var RX_COST = 1; // coin per permintaan (sementara, bisa diatur founder)
     var rxBalance = null;
@@ -249,8 +265,7 @@
       bindUser();
       bindEye();
       paintCoin();
-      renderCoinList();
-      loadPaket();
+      setupSlider();
     });
   </script>
 

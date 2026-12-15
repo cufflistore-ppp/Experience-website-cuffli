@@ -8,19 +8,20 @@
     ['founder-partner', 'fa-handshake', 'Partner Resmi'],
     ['founder-buyer', 'fa-user-check', 'Buyer Joki Manen']
   ];
-  var css = '.fm-btn{position:fixed;top:12px;left:12px;z-index:9990;width:44px;height:44px;border-radius:50%;border:2.5px solid #111;background:#FFD600;box-shadow:3px 3px 0 #111;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#111}' +
+  var css = '.fm-btn{position:fixed;top:12px;right:12px;z-index:9990;width:44px;height:44px;border-radius:50%;border:2.5px solid #111;background:#FFD600;box-shadow:3px 3px 0 #111;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#111}' +
     '.fm-wrap{position:fixed;inset:0;z-index:9991;background:rgba(0,0,0,.35);display:none}.fm-wrap.open{display:block}' +
-    '.fm-drawer{position:absolute;top:0;left:0;bottom:0;width:250px;max-width:82%;background:#FFF5E0;border-right:2.5px solid #111;padding:70px 14px 14px;box-sizing:border-box;overflow:auto}' +
+    '.fm-drawer{position:absolute;top:0;right:0;bottom:0;width:250px;max-width:82%;background:#FFF5E0;border-left:2.5px solid #111;padding:70px 14px 14px;box-sizing:border-box;overflow:auto}' +
     '.fm-drawer a{display:block;padding:12px;margin:8px 0;border:2px solid #111;border-radius:12px;box-shadow:3px 3px 0 #111;background:#fff;color:#111;font-weight:800;text-decoration:none;font-family:"Courier New",monospace;font-size:13px}' +
     '.fm-drawer a.on{background:#FFD600}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  var cur = location.pathname.split('/').pop().replace(/\.html$/, '') || 'founder';
+  var cur = location.pathname.split('/').pop().replace(/\.html$/, '') + (location.search.indexOf('n=') >= 0 ? location.search.replace(/.*n=([a-z_]+).*/, '|$1') : '');
   var btn = document.createElement('button');
   btn.className = 'fm-btn'; btn.setAttribute('aria-label', 'Menu founder'); btn.innerHTML = '<i class="fa-solid fa-bars"></i>';
   var wrap = document.createElement('div'); wrap.className = 'fm-wrap';
   var dr = document.createElement('div'); dr.className = 'fm-drawer';
   dr.innerHTML = LINKS.map(function (l) {
-    var on = (l[0].replace(/\.html$/, '') === cur) ? ' on' : '';
+    var key = l[0].replace(/\.html$/, '').replace(/\?n=/, '|');
+    var on = (key === cur) ? ' on' : '';
     return '<a class="' + on.trim() + '" href="' + l[0].replace(/\.html$/, '') + '"><i class="fa-solid ' + l[1] + '"></i>&nbsp; ' + l[2] + '</a>';
   }).join('');
   wrap.appendChild(dr);
