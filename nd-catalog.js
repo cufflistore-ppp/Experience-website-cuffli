@@ -57,9 +57,7 @@
       var f = p.id ? flashOf(p.id) : null;
       var price = f ? f.harga : p.harga;
       var hasVar = Array.isArray(p.variants) && p.variants.length;
-      var href = hasVar
-        ? 'digital.html?cat=' + encodeURIComponent(p.kategori || 'digital')
-        : 'pembayaran.html?paket=' + encodeURIComponent(p.judul || 'Produk') + '&total=' + encodeURIComponent(String(price || 0));
+      var href = 'detail-produk.html?id=' + encodeURIComponent(p.id);
       return '<a class="hp-card" href="' + esc(href) + '"><img src="' + esc(p.img || 'logo.png') + '" alt="">' +
         '<div class="hp-b"><b>' + esc(p.judul) + '</b><span>' + (hasVar ? 'Mulai ' : '') + rp(price) + '</span></div></a>';
     }).join('');
@@ -71,6 +69,7 @@
     db.ref('nd_produk').on('value', function (s) {
       state.produk = toArray(s.val());
       apply();
+      document.dispatchEvent(new Event('nd-catalog-ready'));
     });
     db.ref('nd_flash').on('value', function (s) {
       state.flash = s.val() || {};

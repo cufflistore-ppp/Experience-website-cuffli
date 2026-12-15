@@ -92,12 +92,7 @@ function renderDigitalList() {
   const cat = new URLSearchParams(location.search).get("cat");
   const items = cat ? produkDigital.filter(p => (p.kategori || "digital") === cat) : produkDigital;
   list.innerHTML = items.map(p => {
-    const variants = Array.isArray(p.variants) && p.variants.length ? p.variants : null;
-    const actions = variants
-      ? `<div class="variant-grid">` + variants.map(v =>
-          `<a href="${payUrl(p.judul + " · " + v.nama, v.harga)}" class="btn-pesan variant-btn">${v.nama}<small>${formatRpDigital(v.harga)}</small></a>`
-        ).join("") + `</div>`
-      : `<a href="${payUrl(p.judul, p.harga)}" class="btn-pesan">Bayar Sekarang</a>`;
+    const actions = `<a href="detail-produk.html?id=${encodeURIComponent(p.id)}" class="btn-pesan">Lihat Detail</a>`;
 
     return `
     <div class="paket-card">

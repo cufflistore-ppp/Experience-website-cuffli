@@ -1,6 +1,7 @@
 /* Menu ☰ founder (kiri atas, mengambang) + drawer ke semua halaman kerja founder. */
 (function () {
   var LINKS = [
+    ['home.html', 'fa-arrow-left', 'Kembali ke Home'],
     ['founder.html', 'fa-house', 'Ruangan Founder'],
     ['founder-produk', 'fa-box-open', 'Produk Digital'],
     ['founder-flash', 'fa-bolt', 'Flash Sale'],

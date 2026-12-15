@@ -17,8 +17,7 @@
     try { if (window.VoxyyOrders && VoxyyOrders.updateOrderByKode) VoxyyOrders.updateOrderByKode(kode, p); } catch (e) {}
   }
 
-  var meta = load() || { start: Date.now(), reward: null };
-  if (meta.reward === null) meta.reward = Math.floor(Math.random() * 501); // 0–500 Perak
+  var meta = load() || { start: Date.now() };
   save(meta);
 
   // kirim data khusus (coin / kind) dari halaman Reaction ke order
@@ -41,23 +40,7 @@
   timerCard.className = 'nd-pay-card';
   timerCard.innerHTML = '<div style="font-weight:800;font-size:12px">Selesaikan pembayaran dalam</div><div class="nd-pay-cd" id="ndPayCd">20:00</div><div id="ndPayNote" style="font-size:11px;font-weight:700"></div>';
 
-  var rewardCard = document.createElement('div');
-  rewardCard.className = 'nd-pay-card';
-  rewardCard.innerHTML = '<div style="font-weight:900">🎁 Hadiah pembayaran</div><div style="font-size:12px;font-weight:700;margin:4px 0 8px">Buka untuk dapat Perak (0–500)</div>' +
-    '<button type="button" class="nd-pay-btn" id="ndRewardBtn">Buka hadiah</button><div class="nd-pay-reward" id="ndRewardVal"></div>';
-
-  if (anchor) { host.insertBefore(timerCard, anchor); host.insertBefore(rewardCard, anchor); }
-  else { host.appendChild(timerCard); host.appendChild(rewardCard); }
-
-  function revealed() { return !!meta.revealed; }
-  function paintReward() {
-    var btn = document.getElementById('ndRewardBtn'), val = document.getElementById('ndRewardVal');
-    if (revealed()) { btn.disabled = true; btn.textContent = 'Sudah dibuka'; val.textContent = '+' + meta.reward + ' Perak'; }
-  }
-  document.getElementById('ndRewardBtn').onclick = function () {
-    meta.revealed = true; save(meta); orderPatch({ reward: meta.reward }); paintReward();
-  };
-  paintReward();
+  if (anchor) host.insertBefore(timerCard, anchor); else host.appendChild(timerCard);
 
   var expired = false;
   function setExpired() {

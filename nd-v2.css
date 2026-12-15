@@ -561,3 +561,27 @@ html body { padding-bottom: 110px !important; }
 #ndSkeleton .nd-skel-nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; width: calc(100% - 28px); max-width: 560px; height: 62px; border-radius: 999px; }
 @keyframes ndShimmerMove { from { background-position: 120% 0; } to { background-position: -120% 0; } }
 @media (prefers-reduced-motion: reduce) { #ndSkeleton .nd-skel-bar, #ndSkeleton .nd-skel-card, #ndSkeleton .nd-skel-img, #ndSkeleton .nd-skel-line, #ndSkeleton .nd-skel-nav { animation: none; } }
+
+/* ===== v2.0.19: bersihkan lapisan lama yang menumpuk ===== */
+html body #haloBanner, html body #bgVideoWrap, html body #ndFlutterLogo, html body #ndIntro,
+html body #fabChat, html body .fab-chat, html body #chatSheetOverlay, html body #chatModal { display: none !important; }
+/* akun: satu kartu profil saja (kartu ndRoleCard) */
+html body #viewLoggedIn > .profil-card { display: none !important; }
+
+/* ===== v2.0.21: drawer menu sesuai tema cream & hitam ===== */
+html body .side-drawer { background: #FFF5E0 !important; border-right: 2.5px solid #111 !important; box-shadow: 6px 0 0 #111 !important; padding: 14px 0 24px !important; color: #111 !important; }
+html body .side-brand { padding: 4px 14px 14px; margin: 0 0 10px; border-bottom: 2.5px dashed #111; }
+html body .side-brand-row { display: flex; gap: 10px; align-items: center; }
+html body .side-brand-logo { width: 56px; height: 56px; border: 2.5px solid #111; border-radius: 14px; box-shadow: 3px 3px 0 #111; object-fit: cover; background: #fff; flex-shrink: 0; }
+html body .side-brand-name { font-weight: 900; font-size: 16px; color: #111; display: flex; align-items: center; gap: 6px; }
+html body .side-dot { width: 12px; height: 12px; border-radius: 50%; background: #FFD600; border: 2px solid #111; display: inline-block; }
+html body .side-brand-ver { font-size: 11px; font-weight: 800; color: #111; opacity: .7; }
+html body .side-brand-sub { font-weight: 800; font-size: 12px; margin-top: 10px; color: #111; }
+html body .side-brand-desc { font-size: 12px; font-weight: 600; line-height: 1.5; color: #111; margin: 6px 0 10px; }
+html body .side-drawer a.side-btn { display: inline-flex !important; margin: 0 !important; width: auto !important; background: #FFD600 !important; border: 2.5px solid #111 !important; border-radius: 14px !important; box-shadow: 4px 4px 0 #111 !important; padding: 10px 16px !important; font-weight: 900 !important; color: #111 !important; }
+html body .side-drawer .side-section { color: #111 !important; font-weight: 900; font-size: 11px; letter-spacing: 1px; padding: 14px 18px 4px; background: none; }
+html body .side-drawer a { color: #111 !important; font-weight: 800 !important; background: #fff; border: 2px solid #111; border-radius: 12px; margin: 6px 12px; padding: 10px 12px !important; box-shadow: 3px 3px 0 #111; }
+html body .side-drawer a i { color: #111 !important; }
+html body .side-drawer a em.side-tag { background: #FFD600; color: #111; border: 1.5px solid #111; border-radius: 6px; font-style: normal; font-size: 10px; padding: 1px 6px; }
+html body .side-drawer .side-close { color: #111 !important; font-size: 28px; }
+html body .side-drawer .side-foot { color: #111 !important; opacity: .7; font-size: 11px; padding: 12px 18px; }

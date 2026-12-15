@@ -60,16 +60,29 @@
       drawer.id = 'sideDrawer';
       drawer.className = 'side-drawer';
       drawer.innerHTML =
-        '<div class="side-drawer-head">' +
-          '<div><div class="side-title">Menu Nailong</div><div class="side-sub">Semua halaman & layanan</div></div>' +
-          '<button type="button" class="side-close" id="sideClose">&times;</button>' +
+        '<div class="side-brand">' +
+          '<div class="side-brand-row"><img src="nd-logo-gold.jpg" class="side-brand-logo" alt="ND">' +
+          '<div style="flex:1;min-width:0"><div class="side-brand-name">NAILONG DIGITAL <span class="side-dot"></span></div><div class="side-brand-ver">v2.0.0</div></div>' +
+          '<button type="button" class="side-close" id="sideClose">&times;</button></div>' +
+          '<div class="side-brand-sub">Sewabot, Joki, Produk Digital &amp; Jasweb</div>' +
+          '<p class="side-brand-desc">Pusat layanan digital. Order online, bayar QRIS atau saldo, pantau status realtime.</p>' +
+          '<a class="side-btn" href="digital.html"><i class="fa-solid fa-box"></i> Lihat Paket</a>' +
         '</div>' +
+        '<div class="side-section">BANTUAN</div>' +
+        '<a href="riwayat.html"><i class="fa-solid fa-magnifying-glass"></i><span>Cek Pesanan</span></a>' +
+        '<a href="pesan.html"><i class="fa-solid fa-cart-plus"></i><span>Buat Pesanan</span></a>' +
+        '<a href="hubungi.html"><i class="fa-solid fa-comments"></i><span>Chat Admin</span></a>' +
+        '<div class="side-section">LAYANAN</div>' +
+        '<a href="digital.html?cat=apk-bug"><i class="fa-solid fa-bug"></i><span>APK Bug</span></a>' +
+        '<a href="digital.html?cat=logo-sc"><i class="fa-solid fa-file"></i><span>Logo &amp; SC Bot</span></a>' +
+        '<a href="digital.html"><i class="fa-solid fa-box"></i><span>Produk Digital</span></a>' +
+        '<a href="digital.html?cat=apk-premium"><i class="fa-solid fa-crown"></i><span>APK Premium / Suntik Sosmed</span></a>' +
+        '<a href="joki.html"><i class="fa-solid fa-bolt"></i><span>Joki Kontak</span></a>' +
 
         '<div class="side-section">UTAMA</div>' +
         '<a href="home.html"><i class="fa-solid fa-house"></i><span>Beranda</span></a>' +
         '<a href="channel.html"><i class="fa-solid fa-comments"></i><span>Channel Testimoni</span><em class="side-tag">Live</em></a>' +
         '<a href="leaderboard.html"><i class="fa-solid fa-trophy"></i><span>Leaderboard</span></a>' +
-                        '<a href="music.html"><i class="fa-solid fa-music"></i><span>Music</span></a>' +
                 
         '<div class="side-section">LAYANAN BOT</div>' +
         '<a href="botwa.html"><i class="fa-brands fa-whatsapp"></i><span>Sewa Bot (JPM / Jaga)</span></a>' +

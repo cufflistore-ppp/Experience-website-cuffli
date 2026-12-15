@@ -15,25 +15,20 @@
 
   var maintOn = null;
   var isFounder = false;
+  var authReady = false; // jangan putuskan apa-apa sebelum status login pulih
 
   function go() {
-    if (maintOn && !isFounder) {
-      if (page !== 'maintenance.html') location.replace('maintenance.html');
-    }
+    if (!authReady || isFounder) return;          // founder selalu bisa masuk semua halaman
+    if (maintOn && page !== 'maintenance.html') location.replace('maintenance.html');
   }
 
   function start() {
     var auth = NDDB.auth();
     if (!auth) return;
-    // Tunggu status login dulu, baru putuskan (supaya founder tidak ikut terkunci)
     auth.onAuthStateChanged(function (u) {
       isFounder = !!u && String(u.email || '').toLowerCase() === FOUNDER_EMAIL;
-      if (!u || isFounder) { go(); }
-      if (!u) {
-        // tamu juga dihitung; go() dipanggil lagi saat data maintenance datang
-      }
-      // bypass maintenance hanya untuk email founder (tanpa cek role di database)
-      if (u && !isFounder) go();
+      authReady = true;
+      go();
     });
     NDDB.on('nd_settings/maintenance', function (v) {
       maintOn = !!(v && v.on === true);
