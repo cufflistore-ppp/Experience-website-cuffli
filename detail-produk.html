@@ -11,14 +11,16 @@
   <meta property="og:title" content="Nailong Digital | Sewabot, Joki & Produk Digital">
   <meta property="og:url" content="https://experience-website-cuffli.vercel.app/detail-produk">
   <meta property="og:description" content="Nailong Digital menyediakan Sewabot, Joki, Produk Digital & Jasweb terpercaya. Order online, bayar QRIS atau saldo, cek riwayat pesanan.">
-  <meta property="og:image" content="https://experience-website-cuffli.vercel.app/og-banner.jpg">
+  <meta property="og:image" content="https://experience-website-cuffli.vercel.app/og-nailong-2026.jpg">
+  <meta property="og:image:secure_url" content="https://experience-website-cuffli.vercel.app/og-nailong-2026.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Nailong Digital">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Nailong Digital">
   <meta name="twitter:description" content="Pusat layanan Nailong Digital. Order online, bayar QRIS atau saldo.">
-  <meta name="twitter:image" content="https://experience-website-cuffli.vercel.app/og-banner.jpg">
+  <meta name="twitter:image" content="https://experience-website-cuffli.vercel.app/og-nailong-2026.jpg">
   <link rel="icon" href="nd-logo-search.png" type="image/png">
   <link rel="apple-touch-icon" href="nd-logo-gold.jpg">
   <link rel="stylesheet" href="style.css">
@@ -191,23 +193,26 @@
 
     function loadDetailProduk() {
       const params = new URLSearchParams(window.location.search);
-      const id = parseInt(params.get("id") || "1", 10);
+      const idRaw = String(params.get("id") || "");
 
       // reload dari storage (digital-produk.js sudah load)
       if (typeof loadProdukDigital === "function") loadProdukDigital();
 
-      const item = (typeof produkDigital !== "undefined" ? produkDigital : []).find(p => p.id === id);
+      const item = (typeof produkDigital !== "undefined" ? produkDigital : []).find(p => String(p.id) === idRaw);
       const el = document.getElementById("detailProduk");
 
       if (!item) {
-        el.innerHTML = "<p style='color:#aaa;'>Produk tidak ditemukan. <a href='digital.html' style='color:#FF6F00;'>Kembali</a></p>";
+        el.innerHTML = "<p style='color:#111;font-weight:700;'>Produk tidak ditemukan. <a href='digital.html' style='color:#111;'>Kembali ke produk</a></p>";
         return;
       }
-
-      const harga = "Rp " + Number(item.harga).toLocaleString("id-ID");
+      el.dataset.ok = "1";
+      const flash = window.NDCatalog && NDCatalog.flashOf ? NDCatalog.flashOf(item.id) : null;
+      const priceNum = flash ? Number(flash.harga) : Number(item.harga);
+      const harga = (flash ? "Rp " + priceNum.toLocaleString("id-ID") + " <s style='opacity:.6;font-size:14px'>Rp " + Number(item.harga).toLocaleString("id-ID") + "</s>" : "Rp " + priceNum.toLocaleString("id-ID"));
+      const payHref = "pembayaran.html?paket=" + encodeURIComponent(item.judul || "Produk") + "&total=" + encodeURIComponent(String(priceNum));
 
       const toko = item.toko || item.store || "Nailong Digital";
-      const shareUrl = location.origin + location.pathname.replace(/[^\/]*$/, "") + "detail-produk.html?id=" + item.id;
+      const shareUrl = location.origin + location.pathname.replace(/[^\/]*$/, "") + "detail-produk.html?id=" + encodeURIComponent(item.id);
       const waText = encodeURIComponent("Halo, saya mau tanya produk: " + item.judul);
 
       el.innerHTML = `
@@ -234,7 +239,7 @@
           </ul>
 
           <div class="det-actions">
-            <a href="pesan.html?type=produk&id=${item.id}" class="det-btn det-btn-main"><i class="fa-solid fa-credit-card"></i> Bayar Sekarang</a>
+            <a href="${payHref}" class="det-btn det-btn-main"><i class="fa-solid fa-credit-card"></i> Bayar Sekarang</a>
             <button type="button" class="det-btn" id="detCart"><i class="fa-solid fa-cart-plus"></i> Masukkan Keranjang</button>
             <a href="https://wa.me/${detWa}?text=${waText}" target="_blank" rel="noopener" class="det-btn"><i class="fa-brands fa-whatsapp"></i> Tanya lewat WhatsApp</a>
             <a href="hubungi.html?produk=${item.id}" class="det-btn"><i class="fa-solid fa-comments"></i> Chat lewat website</a>
@@ -255,6 +260,8 @@
     }
 
     document.addEventListener("DOMContentLoaded", async function () { await loadDetWa(); loadDetailProduk(); });
+    // produk dari database datang belakangan: coba lagi kalau belum ketemu
+    document.addEventListener("nd-catalog-ready", function () { const e = document.getElementById("detailProduk"); if (e && e.dataset.ok !== "1") loadDetailProduk(); });
   </script>
 
   <script src="chat-system.js"></script>
@@ -262,6 +269,7 @@
   <script src="wijayapay.js"></script>
   <script src="pay-choice.js"></script>
 
+  <script src="nd-catalog.js"></script>
   <script src="ui-enhance.js"></script>
   <script src="nav.js"></script>
 <script src="nd-db.js"></script>
