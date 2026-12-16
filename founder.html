@@ -246,7 +246,6 @@
       firebase.auth().onAuthStateChanged(function(u){ if(u) boot(); });
       return;
     }
-    var prof=await NDRoles.ensureUserProfile(user);
     // Founder room hanya untuk email founder (bukan dari role di database)
     var isOwner=false;
     if(!NDRoles.isFounder(user)){
@@ -254,6 +253,8 @@
       document.getElementById('panel').style.display='none';
       return;
     }
+    // profil dibuat di background; error database tidak boleh mengunci founder
+    try{ await NDRoles.ensureUserProfile(user); }catch(e){ console.warn('ensureUserProfile:',e); }
     document.getElementById('lock').style.display='none';
     document.getElementById('panel').style.display='block';
     if(isOwner){
