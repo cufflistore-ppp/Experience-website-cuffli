@@ -2,7 +2,7 @@
  * Nav bawah (7 menu) + footer versi v2.0.0 + skeleton saat pindah halaman.
  */
 (function () {
-  var VERSION = 'v2.0.0';
+  var VERSION = 'v2.0.28';
   var ITEMS = [
     { href: 'botwa.html',   icon: 'fa-solid fa-robot',      label: 'Sewabot',     key: 'sewabot' },
     { href: 'joki.html',    icon: 'fa-solid fa-shield-halved',  label: 'Joki kontak', key: 'joki' },
@@ -54,25 +54,55 @@
     document.body.appendChild(foot);
   }
 
+  // v2.0.25: shimmer per halaman — tiap halaman punya bentuk loading sendiri.
+  var SKEL_MAP = {
+    grid: ['home','digital','produk-toko','jasweb','partner-resmi','buyer-manen','akun-jual','youtube','foto-3d','tools','tools-canvas','rental','toko-detail','index'],
+    detail: ['detail-produk','detail'],
+    list: ['riwayat','antrian','channel','leaderboard','blacklist','laporan','grup','topup-status','keranjang','founder','founder-lihat','founder-produk','founder-flash','founder-jasweb','founder-partner','founder-buyer','badak-wa','cek-antrian'],
+    form: ['pesan','joki','joki-format','daftar-partner','buka-toko','store-settings','bot-custom','ajukan-fitur','kirim-testimoni','kontak-partner','pembayaran','topup','reaction','langganan-bot','login','register','donasi','botwa','botwa-dual','botwa-fun','botwa-jpm','botwa-pairing','push-kontak','tema','kontak-partner'],
+    text: ['tentang','baca','maintenance','music'],
+    chat: ['ai-chat','nailong-ai','admin-chat','hubungi'],
+    profile: ['akun']
+  };
+  var SKEL_ROTATE = ['grid','list','form','text','detail','chat','profile'];
+  function skelLayout() {
+    var p = (location.pathname || '').split('/').pop() || 'home';
+    p = p.split('?')[0].split('#')[0].toLowerCase().replace(/\.html$/, '') || 'home';
+    for (var k in SKEL_MAP) { if (SKEL_MAP[k].indexOf(p) >= 0) return k; }
+    var h = 0; for (var i = 0; i < p.length; i++) h = (h * 31 + p.charCodeAt(i)) >>> 0;
+    return SKEL_ROTATE[h % SKEL_ROTATE.length];
+  }
+  var SK = {
+    head: '<div class="nd-skel-head"><div class="nd-skel-bar nd-skel-logo-c"></div><div class="nd-skel-bar nd-skel-icon"></div><div class="nd-skel-bar nd-skel-icon"></div></div>',
+    grid: '<div class="nd-skel-bar nd-skel-banner"></div><div class="nd-skel-bar nd-skel-search"></div>' +
+      '<div class="nd-skel-grid">' + '<div class="nd-skel-card"><div class="nd-skel-img"></div><div class="nd-skel-line"></div><div class="nd-skel-line nd-skel-short"></div></div>'.repeat(4) + '</div>',
+    detail: '<div class="nd-skel-bar nd-skel-line nd-skel-back"></div><div class="nd-skel-bar nd-skel-img-big"></div>' +
+      '<div class="nd-skel-line nd-skel-h"></div><div class="nd-skel-line nd-skel-short"></div>' +
+      '<div class="nd-skel-bar nd-skel-price"></div><div class="nd-skel-row"><div class="nd-skel-bar nd-skel-btn"></div><div class="nd-skel-bar nd-skel-btn"></div></div>',
+    list: '<div class="nd-skel-bar nd-skel-search"></div>' +
+      '<div class="nd-skel-stack">' + '<div class="nd-skel-row-item"><div class="nd-skel-bar nd-skel-circle"></div><div class="nd-skel-col"><div class="nd-skel-line"></div><div class="nd-skel-line nd-skel-short"></div></div></div>'.repeat(5) + '</div>',
+    form: '<div class="nd-skel-bar nd-skel-banner nd-skel-banner-sm"></div>' +
+      '<div class="nd-skel-stack">' + '<div class="nd-skel-field"><div class="nd-skel-line nd-skel-label"></div><div class="nd-skel-bar nd-skel-input"></div></div>'.repeat(4) + '</div>' +
+      '<div class="nd-skel-bar nd-skel-btn nd-skel-btn-wide"></div>',
+    text: '<div class="nd-skel-hero"><div class="nd-skel-bar nd-skel-circle nd-skel-circle-lg"></div><div class="nd-skel-line nd-skel-h nd-skel-center"></div><div class="nd-skel-line nd-skel-short nd-skel-center"></div></div>' +
+      '<div class="nd-skel-stack">' + '<div class="nd-skel-bar nd-skel-para"><i></i><i></i><i class="nd-skel-short"></i></div>'.repeat(3) + '</div>',
+    chat: '<div class="nd-skel-stack nd-skel-chat">' +
+      '<div class="nd-skel-bubble nd-skel-l"></div><div class="nd-skel-bubble nd-skel-r nd-skel-b-s"></div><div class="nd-skel-bubble nd-skel-l nd-skel-b-m"></div>' +
+      '<div class="nd-skel-bubble nd-skel-r nd-skel-b-s"></div><div class="nd-skel-bubble nd-skel-l nd-skel-b-l"></div></div>',
+    profile: '<div class="nd-skel-hero"><div class="nd-skel-bar nd-skel-circle nd-skel-circle-xl"></div><div class="nd-skel-line nd-skel-h nd-skel-center"></div><div class="nd-skel-line nd-skel-short nd-skel-center"></div></div>' +
+      '<div class="nd-skel-bar nd-skel-card-wide"></div><div class="nd-skel-bar nd-skel-card-wide nd-skel-card-sm"></div>'
+  };
   function showSkeleton() {
     if (document.getElementById('ndSkeleton')) return;
     var sk = document.createElement('div');
     sk.id = 'ndSkeleton';
     sk.className = 'nd-skeleton-overlay';
     sk.setAttribute('aria-hidden', 'true');
+    var lay = skelLayout();
+    sk.setAttribute('data-layout', lay);
     sk.innerHTML =
-      '<div class="nd-skel-inner">' +
-        '<div class="nd-skel-head"><div class="nd-skel-bar nd-skel-logo-c"></div><div class="nd-skel-bar nd-skel-icon"></div><div class="nd-skel-bar nd-skel-icon"></div></div>' +
-        '<div class="nd-skel-bar nd-skel-banner"></div>' +
-        '<div class="nd-skel-bar nd-skel-search"></div>' +
-        '<div class="nd-skel-grid">' +
-          '<div class="nd-skel-card"><div class="nd-skel-img"></div><div class="nd-skel-line"></div><div class="nd-skel-line nd-skel-short"></div></div>' +
-          '<div class="nd-skel-card"><div class="nd-skel-img"></div><div class="nd-skel-line"></div><div class="nd-skel-line nd-skel-short"></div></div>' +
-          '<div class="nd-skel-card"><div class="nd-skel-img"></div><div class="nd-skel-line"></div><div class="nd-skel-line nd-skel-short"></div></div>' +
-          '<div class="nd-skel-card"><div class="nd-skel-img"></div><div class="nd-skel-line"></div><div class="nd-skel-line nd-skel-short"></div></div>' +
-        '</div>' +
-        '<div class="nd-skel-nav"></div>' +
-      '</div>';
+      '<div class="nd-skel-inner">' + SK.head + (SK[lay] || SK.grid) + '</div>' +
+      '<div class="nd-skel-nav"></div>';
     document.body.appendChild(sk);
   }
 

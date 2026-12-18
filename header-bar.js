@@ -62,7 +62,7 @@
       drawer.innerHTML =
         '<div class="side-brand">' +
           '<div class="side-brand-row"><img src="nd-logo-gold.jpg" class="side-brand-logo" alt="ND">' +
-          '<div style="flex:1;min-width:0"><div class="side-brand-name">NAILONG DIGITAL <span class="side-dot"></span></div><div class="side-brand-ver">v2.0.0</div></div>' +
+          '<div style="flex:1;min-width:0"><div class="side-brand-name">NAILONG DIGITAL <span class="side-dot"></span></div><div class="side-brand-ver">v2.0.28</div></div>' +
           '<button type="button" class="side-close" id="sideClose">&times;</button></div>' +
           '<div class="side-brand-sub">Sewabot, Joki, Produk Digital &amp; Jasweb</div>' +
           '<p class="side-brand-desc">Pusat layanan digital. Order online, bayar QRIS atau saldo, pantau status realtime.</p>' +
@@ -72,12 +72,7 @@
         '<a href="riwayat.html"><i class="fa-solid fa-magnifying-glass"></i><span>Cek Pesanan</span></a>' +
         '<a href="pesan.html"><i class="fa-solid fa-cart-plus"></i><span>Buat Pesanan</span></a>' +
         '<a href="hubungi.html"><i class="fa-solid fa-comments"></i><span>Chat Admin</span></a>' +
-        '<div class="side-section">LAYANAN</div>' +
-        '<a href="digital.html?cat=apk-bug"><i class="fa-solid fa-bug"></i><span>APK Bug</span></a>' +
-        '<a href="digital.html?cat=logo-sc"><i class="fa-solid fa-file"></i><span>Logo &amp; SC Bot</span></a>' +
-        '<a href="digital.html"><i class="fa-solid fa-box"></i><span>Produk Digital</span></a>' +
-        '<a href="digital.html?cat=apk-premium"><i class="fa-solid fa-crown"></i><span>APK Premium / Suntik Sosmed</span></a>' +
-        '<a href="joki.html"><i class="fa-solid fa-bolt"></i><span>Joki Kontak</span></a>' +
+        '<a href="tentang.html"><i class="fa-solid fa-circle-info"></i><span>Tentang</span></a>' +
 
         '<div class="side-section">UTAMA</div>' +
         '<a href="home.html"><i class="fa-solid fa-house"></i><span>Beranda</span></a>' +
@@ -101,7 +96,7 @@
         '<a href="akun-jual.html"><i class="fa-solid fa-gamepad"></i><span>Akun Game</span></a>' +
         '<a href="pesan.html?type=jaspost"><i class="fa-solid fa-pen"></i><span>Jasa Post</span></a>' +
 
-        '<div class="side-section">PARTNER</div>' +'<a href="daftar-partner.html"><i class="fa-solid fa-handshake"></i><span>Daftar Partner</span></a>' +'<a href="daftar-paid-promote.html"><i class="fa-solid fa-bullhorn"></i><span>Daftar Paid Promote</span></a>' +'<a href="blacklist.html"><i class="fa-solid fa-ban"></i><span>Blacklist</span></a>' +'<a href="buyer-manen.html"><i class="fa-solid fa-book"></i><span>Buyer Manen</span></a>' +'<a href="ajukan-fitur.html"><i class="fa-solid fa-lightbulb"></i><span>Ajukan Fitur</span></a>' +'<div class="side-section">BANTUAN</div>' +
+        '<div class="side-section">PARTNER</div>' +'<a href="daftar-partner.html"><i class="fa-solid fa-handshake"></i><span>Daftar Partner</span></a>' +'<a href="blacklist.html"><i class="fa-solid fa-ban"></i><span>Blacklist</span></a>' +'<a href="buyer-manen.html"><i class="fa-solid fa-book"></i><span>Buyer Manen</span></a>' +'<a href="ajukan-fitur.html"><i class="fa-solid fa-lightbulb"></i><span>Ajukan Fitur</span></a>' +'<div class="side-section">BANTUAN</div>' +
         
         '<a href="donasi.html"><i class="fa-solid fa-hand-holding-heart"></i><span>Donasi</span></a>' +
         '<a href="riwayat.html"><i class="fa-solid fa-clock-rotate-left"></i><span>Riwayat Order</span></a>' +

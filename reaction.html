@@ -188,6 +188,17 @@
 
     // Slider beli coin: 5–250 coin, Rp 60 per coin
     var RX_PRICE_PER_COIN = 60;
+    // v2.0.28: harga per coin bisa diatur founder (nd_settings/reaction_paket.perCoin)
+    try {
+      if (window.firebase && firebase.database) {
+        firebase.database().ref('nd_settings/reaction_paket').once('value').then(function (snap) {
+          var v = snap.val() || {};
+          if (v.perCoin != null && Number(v.perCoin) >= 0) RX_PRICE_PER_COIN = Number(v.perCoin);
+          var sl = document.getElementById('rxSlider');
+          if (sl) sl.dispatchEvent(new Event('input'));
+        }).catch(function () {});
+      }
+    } catch (e) {}
     function setupSlider() {
       var sl = document.getElementById('rxSlider');
       var qty = document.getElementById('rxQty');

@@ -10,7 +10,7 @@
   // Nama halaman tanpa .html (URL bersih: /akun, /founder) supaya halaman login tidak ikut terkunci
   var EXEMPT = ['founder', 'login', 'register', 'akun', 'maintenance', 'admin', 'admin-chat'];
   var page = (location.pathname.split('/').pop() || 'home').toLowerCase().replace(/\.html$/, '') || 'home';
-  if (EXEMPT.indexOf(page) >= 0) return;
+  if (EXEMPT.indexOf(page) >= 0 || page.indexOf('founder') === 0) return; // halaman founder-* selalu bisa dibuka founder
   if (!window.NDDB) return;
 
   var maintOn = null;

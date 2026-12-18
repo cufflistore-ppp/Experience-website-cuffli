@@ -60,8 +60,7 @@
         '</div>' +
         '<div class="nd-role-actions">' +
           (role === 'pengunjung' || String(role).indexOf('buyer_sultan') === 0
-            ? '<a class="nd-role-btn" href="daftar-partner.html"><i class="fa-solid fa-handshake"></i> Daftar Partner · Rp 150k</a>' +
-              '<a class="nd-role-btn" href="daftar-paid-promote.html"><i class="fa-solid fa-bullhorn"></i> Daftar Paid Promote · Rp 90k</a>'
+            ? '<a class="nd-role-btn" href="daftar-partner.html"><i class="fa-solid fa-handshake"></i> Daftar Partner</a>'
             : '') +
           (canStore
             ? '<a class="nd-role-btn accent" href="buka-toko.html"><i class="fa-solid fa-store"></i> Kelola Toko Saya</a>' +

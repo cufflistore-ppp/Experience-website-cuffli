@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Harga Sewabot & Reaction · Ruangan Founder</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="founder.css">
+  <link rel="stylesheet" href="nd-v2.css">
+  <script src="theme.js"></script>
+  <script src="nd-clean-url.js"></script>
+</head>
+<body>
+  <header class="header header-logo-only">
+    <div class="brand brand-centered"><div class="logo-text-wrap">
+      <img src="nd-logo-gold.jpg" class="logo-full" alt="ND">
+      <div class="nd-brand-text">RUANGAN KERJA <span>FOUNDER</span></div>
+    </div></div>
+  </header>
+  <main class="f-page">
+    <a class="f-back" href="founder.html"><i class="fa-solid fa-arrow-left"></i> Ruangan Founder</a>
+    <h2 style="font-weight:900;margin:4px 0 10px;font-size:20px">Harga Sewabot & Reaction</h2>
+    <div class="lock" id="lock" style="display:none"><i class="fa-solid fa-lock" style="font-size:40px"></i><p style="font-weight:800">Memuat...</p></div>
+    <div id="panel" style="display:none">
+
+    <div class="f-card">
+      <h3><i class="fa-brands fa-whatsapp"></i> Harga Sewabot (per 30 hari)</h3>
+      <label class="f-lbl">Paket Sewabot WA (Rp)</label>
+      <input id="hbWa" type="number" inputmode="numeric" min="0">
+      <label class="f-lbl">Paket Sewabot Telegram (Rp)</label>
+      <input id="hbTg" type="number" inputmode="numeric" min="0">
+      <button type="button" id="hbSave" class="f-btn yellow">Simpan harga Sewabot</button>
+      <p id="hbMsg" class="f-msg"></p>
+    </div>
+    <div class="f-card">
+      <h3><i class="fa-solid fa-coins"></i> Harga Reaction</h3>
+      <label class="f-lbl">Harga per 1 coin (Rp)</label>
+      <input id="rxPerCoin" type="number" inputmode="numeric" min="0">
+      <button type="button" id="rxPerSave" class="f-btn yellow">Simpan harga coin</button>
+      <p id="rxPerMsg" class="f-msg"></p>
+    </div>
+    </div>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="global-orders.js"></script>
+  <script src="auth.js"></script>
+  <script src="roles.js"></script>
+  <script src="nav.js"></script>
+  <script src="founder-menu.js"></script>
+  <script src="founder-shell.js"></script>
+  <script>
+
+NDF.gate(async function () {
+  var pb=(await NDF.get('nd_settings/paket_bot'))||{};
+  document.getElementById('hbWa').value=(pb.wa&&pb.wa.harga)||'';
+  document.getElementById('hbTg').value=(pb.tg&&pb.tg.harga)||'';
+  var rp=(await NDF.get('nd_settings/reaction_paket'))||{};
+  document.getElementById('rxPerCoin').value=rp.perCoin!=null?rp.perCoin:60;
+});
+document.getElementById('hbSave').onclick=async function(){
+  var msg=document.getElementById('hbMsg');
+  try{
+    var cur=(await NDF.get('nd_settings/paket_bot'))||{};
+    cur.wa=Object.assign({},cur.wa||{},{harga:Number(document.getElementById('hbWa').value)||0});
+    cur.tg=Object.assign({},cur.tg||{},{harga:Number(document.getElementById('hbTg').value)||0});
+    await NDF.set('nd_settings/paket_bot',cur);
+    msg.textContent='Harga Sewabot tersimpan.';
+  }catch(e){ msg.textContent='Gagal: '+(e.message||e); }
+};
+document.getElementById('rxPerSave').onclick=async function(){
+  var msg=document.getElementById('rxPerMsg');
+  try{
+    var cur=(await NDF.get('nd_settings/reaction_paket'))||{};
+    cur.perCoin=Math.max(0,Number(document.getElementById('rxPerCoin').value)||0);
+    await NDF.set('nd_settings/reaction_paket',cur);
+    msg.textContent='Harga coin tersimpan.';
+  }catch(e){ msg.textContent='Gagal: '+(e.message||e); }
+};
+
+  </script>
+  <script src="nd-db.js"></script>
+  <script src="nd-maintenance.js"></script>
+  <script src="nd-light.js"></script>
+</body>
+</html>

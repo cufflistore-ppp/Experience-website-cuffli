@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Format Joki Masuk · Ruangan Founder</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="founder.css">
+  <link rel="stylesheet" href="nd-v2.css">
+  <script src="theme.js"></script>
+  <script src="nd-clean-url.js"></script>
+</head>
+<body>
+  <header class="header header-logo-only">
+    <div class="brand brand-centered"><div class="logo-text-wrap">
+      <img src="nd-logo-gold.jpg" class="logo-full" alt="ND">
+      <div class="nd-brand-text">RUANGAN KERJA <span>FOUNDER</span></div>
+    </div></div>
+  </header>
+  <main class="f-page">
+    <a class="f-back" href="founder.html"><i class="fa-solid fa-arrow-left"></i> Ruangan Founder</a>
+    <h2 style="font-weight:900;margin:4px 0 10px;font-size:20px">Format Joki Masuk</h2>
+    <div class="lock" id="lock" style="display:none"><i class="fa-solid fa-lock" style="font-size:40px"></i><p style="font-weight:800">Memuat...</p></div>
+    <div id="panel" style="display:none">
+
+    <div class="f-card">
+      <p class="f-hint">Format tampil sampai statusnya Sukses. Proses = sedang dikerjakan (muncul di Antrian).</p>
+      <div id="listFormatJoki">Memuat...</div>
+    </div>
+    </div>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="global-orders.js"></script>
+  <script src="auth.js"></script>
+  <script src="roles.js"></script>
+  <script src="nav.js"></script>
+  <script src="founder-menu.js"></script>
+  <script src="founder-shell.js"></script>
+  <script>
+
+function fjEsc(v){return NDF.esc(v)}
+function fjRender(all){
+  var el=document.getElementById('listFormatJoki'); if(!el) return;
+  var rows=Object.keys(all||{}).map(function(k){return Object.assign({_k:k},all[k]||{})})
+    .filter(function(o){
+      if(o.isJaspost||!o.catatan) return false;
+      if(/sukses|selesai|batal|gagal|done|cancel/i.test(String(o.status||''))) return false;
+      return /joki|kontak/i.test(String(o.paket||''))||/joki/i.test(String(o.orderType||''))||/joki/i.test(String(o.type||''));
+    })
+    .sort(function(a,b){return (Number(b.createdAt)||0)-(Number(a.createdAt)||0)});
+  if(!rows.length){el.innerHTML='<p class="f-hint">Belum ada format joki masuk.</p>';return}
+  el.innerHTML=rows.map(function(o){
+    var st=String(o.status||'Belum Bayar');
+    var proses=/proses/i.test(st);
+    return '<div class="row-app">'+
+      '<b>'+fjEsc(o.kode||o._k)+'</b> · <span style="font-size:11px">'+fjEsc(o.paket||'Joki')+' · '+fjEsc(o.total||'')+' · <u>'+fjEsc(st)+'</u></span>'+
+      '<div style="font-size:11px;margin:4px 0">WA: '+fjEsc(o.wa||'-')+' · '+fjEsc(o.waktu||'')+'</div>'+
+      '<pre style="white-space:pre-wrap;word-break:break-word;font-size:12px;background:#fff;border:2px solid #111;border-radius:10px;padding:8px;margin:6px 0">'+fjEsc(o.catatan)+'</pre>'+
+      '<div>'+
+        '<button type="button" data-fj-copy="1">Salin format</button>'+
+        (proses?'':'<button type="button" data-fj-st="Proses" data-fj-k="'+fjEsc(o._k)+'">Proses</button>')+
+        '<button type="button" data-fj-st="Sukses" data-fj-k="'+fjEsc(o._k)+'">Sukses</button>'+
+      '</div></div>';
+  }).join('');
+  el.querySelectorAll('[data-fj-st]').forEach(function(b){
+    b.onclick=async function(){
+      var k=b.getAttribute('data-fj-k'), st=b.getAttribute('data-fj-st');
+      try{ var up={status:st}; up['status'+st+'At']=Date.now(); await NDF.update('orders/'+k, up); }
+      catch(e){ alert('Gagal ubah status: '+(e.message||e)); }
+    };
+  });
+  el.querySelectorAll('[data-fj-copy]').forEach(function(b){
+    b.onclick=function(){
+      var pre=b.parentElement.parentElement.querySelector('pre');
+      try{ navigator.clipboard.writeText(pre.textContent); b.textContent='Tersalin ✓'; }catch(e){}
+    };
+  });
+}
+NDF.gate(function () { NDF.on('orders', function (v) { fjRender(v || {}); }); });
+
+  </script>
+  <script src="nd-db.js"></script>
+  <script src="nd-maintenance.js"></script>
+  <script src="nd-light.js"></script>
+</body>
+</html>

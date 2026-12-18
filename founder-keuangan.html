@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Keuangan · Ruangan Founder</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="founder.css">
+  <link rel="stylesheet" href="nd-v2.css">
+  <script src="theme.js"></script>
+  <script src="nd-clean-url.js"></script>
+</head>
+<body>
+  <header class="header header-logo-only">
+    <div class="brand brand-centered"><div class="logo-text-wrap">
+      <img src="nd-logo-gold.jpg" class="logo-full" alt="ND">
+      <div class="nd-brand-text">RUANGAN KERJA <span>FOUNDER</span></div>
+    </div></div>
+  </header>
+  <main class="f-page">
+    <a class="f-back" href="founder.html"><i class="fa-solid fa-arrow-left"></i> Ruangan Founder</a>
+    <h2 style="font-weight:900;margin:4px 0 10px;font-size:20px">Keuangan</h2>
+    <div class="lock" id="lock" style="display:none"><i class="fa-solid fa-lock" style="font-size:40px"></i><p style="font-weight:800">Memuat...</p></div>
+    <div id="panel" style="display:none">
+
+    <div class="f-card">
+      <h3><i class="fa-solid fa-chart-line"></i> Keuangan otomatis</h3>
+      <div class="stat-grid">
+        <div class="stat">Ke tangan (masuk)<b id="sIn">Rp 0</b></div>
+        <div class="stat">Keperluan website + real life<b id="sOps">Rp 0</b></div>
+        <div class="stat">Tabungan umroh<b id="sUmroh">Rp 0</b></div>
+        <div class="stat">Beli barang kesukaan<b id="sWish">Rp 0</b></div>
+      </div>
+    </div>
+    <div class="f-card">
+      <h3>Alokasi (%)</h3>
+      <label class="f-lbl">Ops %</label><input id="pctOps" type="number" value="40">
+      <label class="f-lbl">Umroh %</label><input id="pctUmroh" type="number" value="30">
+      <label class="f-lbl">Wishlist %</label><input id="pctWish" type="number" value="30">
+      <button type="button" id="btnSavePct" class="f-btn yellow">Simpan alokasi</button>
+    </div>
+    </div>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="global-orders.js"></script>
+  <script src="auth.js"></script>
+  <script src="roles.js"></script>
+  <script src="nav.js"></script>
+  <script src="founder-menu.js"></script>
+  <script src="founder-shell.js"></script>
+  <script>
+
+function rupiah(n){return NDF.rupiah(n)}
+async function calcFinance(){
+  var total=0;
+  try{
+    var fin=(await NDF.get('nd_finance'))||{};
+    if(fin.manualIn) total=Number(fin.manualIn)||0;
+    document.getElementById('pctOps').value=fin.pctOps!=null?fin.pctOps:40;
+    document.getElementById('pctUmroh').value=fin.pctUmroh!=null?fin.pctUmroh:30;
+    document.getElementById('pctWish').value=fin.pctWish!=null?fin.pctWish:30;
+  }catch(e){}
+  var ops=Number(document.getElementById('pctOps').value)||0;
+  var um=Number(document.getElementById('pctUmroh').value)||0;
+  var wi=Number(document.getElementById('pctWish').value)||0;
+  document.getElementById('sIn').textContent=rupiah(total);
+  document.getElementById('sOps').textContent=rupiah(total*ops/100);
+  document.getElementById('sUmroh').textContent=rupiah(total*um/100);
+  document.getElementById('sWish').textContent=rupiah(total*wi/100);
+}
+document.getElementById('btnSavePct').onclick=async function(){
+  await NDF.update('nd_finance',{
+    pctOps:Number(document.getElementById('pctOps').value)||0,
+    pctUmroh:Number(document.getElementById('pctUmroh').value)||0,
+    pctWish:Number(document.getElementById('pctWish').value)||0
+  });
+  await calcFinance();
+  alert('Alokasi disimpan');
+};
+NDF.gate(function () { calcFinance(); });
+
+  </script>
+  <script src="nd-db.js"></script>
+  <script src="nd-maintenance.js"></script>
+  <script src="nd-light.js"></script>
+</body>
+</html>

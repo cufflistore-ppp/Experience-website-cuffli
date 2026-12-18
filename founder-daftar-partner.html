@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Daftar Partner · Ruangan Founder</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="founder.css">
+  <link rel="stylesheet" href="nd-v2.css">
+  <script src="theme.js"></script>
+  <script src="nd-clean-url.js"></script>
+</head>
+<body>
+  <header class="header header-logo-only">
+    <div class="brand brand-centered"><div class="logo-text-wrap">
+      <img src="nd-logo-gold.jpg" class="logo-full" alt="ND">
+      <div class="nd-brand-text">RUANGAN KERJA <span>FOUNDER</span></div>
+    </div></div>
+  </header>
+  <main class="f-page">
+    <a class="f-back" href="founder.html"><i class="fa-solid fa-arrow-left"></i> Ruangan Founder</a>
+    <h2 style="font-weight:900;margin:4px 0 10px;font-size:20px">Daftar Partner</h2>
+    <div class="lock" id="lock" style="display:none"><i class="fa-solid fa-lock" style="font-size:40px"></i><p style="font-weight:800">Memuat...</p></div>
+    <div id="panel" style="display:none">
+
+    <div class="f-card">
+      <h3><i class="fa-solid fa-sliders"></i> Pengaturan pendaftaran</h3>
+      <label class="f-lbl">Harga daftar Partner (Rp)</label>
+      <input id="dpHarga" type="number" inputmode="numeric" min="0">
+      <label class="f-lbl">Kuota pendaftar per siklus (0 = tanpa batas)</label>
+      <input id="dpMax" type="number" inputmode="numeric" min="0">
+      <label class="f-lbl">Panjang siklus (hari)</label>
+      <input id="dpDays" type="number" inputmode="numeric" min="1">
+      <p id="dpStatus" class="f-hint" style="margin-top:8px"></p>
+      <button type="button" id="dpSave" class="f-btn yellow">Simpan pengaturan</button>
+      <button type="button" id="dpReset" class="f-btn">Reset siklus sekarang (mulai hitung kuota dari sekarang)</button>
+      <p id="dpMsg" class="f-msg"></p>
+    </div>
+    <div class="f-card">
+      <h3><i class="fa-solid fa-user-clock"></i> Antrian verifikasi Partner</h3>
+      <div id="listPartner">Memuat...</div>
+    </div>
+    </div>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="global-orders.js"></script>
+  <script src="auth.js"></script>
+  <script src="roles.js"></script>
+  <script src="nav.js"></script>
+  <script src="founder-menu.js"></script>
+  <script src="founder-shell.js"></script>
+  <script>
+
+var DP_DEFAULT={harga:150000,max:10,cycleDays:30};
+function dpTgl(t){return new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}
+async function dpLoad(){
+  var c=(await NDF.get('nd_settings/partner'))||{};
+  document.getElementById('dpHarga').value=c.harga!=null?c.harga:DP_DEFAULT.harga;
+  document.getElementById('dpMax').value=c.max!=null?c.max:DP_DEFAULT.max;
+  document.getElementById('dpDays').value=c.cycleDays!=null?c.cycleDays:DP_DEFAULT.cycleDays;
+  try{
+    var info=await NDRoles.partnerSlotInfo();
+    var st=document.getElementById('dpStatus');
+    if(!info.enabled){ st.textContent='Kuota tidak aktif (tanpa batas). Isi kuota > 0 lalu simpan untuk mengaktifkan.'; }
+    else if(info.open){ st.textContent='Terbuka: '+info.used+' dari '+info.max+' sudah daftar pada siklus ini. Siklus berakhir '+dpTgl(info.next)+'.'; }
+    else { st.textContent='PENUH: '+info.used+' dari '+info.max+'. Form pendaftaran ditutup sampai '+dpTgl(info.next)+'.'; }
+  }catch(e){}
+}
+document.getElementById('dpSave').onclick=async function(){
+  var msg=document.getElementById('dpMsg');
+  try{
+    var cur=(await NDF.get('nd_settings/partner'))||{};
+    var max=Number(document.getElementById('dpMax').value)||0;
+    var base=Number(cur.base)||0;
+    if(max>0 && !base) base=Date.now();
+    await NDF.set('nd_settings/partner',{
+      harga:Number(document.getElementById('dpHarga').value)||0,
+      max:max,
+      cycleDays:Math.max(1,Number(document.getElementById('dpDays').value)||30),
+      base:base
+    });
+    msg.textContent='Tersimpan.';
+    dpLoad();
+  }catch(e){ msg.textContent='Gagal: '+(e.message||e); }
+};
+document.getElementById('dpReset').onclick=async function(){
+  if(!confirm('Mulai siklus baru sekarang? Hitungan kuota direset ke 0.')) return;
+  try{
+    var cur=(await NDF.get('nd_settings/partner'))||{};
+    cur.base=Date.now();
+    await NDF.set('nd_settings/partner',cur);
+    document.getElementById('dpMsg').textContent='Siklus baru dimulai.';
+    dpLoad();
+  }catch(e){ document.getElementById('dpMsg').textContent='Gagal: '+(e.message||e); }
+};
+async function dpApps(){
+  var el=document.getElementById('listPartner');
+  var rows=await NDRoles.listApplications('partner','pending');
+  if(!rows.length){el.innerHTML='<p class="f-hint">Tidak ada pendaftar menunggu.</p>';return}
+  el.innerHTML=rows.map(function(a){
+    return '<div class="row-app"><b>'+NDF.esc(a.nama||a.email||a.uid)+'</b><br><span style="font-size:11px">'+NDF.esc(a.noPribadi||'')+' · '+NDF.esc(a.ageType||'')+' · '+(a.createdAt?dpTgl(a.createdAt):'')+'</span>'+
+      '<div><button type="button" data-ok="'+NDF.esc(a.id)+'">Terima</button><button type="button" class="rej" data-no="'+NDF.esc(a.id)+'">Tolak</button></div></div>';
+  }).join('');
+  el.querySelectorAll('[data-ok]').forEach(function(b){
+    b.onclick=async function(){
+      var user=firebase.auth().currentUser;
+      await NDRoles.approveApplication(b.getAttribute('data-ok'), user&&user.uid);
+      dpApps(); dpLoad();
+    };
+  });
+  el.querySelectorAll('[data-no]').forEach(function(b){
+    b.onclick=async function(){
+      var reason=prompt('Alasan tolak?')||'';
+      await NDRoles.rejectApplication(b.getAttribute('data-no'), reason);
+      dpApps(); dpLoad();
+    };
+  });
+}
+NDF.gate(function () { dpLoad(); dpApps(); });
+
+  </script>
+  <script src="nd-db.js"></script>
+  <script src="nd-maintenance.js"></script>
+  <script src="nd-light.js"></script>
+</body>
+</html>

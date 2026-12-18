@@ -29,7 +29,7 @@
     'raffliraffli649@gmail.com'
   ];
 
-  var PRICE = { partner: 150000, paid_promote: 90000 };
+  var PRICE = { partner: 150000 };
 
   function db() {
     try {
@@ -144,6 +144,32 @@
     if (!uid || !db()) return;
     var data = Object.assign({ role: role, roleUpdatedAt: Date.now() }, extra || {});
     await db().ref('nd_users/' + uid).update(data);
+  }
+
+  // v2.0.28: kuota pendaftar Partner per siklus (diatur founder di nd_settings/partner)
+  // cfg: { harga, max, cycleDays, base } — base = waktu mulai siklus (ms), di-reset founder
+  async function partnerSlotInfo() {
+    var cfg = {};
+    try { cfg = (await db().ref('nd_settings/partner').once('value')).val() || {}; } catch (e) {}
+    var harga = Number(cfg.harga) || PRICE.partner;
+    var max = Number(cfg.max) || 0;               // 0 = tanpa batas
+    var days = Number(cfg.cycleDays) || 30;
+    var period = days * 86400000;
+    var base = Number(cfg.base) || 0;
+    var now = Date.now();
+    var info = { harga: harga, max: max, days: days, enabled: max > 0 && base > 0, used: 0, open: true, start: 0, next: 0 };
+    if (!info.enabled) return info;
+    var idx = Math.floor((now - base) / period);
+    info.start = base + idx * period;
+    info.next = info.start + period;
+    var all = {};
+    try { all = (await db().ref('nd_applications').once('value')).val() || {}; } catch (e) {}
+    Object.keys(all).forEach(function (k) {
+      var a = all[k] || {};
+      if (a.type === 'partner' && a.status !== 'rejected' && (Number(a.createdAt) || 0) >= info.start) info.used++;
+    });
+    info.open = info.used < max;
+    return info;
   }
 
   async function submitApplication(type, payload) {
@@ -375,6 +401,7 @@
     removeOwner: removeOwner,
     listOwners: listOwners,
     PRICE: PRICE,
+    partnerSlotInfo: partnerSlotInfo,
     FOUNDER_EMAILS: FOUNDER_EMAILS,
     isFounder: isFounder,
     ensureUserProfile: ensureUserProfile,

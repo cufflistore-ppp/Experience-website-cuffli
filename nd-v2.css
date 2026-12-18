@@ -561,6 +561,50 @@ html body { padding-bottom: 110px !important; }
 #ndSkeleton .nd-skel-nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; width: calc(100% - 28px); max-width: 560px; height: 62px; border-radius: 999px; }
 @keyframes ndShimmerMove { from { background-position: 120% 0; } to { background-position: -120% 0; } }
 @media (prefers-reduced-motion: reduce) { #ndSkeleton .nd-skel-bar, #ndSkeleton .nd-skel-card, #ndSkeleton .nd-skel-img, #ndSkeleton .nd-skel-line, #ndSkeleton .nd-skel-nav { animation: none; } }
+/* v2.0.25: bentuk shimmer per halaman (grid, detail, list, form, text, chat, profile) */
+#ndSkeleton .nd-skel-back { width: 110px; height: 22px; border-radius: 999px; }
+#ndSkeleton .nd-skel-h { height: 18px; width: 70%; }
+#ndSkeleton .nd-skel-center { margin-left: auto; margin-right: auto; }
+#ndSkeleton .nd-skel-img-big { width: 100%; aspect-ratio: 4 / 5; height: auto; border-radius: 14px; }
+#ndSkeleton .nd-skel-price { height: 54px; width: 100%; border-radius: 14px; }
+#ndSkeleton .nd-skel-btn { flex: 1; height: 50px; border-radius: 999px; }
+#ndSkeleton .nd-skel-btn-wide { width: 100%; }
+#ndSkeleton .nd-skel-banner-sm { height: 120px; }
+#ndSkeleton .nd-skel-row { display: flex; gap: 10px; }
+#ndSkeleton .nd-skel-stack { display: flex; flex-direction: column; gap: 12px; }
+#ndSkeleton .nd-skel-row-item { display: flex; align-items: center; gap: 12px; padding: 10px; border: 2.5px solid #111; border-radius: 14px; box-shadow: 4px 4px 0 #111; background: #FFF5E0; }
+#ndSkeleton .nd-skel-row-item .nd-skel-col { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+#ndSkeleton .nd-skel-row-item .nd-skel-line { box-shadow: none; border-width: 2px; }
+#ndSkeleton .nd-skel-circle { width: 44px; height: 44px; border-radius: 50%; flex: 0 0 auto; }
+#ndSkeleton .nd-skel-circle-lg { width: 96px; height: 96px; }
+#ndSkeleton .nd-skel-circle-xl { width: 110px; height: 110px; }
+#ndSkeleton .nd-skel-hero { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 0 4px; }
+#ndSkeleton .nd-skel-hero .nd-skel-h { width: 60%; }
+#ndSkeleton .nd-skel-field { display: flex; flex-direction: column; gap: 6px; }
+#ndSkeleton .nd-skel-label { width: 35%; height: 10px; box-shadow: none; border-width: 2px; }
+#ndSkeleton .nd-skel-input { height: 48px; border-radius: 12px; }
+#ndSkeleton .nd-skel-para { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 2.5px solid #111; border-radius: 14px; box-shadow: 4px 4px 0 #111; background: #FFF5E0; box-sizing: border-box; }
+#ndSkeleton .nd-skel-para i { display: block; height: 11px; border-radius: 6px; border: 2px solid #111; background: linear-gradient(90deg, #FFF5E0 0%, #FFE8A0 45%, #FFF5E0 90%); background-size: 220% 100%; animation: ndShimmerMove 1.2s linear infinite; }
+#ndSkeleton .nd-skel-para i.nd-skel-short { width: 55%; }
+#ndSkeleton .nd-skel-chat { gap: 14px; }
+#ndSkeleton .nd-skel-bubble { height: 46px; width: 62%; border-radius: 18px; }
+#ndSkeleton .nd-skel-l { align-self: flex-start; }
+#ndSkeleton .nd-skel-r { align-self: flex-end; }
+#ndSkeleton .nd-skel-b-s { width: 46%; height: 40px; }
+#ndSkeleton .nd-skel-b-m { width: 66%; }
+#ndSkeleton .nd-skel-b-l { width: 82%; height: 74px; }
+#ndSkeleton .nd-skel-card-wide { width: 100%; height: 96px; border-radius: 16px; }
+#ndSkeleton .nd-skel-card-sm { height: 64px; }
+#ndSkeleton .nd-skel-circle, #ndSkeleton .nd-skel-bubble, #ndSkeleton .nd-skel-input, #ndSkeleton .nd-skel-price,
+#ndSkeleton .nd-skel-img-big, #ndSkeleton .nd-skel-btn, #ndSkeleton .nd-skel-card-wide, #ndSkeleton .nd-skel-back,
+#ndSkeleton .nd-skel-row-item .nd-skel-line, #ndSkeleton .nd-skel-label, #ndSkeleton .nd-skel-h, #ndSkeleton .nd-skel-banner-sm {
+  background: linear-gradient(90deg, #FFF5E0 0%, #FFE8A0 45%, #FFF5E0 90%) !important;
+  background-size: 220% 100% !important; animation: ndShimmerMove 1.2s linear infinite;
+  border: 2.5px solid #111; box-shadow: 4px 4px 0 #111; box-sizing: border-box;
+}
+#ndSkeleton .nd-skel-row-item .nd-skel-line, #ndSkeleton .nd-skel-label { box-shadow: none; border-width: 2px; }
+#ndSkeleton .nd-skel-input { box-shadow: 3px 3px 0 #111; }
+@media (prefers-reduced-motion: reduce) { #ndSkeleton .nd-skel-para i, #ndSkeleton .nd-skel-circle, #ndSkeleton .nd-skel-bubble, #ndSkeleton .nd-skel-input, #ndSkeleton .nd-skel-price, #ndSkeleton .nd-skel-img-big, #ndSkeleton .nd-skel-btn, #ndSkeleton .nd-skel-card-wide, #ndSkeleton .nd-skel-back, #ndSkeleton .nd-skel-h, #ndSkeleton .nd-skel-label, #ndSkeleton .nd-skel-row-item .nd-skel-line { animation: none; } }
 
 /* ===== v2.0.19: bersihkan lapisan lama yang menumpuk ===== */
 html body #haloBanner, html body #bgVideoWrap, html body #ndFlutterLogo, html body #ndIntro,
@@ -585,3 +629,36 @@ html body .side-drawer a i { color: #111 !important; }
 html body .side-drawer a em.side-tag { background: #FFD600; color: #111; border: 1.5px solid #111; border-radius: 6px; font-style: normal; font-size: 10px; padding: 1px 6px; }
 html body .side-drawer .side-close { color: #111 !important; font-size: 28px; }
 html body .side-drawer .side-foot { color: #111 !important; opacity: .7; font-size: 11px; padding: 12px 18px; }
+
+/* ===== v2.0.26: layout desktop — satu lebar konten untuk header, hero, search, grid & halaman ===== */
+:root { --nd-w: 920px; }
+/* header bar tetap penuh, isinya sejajar dengan lebar konten */
+html body .header.header-logo-only {
+  padding-left: max(16px, calc((100vw - var(--nd-w)) / 2 + 16px)) !important;
+  padding-right: max(16px, calc((100vw - var(--nd-w)) / 2 + 16px)) !important;
+  box-sizing: border-box !important;
+}
+/* hero, search, grid produk & menu layanan: satu kolom tengah */
+html body .banner.banner-video { max-width: var(--nd-w) !important; }
+html body .nd-search { max-width: var(--nd-w); margin-left: auto !important; margin-right: auto !important; box-sizing: border-box; }
+html body .hp-grid, html body .hm-grid { max-width: var(--nd-w) !important; box-sizing: border-box; }
+/* halaman lain: konten di tengah dengan lebar yang sama */
+html body .page-content, html body main { max-width: var(--nd-w); margin-left: auto !important; margin-right: auto !important; box-sizing: border-box; }
+/* nav bawah sedikit lebih lebar di desktop */
+html body .bottom-nav.nd-nav { max-width: 640px !important; }
+
+@media (min-width: 720px) {
+  html body .hp-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 16px !important; padding: 6px 16px 16px !important; }
+  html body .hm-grid.hm-slim { grid-template-columns: repeat(3, 1fr) !important; gap: 14px !important; padding: 8px 16px 120px !important; }
+  html body .page-content { padding-left: 16px; padding-right: 16px; }
+}
+@media (min-width: 1100px) {
+  html body .hp-grid { grid-template-columns: repeat(4, 1fr) !important; }
+  html body { font-size: 16px; }
+}
+/* v2.0.26: kartu login tamu di Akun — cream + hitam (sebelumnya navy dengan teks gelap, tidak terbaca) */
+html body .guest-card { background: #FFFDF6 !important; color: #111 !important; border: 2.5px solid #111 !important; border-radius: 20px !important; box-shadow: 5px 5px 0 #111 !important; padding: 22px 18px !important; text-align: center; }
+html body .guest-card h3 { color: #111 !important; font-weight: 800 !important; margin: 0 0 6px !important; }
+html body .guest-card p { color: #333 !important; }
+html body .guest-card .guest-icon { width: 64px; height: 64px; border-radius: 50%; background: #FFD600 !important; border: 2.5px solid #111; box-shadow: 3px 3px 0 #111; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; color: #111 !important; font-size: 26px; }
+html body .login-hint { background: #FFFDF6 !important; color: #111 !important; border: 2px solid #111 !important; border-radius: 14px !important; box-shadow: 3px 3px 0 #111; }

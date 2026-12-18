@@ -411,14 +411,14 @@
         if (statusBox && !document.getElementById("btnToRiwayat")) {
           var a = document.createElement("a");
           a.id = "btnToRiwayat";
-          a.href = "riwayat.html";
+          a.href = "antrian.html";
           a.className = "btn-pesan";
           a.style.cssText = "display:block;text-align:center;margin-top:12px;";
-          a.innerHTML = '<i class="fa-solid fa-clock-rotate-left"></i> Lihat Riwayat / Pesanan';
+          a.innerHTML = '<i class="fa-solid fa-list-check"></i> Lihat Antrian';
           statusBox.appendChild(a);
         }
         setTimeout(function() {
-          window.location.href = "riwayat.html";
+          window.location.href = "antrian.html";
         }, 1200);
       } else if (isDigital) {
         setTimeout(function() {

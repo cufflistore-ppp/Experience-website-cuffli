@@ -182,6 +182,16 @@ async function getOrders() {
 async function addOrder(order) {
   if (!order || !order.kode) return { ok: false };
   if (!order.createdAt) order.createdAt = Date.now();
+  // v2.0.26: simpan pemilik order + kode di perangkat ini (dipakai Riwayat untuk filter milik sendiri)
+  try {
+    var _cu = firebase.auth().currentUser;
+    if (_cu && !order.uid) order.uid = _cu.uid;
+  } catch (e) {}
+  try {
+    var _mk = JSON.parse(localStorage.getItem("nd_my_kodes") || "[]");
+    var _kk = String(order.kode).toUpperCase();
+    if (_mk.indexOf(_kk) < 0) { _mk.unshift(_kk); localStorage.setItem("nd_my_kodes", JSON.stringify(_mk.slice(0, 200))); }
+  } catch (e) {}
   const local = getLocalOrders();
   const t = String(order.kode).toUpperCase();
   const li = local.findIndex(

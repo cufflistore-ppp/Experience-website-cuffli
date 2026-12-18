@@ -96,40 +96,54 @@
   <script src="auth-guard.js"></script>
   <script src="nav.js"></script>
   <script>
-    function loadRiwayat() {
+    // v2.0.26: Riwayat = daftar order milik kamu (status ikut berubah: Proses / Sukses)
+    (function () {
       var list = document.getElementById('riwayatList');
-      var tx = [];
-      try {
-        tx = JSON.parse(localStorage.getItem('nailong_balance_tx') || '[]');
-      } catch (e) {}
-      if (!tx.length) {
-        list.innerHTML = '<div class="empty-state"><i class="fa-solid fa-inbox"></i><p>Belum ada riwayat. Order dulu ya.</p></div>';
-        return;
+      function esc(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+      function myKodes() { try { return JSON.parse(localStorage.getItem('nd_my_kodes') || '[]'); } catch (e) { return []; } }
+      function uidNow() { try { var u = firebase.auth().currentUser; return u ? u.uid : ''; } catch (e) { return ''; } }
+      function badge(st) {
+        var s = String(st || '').toLowerCase();
+        var bg = /sukses|selesai|done/.test(s) ? '#C8E6C9' : /proses/.test(s) ? '#FFF59D' : /batal|gagal/.test(s) ? '#FFCDD2' : '#FFE0B2';
+        return '<span style="display:inline-block;font-size:11px;font-weight:800;border:2px solid #111;border-radius:999px;padding:2px 10px;background:' + bg + ';">' + esc(st || 'Belum Bayar') + '</span>';
       }
-      list.innerHTML = tx.slice().reverse().map(function(t) {
-        var icon = t.desc && t.desc.indexOf('Nokos') >= 0 ? 'sim-card' :
-                   t.desc && t.desc.indexOf('Suntik') >= 0 ? 'bolt' :
-                   t.desc && t.desc.indexOf('Botwa') >= 0 ? 'whatsapp' : 'receipt';
-        var cls = t.amount < 0 ? 'debit' : 'credit';
-        return '<div class="riwayat-item ' + cls + '">' +
-          '<div class="riwayat-icon"><i class="fa-solid fa-' + icon + '"></i></div>' +
-          '<div class="riwayat-body">' +
-            '<div class="riwayat-title">' + (t.desc || 'Transaksi') + '</div>' +
-            '<div class="riwayat-time">' + (t.time || '') + '</div>' +
-          '</div>' +
-          '<div class="riwayat-amount">' + (t.amount < 0 ? '-' : '+') + ' Rp ' + Math.abs(t.amount).toLocaleString('id-ID') + '</div>' +
-        '</div>';
-      }).join('');
-    }
-    loadRiwayat();
-    document.querySelectorAll('.filter-tab').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        document.querySelectorAll('.filter-tab').forEach(function(b) { b.classList.remove('active'); });
-        this.classList.add('active');
-        // simple filter can be added later
-        loadRiwayat();
-      });
-    });
+      function txHtml() {
+        var tx = [];
+        try { tx = JSON.parse(localStorage.getItem('nailong_balance_tx') || '[]'); } catch (e) {}
+        return tx.slice().reverse().map(function (t) {
+          var cls = t.amount < 0 ? 'debit' : 'credit';
+          return '<div class="riwayat-item ' + cls + '"><div class="riwayat-icon"><i class="fa-solid fa-receipt"></i></div>' +
+            '<div class="riwayat-body"><div class="riwayat-title">' + esc(t.desc || 'Transaksi') + '</div><div class="riwayat-time">' + esc(t.time || '') + '</div></div>' +
+            '<div class="riwayat-amount">' + (t.amount < 0 ? '-' : '+') + ' Rp ' + Math.abs(t.amount).toLocaleString('id-ID') + '</div></div>';
+        }).join('');
+      }
+      async function render() {
+        if (!list) return;
+        var uid = uidNow(), kodes = myKodes().map(function (k) { return String(k).toUpperCase(); });
+        var all = [];
+        try { all = (await VoxyyOrders.getOrders()) || []; } catch (e) {}
+        var seen = {}, mine = [];
+        all.forEach(function (o) {
+          var k = String(o.kode || '').toUpperCase();
+          var ok = (uid && o.uid === uid) || kodes.indexOf(k) >= 0;
+          if (!ok || !k || seen[k]) return;
+          seen[k] = true; mine.push(o);
+        });
+        mine.sort(function (a, b) { return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0); });
+        var html = mine.map(function (o) {
+          var isJoki = /joki|kontak/i.test(String(o.paket || '')) || o.isJoki;
+          return '<div class="riwayat-item credit"><div class="riwayat-icon"><i class="fa-solid fa-' + (isJoki ? 'shield-halved' : 'receipt') + '"></i></div>' +
+            '<div class="riwayat-body"><div class="riwayat-title">' + esc(o.paket || 'Order') + '</div>' +
+            '<div class="riwayat-time">' + esc(o.kode) + ' · ' + esc(o.waktu || '') + '</div>' +
+            '<div style="margin-top:4px">' + badge(o.status) + '</div></div>' +
+            '<div class="riwayat-amount">' + esc(o.total || '') + '</div></div>';
+        }).join('') + txHtml();
+        list.innerHTML = html || '<div class="empty-state"><i class="fa-solid fa-inbox"></i><p>Belum ada riwayat. Order dulu ya.</p></div>';
+      }
+      try { firebase.auth().onAuthStateChanged(function () { render(); }); } catch (e) {}
+      try { VoxyyOrders.onOrdersChange(function () { render(); }); } catch (e) {}
+      render();
+    })();
   </script>
 
   <script src="chat-system.js"></script>
