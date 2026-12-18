@@ -3,45 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Ruangan Kerja Founder · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Nailong Digital">
-  <meta property="og:title" content="Ruangan Kerja Founder · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻">
-  <meta property="og:description" content="Nailong Digital menyediakan Sewabot, Joki, Produk Digital &amp; Jasweb terpercaya. Order online, bayar QRIS atau saldo.">
-  <meta property="og:url" content="https://experience-website-cuffli.vercel.app/founder">
-  <meta property="og:image" content="https://experience-website-cuffli.vercel.app/og-nailong-2026.jpg">
-  <meta property="og:image:secure_url" content="https://experience-website-cuffli.vercel.app/og-nailong-2026.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ruangan Kerja Founder · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻">
-  <meta name="twitter:description" content="Nailong Digital menyediakan Sewabot, Joki, Produk Digital &amp; Jasweb terpercaya. Order online, bayar QRIS atau saldo.">
-  <meta name="twitter:image" content="https://experience-website-cuffli.vercel.app/og-nailong-2026.jpg">
+  <meta name="robots" content="noindex">
+  <title>Ruangan Founder · Ruangan Founder</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
-  <script src="theme.js"></script>
-  <style>
-    .f-page{padding:14px;max-width:520px;margin:0 auto 110px}
-    .f-card{background:#FFF5E0;border:2.5px solid #111;box-shadow:6px 6px 0 #111;border-radius:16px;padding:14px;margin-bottom:12px}
-    .f-card h2,.f-card h3{margin:0 0 10px;font-weight:900;color:#111;font-size:16px}
-    .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .stat{background:#FFD600;border:2px solid #111;box-shadow:3px 3px 0 #111;border-radius:12px;padding:10px;font-weight:800;font-size:12px;color:#111}
-    .stat b{display:block;font-size:16px;margin-top:4px}
-    .f-btn{display:block;width:100%;text-align:left;padding:12px;margin:6px 0;background:#fff;border:2.5px solid #111;box-shadow:4px 4px 0 #111;border-radius:12px;font-weight:800;color:#111;text-decoration:none}
-    .f-btn i{width:22px}
-    input,textarea{width:100%;padding:10px;border:2.5px solid #111;border-radius:10px;box-shadow:3px 3px 0 #111;box-sizing:border-box;font-weight:600;margin:4px 0 8px}
-    .lock{text-align:center;padding:40px 16px}
-    .row-app{border:2px solid #111;border-radius:12px;padding:10px;margin:8px 0;background:#fff}
-    .row-app button{margin:4px 4px 0 0;padding:8px 12px;border:2px solid #111;border-radius:10px;font-weight:800;box-shadow:2px 2px 0 #111;background:#FFD600}
-    .row-app button.rej{background:#ffcdd2}
-  </style>
+  <link rel="stylesheet" href="founder.css">
   <link rel="stylesheet" href="nd-v2.css">
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#FFFDF6">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script src="theme.js"></script>
   <script src="nd-clean-url.js"></script>
 </head>
 <body>
@@ -51,132 +19,57 @@
       <div class="nd-brand-text">RUANGAN KERJA <span>FOUNDER</span></div>
     </div></div>
   </header>
-  <div class="f-page" id="app">
-    <div class="lock" id="lock"><i class="fa-solid fa-lock" style="font-size:40px"></i><p style="font-weight:800">Hanya Role Founder</p></div>
+  <main class="f-page">
+    <a class="f-back" href="founder.html"><i class="fa-solid fa-arrow-left"></i> Ruangan Founder</a>
+    <h2 style="font-weight:900;margin:4px 0 10px;font-size:20px">Ruangan Founder</h2>
+    <div class="lock" id="lock" style="display:none"><i class="fa-solid fa-lock" style="font-size:40px"></i><p style="font-weight:800">Memuat...</p></div>
     <div id="panel" style="display:none">
-      <div class="f-card">
-        <h2><i class="fa-solid fa-gauge-high"></i> Ringkasan data</h2>
-        <div class="stat-grid">
-          <div class="stat">Pesanan & joki kontak<b id="cntOrders">0</b></div>
-          <div class="stat">Bukti TF<b id="cntBukti">0</b></div>
-          <div class="stat">Hasil Jaspost<b id="cntJp">0</b></div>
-          <div class="stat">Laporan<b id="cntLap">0</b></div>
-        </div>
-        <a class="f-btn" href="founder-lihat.html?n=bukti_tf"><i class="fa-solid fa-receipt"></i> Bukti TF (cek & hapus)</a>
-        <a class="f-btn" href="founder-lihat.html?n=jaspost"><i class="fa-solid fa-pen"></i> Hasil Jaspost</a>
-        <a class="f-btn" href="founder-lihat.html?n=orders"><i class="fa-solid fa-cart-shopping"></i> Pesanan & format joki kontak</a>
-        <a class="f-btn" href="founder-lihat.html?n=laporan"><i class="fa-solid fa-flag"></i> Laporan masuk</a>
-      </div>
-      <div class="f-card">
-        <h2><i class="fa-solid fa-chart-line"></i> Keuangan otomatis</h2>
-        <div class="stat-grid">
-          <div class="stat">Ke tangan (masuk)<b id="sIn">Rp 0</b></div>
-          <div class="stat">Keperluan website + real life<b id="sOps">Rp 0</b></div>
-          <div class="stat">Tabungan umroh<b id="sUmroh">Rp 0</b></div>
-          <div class="stat">Beli barang kesukaan<b id="sWish">Rp 0</b></div>
-        </div>
-        <p style="font-size:11px;color:#555;margin-top:8px;font-weight:700">Edit alokasi (%):</p>
-        <label style="font-size:11px;font-weight:800">Ops %</label><input id="pctOps" type="number" value="40">
-        <label style="font-size:11px;font-weight:800">Umroh %</label><input id="pctUmroh" type="number" value="30">
-        <label style="font-size:11px;font-weight:800">Wishlist %</label><input id="pctWish" type="number" value="30">
-        <button class="f-btn" id="btnSavePct" type="button" style="text-align:center;background:#FFD600">Simpan alokasi</button>
-      </div>
-      <div class="f-card">
-        <h3>Menu kerja</h3>
-        <a class="f-btn" href="#verPartner"><i class="fa-solid fa-handshake"></i> Verifikasi daftar Partner</a>
-        <a class="f-btn" href="#verPaid"><i class="fa-solid fa-bullhorn"></i> Verifikasi daftar Paid Promote</a>
-        <a class="f-btn" href="#blManage"><i class="fa-solid fa-ban"></i> Kelola Blacklist (nipu/clone)</a>
-        <a class="f-btn" href="blacklist.html"><i class="fa-solid fa-eye"></i> Lihat halaman Blacklist publik</a>
-        <a class="f-btn" href="admin.html"><i class="fa-solid fa-list"></i> Panel order lama</a>
-        <a class="f-btn" href="buyer-manen.html"><i class="fa-solid fa-pen"></i> Buyer Manen (edit teks)</a>
-        <a class="f-btn" href="kontak-partner.html"><i class="fa-solid fa-address-book"></i> Nomor kontak Partner/PP</a>
-      </div>
-      <div class="f-card" id="ndMaintCard">
-        <h3><i class="fa-solid fa-wrench"></i> Mode maintenance</h3>
-        <p style="font-size:12px;margin-bottom:8px;">Kalau aktif, semua halaman dialihkan ke halaman perbaikan. Hanya Ruangan Founder yang tetap bisa dibuka.</p>
-        <label style="display:flex;align-items:center;gap:8px;font-weight:800;"><input type="checkbox" id="mtOn" style="width:auto;"> Maintenance AKTIF</label>
-        <label style="font-size:11px;font-weight:800">Pesan untuk pengunjung</label>
-        <textarea id="mtPesan" rows="2" placeholder="Kami sedang perbaikan, mohon tunggu sebentar."></textarea>
-        <button class="f-btn" type="button" id="btnMt" style="text-align:center;background:#FFD600">Simpan maintenance</button>
-        <p id="mtMsg" style="font-weight:800;font-size:12px"></p>
-      </div>
-      <div class="f-card" id="ndKontakCard">
-        <h3><i class="fa-brands fa-whatsapp"></i> Nomor WA founder</h3>
-        <p style="font-size:12px;margin-bottom:8px;">Dipakai di halaman Hubungi Kami dan tombol Sewa. Isi dengan format 628xxxx.</p>
-        <input id="kontakWa" placeholder="628xxxxxxxxxx" inputmode="numeric">
-        <button class="f-btn" type="button" id="btnKontak" style="text-align:center;background:#FFD600">Simpan nomor</button>
-        <p id="kontakMsg" style="font-weight:800;font-size:12px"></p>
-      </div>
-      <div class="f-card" id="ndAccCard">
-        <h3><i class="fa-solid fa-circle-check"></i> ACC pesanan</h3>
-        <p style="font-size:12px;margin-bottom:8px;">Pesanan yang belum di-ACC. Setelah di-ACC, pesanan diteruskan ke proses.</p>
-        <div id="listAcc">Memuat...</div>
-      </div>
-      <div class="f-card" id="ndReactCard">
-        <h3><i class="fa-solid fa-server"></i> Server & API Reaction Saluran</h3>
-        <p style="font-size:12px;margin-bottom:8px;">Data ini hanya bisa dibaca founder. Dipakai server untuk kirim reaction. Kosongkan kolom API key kalau tidak ingin mengganti.</p>
-        <label style="font-size:12px;font-weight:800">IP server</label>
-        <input id="reIp" placeholder="contoh: 203.0.113.10">
-        <label style="font-size:12px;font-weight:800">API key reaction</label>
-        <input id="reKey" type="password" placeholder="tempel API key">
-        <label style="font-size:12px;font-weight:800">Limit reaction per hari</label>
-        <input id="reLimit" type="number" min="0" placeholder="contoh: 100">
-        <button class="f-btn" type="button" id="btnReSave" style="text-align:center;background:#FFD600">Simpan</button>
-        <p id="reMsg" style="font-weight:800;font-size:12px"></p>
-        <p id="reNow" style="font-size:12px"></p>
-      </div>
-      <div class="f-card" id="ndReactCard">
-        <h3><i class="fa-solid fa-server"></i> Reaction Saluran WA: API</h3>
-        <p style="font-size:12px;margin-bottom:8px;">IP server & API key dipakai untuk limit reaction. Data ini hanya bisa dibaca founder.</p>
-        <input id="rxIp" placeholder="IP server (contoh 203.0.113.10)">
-        <input id="rxPort" placeholder="Port (contoh 3000)" inputmode="numeric">
-        <input id="rxApiKey" placeholder="API key reaction">
-        <input id="rxLimit" placeholder="Limit per hari (angka)" inputmode="numeric">
-        <input id="rxCost" placeholder="Biaya coin per permintaan (default 1)" inputmode="numeric">
-        <button class="f-btn" type="button" id="btnRxSave" style="text-align:center;background:#FFD600">Simpan API</button>
-        <p id="rxMsgF" style="font-weight:800;font-size:12px"></p>
-      </div>
-      <div class="f-card" id="ndReactReqCard">
-        <h3><i class="fa-solid fa-list-check"></i> Permintaan Reaction</h3>
-        <p style="font-size:12px;margin-bottom:8px;">Proses = kurangi coin user lalu tandai selesai.</p>
-        <div id="listRx">Memuat...</div>
-      </div>
-      <div class="f-card" id="ndOwnerCard">
-        <h3><i class="fa-solid fa-user-shield"></i> Angkat Owner</h3>
-        <p style="font-size:12px;margin-bottom:8px;">Masukkan email akun Google/email yang mau dijadikan owner. Owner membantu founder (fitur lebih sedikit dari founder).</p>
-        <input id="ownerEmail" placeholder="email@contoh.com" inputmode="email">
-        <button class="f-btn" type="button" id="btnOwnerAdd" style="text-align:center;background:#FFD600">Angkat jadi owner</button>
-        <p id="ownerMsg" style="font-weight:800;font-size:12px"></p>
-        <div id="listOwner" style="margin-top:8px">Memuat...</div>
-      </div>
-      <div class="f-card" id="ndMidtransCard">
-        <h3><i class="fa-solid fa-credit-card"></i> Pembayaran Midtrans</h3>
-        <p style="font-size:12px;margin-bottom:6px;">Pasang URL ini di dashboard Midtrans (Settings → Configuration → Payment Notification URL):</p>
-        <div class="f-code" id="mtWebhook" style="word-break:break-all;font-weight:800;padding:10px;border:2px solid #111;border-radius:10px;background:#fff;"></div>
-        <p style="font-size:12px;margin-top:8px;">Kunci server Midtrans <b>jangan</b> ditaruh di website. Isi di Vercel → Environment Variables: <b>MIDTRANS_SERVER_KEY</b>, <b>FIREBASE_DB_SECRET</b>.</p>
-      </div>
-      <div class="f-card" id="verPartner">
-        <h3>Antrian Partner (pending)</h3>
-        <div id="listPartner">Memuat...</div>
-      </div>
-      <div class="f-card" id="verPaid">
-        <h3>Antrian Paid Promote (pending)</h3>
-        <div id="listPaid">Memuat...</div>
-      </div>
-      <div class="f-card" id="blManage">
-        <h3>Blacklist user</h3>
-        <label style="font-size:12px;font-weight:800">UID user</label>
-        <input id="blUid" placeholder="uid firebase">
-        <label style="font-size:12px;font-weight:800">Penyebab</label>
-        <textarea id="blReason" rows="3" placeholder="Nipu / clone / dll"></textarea>
-        <label style="font-size:12px;font-weight:800">Sebar ident di halaman blacklist?</label>
-        <select id="blSpread"><option value="yes">Ya, sebar ident</option><option value="no">Jangan sebar foto ident</option></select>
-        <button class="f-btn" type="button" id="btnBl" style="background:#ffcdd2;text-align:center">Konfirmasi Blacklist</button>
-        <p id="blMsg" style="font-weight:800;font-size:12px"></p>
+
+    <div class="f-card">
+      <h2><i class="fa-solid fa-gauge-high"></i> Ringkasan data</h2>
+      <div class="stat-grid">
+        <div class="stat">Pesanan & joki kontak<b id="cntOrders">0</b></div>
+        <div class="stat">Bukti TF<b id="cntBukti">0</b></div>
+        <div class="stat">Hasil Jaspost<b id="cntJp">0</b></div>
+        <div class="stat">Laporan<b id="cntLap">0</b></div>
       </div>
     </div>
-  </div>
-  <nav class="bottom-nav nav-5"></nav>
+    <div class="f-group">PESANAN</div>
+    <div class="f-grid">
+      <a class="f-btn" href="founder-format"><i class="fa-solid fa-clipboard-list"></i> Format Joki Masuk</a>
+      <a class="f-btn" href="founder-acc"><i class="fa-solid fa-circle-check"></i> ACC Pesanan</a>
+      <a class="f-btn" href="founder-lihat.html?n=orders"><i class="fa-solid fa-cart-shopping"></i> Semua Pesanan</a>
+      <a class="f-btn" href="founder-lihat.html?n=bukti_tf"><i class="fa-solid fa-receipt"></i> Bukti TF</a>
+      <a class="f-btn" href="founder-lihat.html?n=jaspost"><i class="fa-solid fa-file-lines"></i> Hasil Jaspost</a>
+      <a class="f-btn" href="founder-lihat.html?n=laporan"><i class="fa-solid fa-flag"></i> Laporan</a>
+    </div>
+    <div class="f-group">TOKO & PRODUK</div>
+    <div class="f-grid">
+      <a class="f-btn" href="founder-produk"><i class="fa-solid fa-box-open"></i> Produk Digital</a>
+      <a class="f-btn" href="founder-flash"><i class="fa-solid fa-bolt"></i> Flash Sale</a>
+      <a class="f-btn" href="founder-jasweb"><i class="fa-solid fa-globe"></i> Jasa Web</a>
+      <a class="f-btn" href="founder-partner"><i class="fa-solid fa-handshake"></i> Partner Resmi (daftar)</a>
+      <a class="f-btn" href="founder-buyer"><i class="fa-solid fa-user-check"></i> Buyer Joki Manen</a>
+    </div>
+    <div class="f-group">HARGA & PARTNER</div>
+    <div class="f-grid">
+      <a class="f-btn" href="founder-daftar-partner"><i class="fa-solid fa-user-plus"></i> Daftar Partner: harga & kuota</a>
+      <a class="f-btn" href="founder-harga"><i class="fa-solid fa-tags"></i> Harga Sewabot & Reaction</a>
+      <a class="f-btn" href="founder-keuangan"><i class="fa-solid fa-chart-line"></i> Keuangan</a>
+    </div>
+    <div class="f-group">REACTION</div>
+    <div class="f-grid">
+      <a class="f-btn" href="founder-reaction"><i class="fa-solid fa-server"></i> API & permintaan Reaction</a>
+    </div>
+    <div class="f-group">AKUN & SISTEM</div>
+    <div class="f-grid">
+      <a class="f-btn" href="founder-owner"><i class="fa-solid fa-user-shield"></i> Owner</a>
+      <a class="f-btn" href="founder-blacklist"><i class="fa-solid fa-ban"></i> Blacklist</a>
+      <a class="f-btn" href="founder-kontak"><i class="fa-solid fa-address-book"></i> Kontak WA & Midtrans</a>
+      <a class="f-btn" href="founder-maintenance"><i class="fa-solid fa-wrench"></i> Maintenance</a>
+    </div>
+    </div>
+  </main>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
@@ -185,300 +78,18 @@
   <script src="roles.js"></script>
   <script src="nav.js"></script>
   <script src="founder-menu.js"></script>
+  <script src="founder-shell.js"></script>
   <script>
-  function rupiah(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
-  function renderApps(el, rows, type){
-    if(!rows.length){el.innerHTML='<p style="font-weight:700;font-size:12px">Kosong</p>';return}
-    el.innerHTML=rows.map(function(a){
-      return '<div class="row-app" data-id="'+a.id+'">'+
-        '<b>'+(a.nama||a.email||a.uid)+'</b><br><span style="font-size:11px">'+(a.noPribadi||'')+' · '+(a.ageType||'')+'</span>'+
-        '<div><button type="button" data-ok="'+a.id+'">Terima</button>'+
-        '<button type="button" class="rej" data-no="'+a.id+'">Tolak</button></div></div>';
-    }).join('');
-    el.querySelectorAll('[data-ok]').forEach(function(b){
-      b.onclick=async function(){
-        var user=firebase.auth().currentUser;
-        await NDRoles.approveApplication(b.getAttribute('data-ok'), user&&user.uid);
-        alert('Disetujui. Role & toko aktif. (Integrasi grup WA: set link di kontak-partner)');
-        boot();
-      };
-    });
-    el.querySelectorAll('[data-no]').forEach(function(b){
-      b.onclick=async function(){
-        var reason=prompt('Alasan tolak?')||'';
-        await NDRoles.rejectApplication(b.getAttribute('data-no'), reason);
-        boot();
-      };
-    });
-  }
-  async function calcFinance(){
-    // hitung dari orders global jika ada
-    var total=0;
-    try{
-      if(window.VoxyyOrders&&VoxyyOrders.getAllOrders){
-        var orders=await VoxyyOrders.getAllOrders();
-        (orders||[]).forEach(function(o){
-          if(o.status==='paid'||o.status==='done'||o.status==='success') total+=Number(o.amount||o.harga||o.total||0);
-        });
-      }
-    }catch(e){}
-    try{
-      var snap=await firebase.database().ref('nd_finance').once('value');
-      var fin=snap.val()||{};
-      if(fin.manualIn) total=Number(fin.manualIn)||total;
-      document.getElementById('pctOps').value=fin.pctOps!=null?fin.pctOps:40;
-      document.getElementById('pctUmroh').value=fin.pctUmroh!=null?fin.pctUmroh:30;
-      document.getElementById('pctWish').value=fin.pctWish!=null?fin.pctWish:30;
-    }catch(e){}
-    var ops=Number(document.getElementById('pctOps').value)||0;
-    var um=Number(document.getElementById('pctUmroh').value)||0;
-    var wi=Number(document.getElementById('pctWish').value)||0;
-    document.getElementById('sIn').textContent=rupiah(total);
-    document.getElementById('sOps').textContent=rupiah(total*ops/100);
-    document.getElementById('sUmroh').textContent=rupiah(total*um/100);
-    document.getElementById('sWish').textContent=rupiah(total*wi/100);
-  }
-  async function boot(){
-    var user=null;
-    try{user=firebase.auth().currentUser}catch(e){}
-    if(!user&&window.VoxyyAuth) user=VoxyyAuth.currentUser&&VoxyyAuth.currentUser();
-    if(!user){
-      firebase.auth().onAuthStateChanged(function(u){ if(u) boot(); });
-      return;
-    }
-    // Founder room hanya untuk email founder (bukan dari role di database)
-    var isOwner=false;
-    if(!NDRoles.isFounder(user)){
-      document.getElementById('lock').style.display='block';
-      document.getElementById('panel').style.display='none';
-      return;
-    }
-    // profil dibuat di background; error database tidak boleh mengunci founder
-    try{ await NDRoles.ensureUserProfile(user); }catch(e){ console.warn('ensureUserProfile:',e); }
-    document.getElementById('lock').style.display='none';
-    document.getElementById('panel').style.display='block';
-    if(isOwner){
-      // owner: tanpa maintenance & kelola owner (hanya founder)
-      ['ndMaintCard','ndOwnerCard'].forEach(function(id){var el=document.getElementById(id); if(el) el.style.display='none';});
-    }
-    if(!isOwner) await loadOwners();
-    var partners=await NDRoles.listApplications('partner','pending');
-    var paids=await NDRoles.listApplications('paid_promote','pending');
-    renderApps(document.getElementById('listPartner'), partners, 'partner');
-    renderApps(document.getElementById('listPaid'), paids, 'paid_promote');
-    await calcFinance();
-    try{ await loadMaint(); await loadKontak(); await loadAcc(); }catch(e){}
-  }
 
-  async function loadMaint(){
-    var v=(await NDDB.get('nd_settings/maintenance'))||{};
-    document.getElementById('mtOn').checked=v.on===true;
-    document.getElementById('mtPesan').value=v.pesan||'';
-  }
-  document.getElementById('btnMt').onclick=async function(){
-    var on=document.getElementById('mtOn').checked;
-    var pesan=document.getElementById('mtPesan').value.trim().slice(0,300);
-    await NDDB.db().ref('nd_settings/maintenance').set({on:on,pesan:pesan,updatedAt:Date.now()});
-    document.getElementById('mtMsg').textContent=on?'Maintenance AKTIF. Pengunjung dialihkan.':'Maintenance mati. Website normal.';
-  };
-  async function loadKontak(){
-    var wa=(await NDDB.get('nd_settings/kontak/wa'))||'';
-    document.getElementById('kontakWa').value=wa;
-  }
-  document.getElementById('btnKontak').onclick=async function(){
-    var wa=document.getElementById('kontakWa').value.replace(/\D/g,'');
-    if(wa.indexOf('0')===0) wa='62'+wa.slice(1);
-    if(wa.length<10){document.getElementById('kontakMsg').textContent='Nomor belum valid';return}
-    await NDDB.db().ref('nd_settings/kontak').update({wa:wa,updatedAt:Date.now()});
-    document.getElementById('kontakMsg').textContent='Nomor tersimpan: '+wa;
-  };
-  // Aktivasi setelah ACC: langganan bot (30 hari) atau role partner/paid promote
-  async function activateOrder(o){
-    if(!o||!o.uid) return;
-    var kind=String(o.kind||'');
-    var now=Date.now();
-    // hadiah Perak dari pembayaran (0–500)
-    if(o.reward&&Number(o.reward)>0){
-      await NDDB.db().ref('nd_users/'+o.uid+'/perak').transaction(function(v){return (Number(v)||0)+Number(o.reward);});
-    }
-    // beli coin Reaction
-    if(kind==='coins'&&Number(o.coins)>0){
-      await NDDB.db().ref('nd_users/'+o.uid+'/coins').transaction(function(v){return (Number(v)||0)+Number(o.coins);});
-      return;
-    }
-    if(kind==='botsub_wa'||kind==='botsub_tg'){
-      var k=kind==='botsub_wa'?'wa':'tg';
-      await NDDB.db().ref('nd_users/'+o.uid+'/botSub/'+k).set({until:now+30*86400000,paidAt:now,orderKode:o.kode||''});
-    }else if(kind==='role_partner'||kind==='role_paid_promote'){
-      await NDRoles.setRole(o.uid, kind==='role_partner'?'partner':'paid_promote', {storeEnabled:true,groupJoined:true,roleOrderKode:o.kode||''});
-    }
-  }
-
-  async function loadOwners(){
-    var el=document.getElementById('listOwner');
-    var rows=await NDRoles.listOwners();
-    if(!rows.length){el.innerHTML='<p style="font-size:12px;font-weight:700">Belum ada owner.</p>';return}
-    el.innerHTML=rows.map(function(r){
-      return '<div class="row-app"><b>'+(r.email||'-')+'</b><div><button type="button" data-rm="'+(r.email||'')+'">Cabut</button></div></div>';
-    }).join('');
-    el.querySelectorAll('[data-rm]').forEach(function(b){
-      b.onclick=async function(){
-        await NDRoles.removeOwner(b.getAttribute('data-rm'));
-        loadOwners();
-      };
-    });
-  }
-
-  async function loadReaction(){
-    var v=(await NDDB.get('nd_secrets/reaction'))||{};
-    document.getElementById('reIp').value=v.ip||'';
-    document.getElementById('reLimit').value=v.limit!=null?v.limit:'';
-    var k=v.apiKey?('••••'+String(v.apiKey).slice(-4)):'belum diisi';
-    document.getElementById('reNow').textContent='API key tersimpan: '+k+(v.updatedAt?' · update '+new Date(v.updatedAt).toLocaleString('id-ID'):'');
-  }
-  document.getElementById('btnReSave').onclick=async function(){
-    var msg=document.getElementById('reMsg');
-    try{
-      var cur=(await NDDB.get('nd_secrets/reaction'))||{};
-      var key=document.getElementById('reKey').value.trim();
-      var data={
-        ip:document.getElementById('reIp').value.trim(),
-        limit:Number(document.getElementById('reLimit').value)||0,
-        apiKey:key||cur.apiKey||'',
-        updatedAt:Date.now()
-      };
-      await NDDB.db().ref('nd_secrets/reaction').set(data);
-      document.getElementById('reKey').value='';
-      msg.textContent='Tersimpan.';
-      loadReaction();
-    }catch(e){ msg.textContent=e.message||'Gagal menyimpan'; }
-  };
-  loadReaction().catch(function(){});
-  document.getElementById('btnOwnerAdd').onclick=async function(){
-    var em=document.getElementById('ownerEmail').value.trim().toLowerCase();
-    var msg=document.getElementById('ownerMsg');
-    try{
-      await NDRoles.appointOwner(em);
-      msg.textContent='Owner tersimpan: '+em+' (berlaku saat orang itu login)';
-      document.getElementById('ownerEmail').value='';
-      loadOwners();
-    }catch(e){ msg.textContent=e.message||'Gagal'; }
-  };
-
-  async function loadAcc(){
-    var el=document.getElementById('listAcc');
-    var all=(await NDDB.get('orders'))||{};
-    var rows=Object.keys(all).map(function(k){return Object.assign({_k:k},all[k])})
-      .filter(function(o){return !o.acc && !/selesai|batal|gagal|done|cancel/i.test(String(o.status||''))})
-      .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)}).slice(0,30);
-    if(!rows.length){el.innerHTML='<p style="font-weight:700;font-size:12px">Tidak ada pesanan yang perlu di-ACC.</p>';return}
-    el.innerHTML=rows.map(function(o){
-      return '<div class="row-app"><b>'+(o.kode||o._k)+'</b><br><span style="font-size:11px">'+(o.paket||o.judul||'Order')+' · '+rupiah(o.amount||o.harga||o.total||0)+' · '+(o.status||'menunggu')+'</span>'+
-        '<div><button type="button" data-acc="'+o._k+'">ACC</button></div></div>';
-    }).join('');
-    el.querySelectorAll('[data-acc]').forEach(function(b){
-      b.onclick=async function(){
-        var user=firebase.auth().currentUser;
-        var key=b.getAttribute('data-acc');
-        var ord=(await NDDB.get('orders/'+key))||{};
-        await NDDB.db().ref('orders/'+key).update({acc:true,accAt:Date.now(),accBy:user?user.uid:''});
-        try{ await activateOrder(ord); }catch(e){ alert('ACC tersimpan, tapi aktivasi gagal: '+(e.message||e)); }
-        loadAcc();
-      };
-    });
-  }
-  document.getElementById('mtWebhook').textContent=location.origin+'/api/midtrans-notification';
-  document.getElementById('btnSavePct').onclick=async function(){
-    await firebase.database().ref('nd_finance').update({
-      pctOps:Number(document.getElementById('pctOps').value)||0,
-      pctUmroh:Number(document.getElementById('pctUmroh').value)||0,
-      pctWish:Number(document.getElementById('pctWish').value)||0
-    });
-    await calcFinance();
-    alert('Alokasi disimpan');
-  };
-  document.getElementById('btnBl').onclick=async function(){
-    var uid=document.getElementById('blUid').value.trim();
-    var reason=document.getElementById('blReason').value.trim();
-    if(!uid||!reason){document.getElementById('blMsg').textContent='UID & penyebab wajib';return}
-    if(!confirm('Yakin blacklist? Toko ditutup, role jadi pengunjung, produk disembunyikan.'+
-      (document.getElementById('blSpread').value==='yes'?' Ident akan tampil di halaman blacklist.':''))) return;
-    var user=firebase.auth().currentUser;
-    await NDRoles.blacklistUser(uid, reason, '', user&&user.uid);
-    document.getElementById('blMsg').textContent='Berhasil di-blacklist.';
-  };
-  document.addEventListener('DOMContentLoaded',function(){
-    setTimeout(boot,400);
-  });
-  </script>
-<script src="nd-db.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  NDDB.ready();
+NDF.gate(function () {
   [['orders','cntOrders'],['bukti_tf','cntBukti'],['jaspost','cntJp'],['laporan','cntLap']].forEach(function (x) {
-    try { NDDB.on(x[0], function (v) { document.getElementById(x[1]).textContent = Object.keys(v || {}).length; }); } catch (e) {}
+    NDF.on(x[0], function (v) { document.getElementById(x[1]).textContent = Object.keys(v || {}).length; });
   });
 });
-</script>
-<script src="nd-maintenance.js"></script>
-<script src="nd-light.js"></script>
 
-<script>
-// Reaction API (founder saja) & proses permintaan reaction
-(function(){
-  function fmsg(t){var el=document.getElementById('rxMsgF'); if(el) el.textContent=t;}
-  async function loadRxApi(){
-    try{
-      var v=(await NDDB.get('nd_secrets/reaction_api'))||{};
-      document.getElementById('rxIp').value=v.ip||'';
-      document.getElementById('rxPort').value=v.port||'';
-      document.getElementById('rxApiKey').value=v.apiKey||'';
-      document.getElementById('rxLimit').value=v.limit||'';
-      document.getElementById('rxCost').value=v.cost||'';
-    }catch(e){ fmsg('Gagal baca API: '+(e.message||e)); }
-  }
-  document.getElementById('btnRxSave').onclick=async function(){
-    try{
-      await NDDB.db().ref('nd_secrets/reaction_api').set({
-        ip:document.getElementById('rxIp').value.trim(),
-        port:Number(document.getElementById('rxPort').value)||0,
-        apiKey:document.getElementById('rxApiKey').value.trim(),
-        limit:Number(document.getElementById('rxLimit').value)||0,
-        cost:Number(document.getElementById('rxCost').value)||1
-      });
-      fmsg('API tersimpan.');
-    }catch(e){ fmsg('Gagal simpan: '+(e.message||e)); }
-  };
-  async function loadRxReq(){
-    var box=document.getElementById('listRx');
-    try{
-      var all=(await NDDB.get('nd_reaction_req'))||{};
-      var keys=Object.keys(all).filter(function(k){return all[k]&&all[k].status==='menunggu'});
-      if(!keys.length){box.innerHTML='<p style="font-size:12px;font-weight:700">Tidak ada permintaan menunggu.</p>';return}
-      box.innerHTML='';
-      keys.forEach(function(k){
-        var r=all[k];
-        var row=document.createElement('div'); row.className='row-app';
-        row.innerHTML='<div><b></b><div style="font-size:12px"></div></div><div><button type="button">Proses</button></div>';
-        row.querySelector('b').textContent='ID '+String(r.uid||'').slice(0,6).toUpperCase()+' · '+((r.emoji||[]).join(' '));
-        row.querySelector('div div').textContent=(r.link||'');
-        row.querySelector('button').onclick=async function(){
-          try{
-            var cost=Number(r.cost)||1;
-            var cur=Number((await NDDB.get('nd_users/'+r.uid+'/coins')))||0;
-            if(cur<cost){ fmsg('Coin user kurang.'); return; }
-            await NDDB.db().ref('nd_users/'+r.uid+'/coins').set(cur-cost);
-            await NDDB.db().ref('nd_reaction_req/'+k+'/status').set('selesai');
-            fmsg('Diproses. Coin user dikurangi '+cost+'.');
-            loadRxReq();
-          }catch(e){ fmsg('Gagal proses: '+(e.message||e)); }
-        };
-        box.appendChild(row);
-      });
-    }catch(e){ box.textContent='Gagal memuat: '+(e.message||e); }
-  }
-  document.addEventListener('DOMContentLoaded',function(){ setTimeout(function(){ loadRxApi(); loadRxReq(); },600); });
-})();
-</script>
+  </script>
+  <script src="nd-db.js"></script>
+  <script src="nd-maintenance.js"></script>
+  <script src="nd-light.js"></script>
 </body>
 </html>

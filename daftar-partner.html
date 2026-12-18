@@ -55,7 +55,8 @@
     <div class="app-card">
       <h2><i class="fa-solid fa-handshake"></i> Daftar Partner</h2>
       <p>Jadi Partner Nailong Digital. Bisa buka toko sendiri, QRIS sendiri, dan gabung grup partner.</p>
-      <div class="price-tag">Biaya daftar Rp 150.000</div>
+      <div class="price-tag" id="priceTag">Biaya daftar Rp 150.000</div>
+      <div id="slotBox" class="f-slot" style="display:none;background:#FFF5E0;border:2.5px solid #111;box-shadow:4px 4px 0 #111;border-radius:14px;padding:12px;font-weight:800;font-size:13px;margin-bottom:12px"></div>
       <div class="age-tabs">
         <button type="button" class="on" id="tabAdult">Dewasa (17+)</button>
         <button type="button" id="tabMinor">Di bawah umur</button>
@@ -104,13 +105,13 @@
 
         <div class="warn">
           <b>PERINGATAN WAJIB DIBACA & DISETUJUI</b><br><br>
-          Jika Anda ketahuan <b>nipu / clone orang lain</b>, ident Anda bakal disebar di website (halaman Blacklist), Partner/Paid Promote di-blacklist dari semua yang tergantung Nailong Digital, toko ditutup permanen, dan <b>duit tidak dikembalikan</b>.
+          Jika Anda ketahuan <b>nipu / clone orang lain</b>, ident Anda bakal disebar di website (halaman Blacklist), Partner di-blacklist dari semua yang tergantung Nailong Digital, toko ditutup permanen, dan <b>duit tidak dikembalikan</b>.
         </div>
         <label style="display:flex;gap:8px;align-items:flex-start;font-weight:700">
           <input type="checkbox" id="agree" required style="width:auto;box-shadow:none;margin-top:3px">
           Saya setuju dengan ketentuan di atas
         </label>
-        <p style="font-size:12px;color:#555;margin-top:10px">Setelah submit, bayar QRIS Rp 150.000 lalu tunggu verifikasi Founder. Jika disetujui, role jadi Partner & otomatis bisa buka toko + masuk grup partner.</p>
+        <p style="font-size:12px;color:#555;margin-top:10px">Setelah submit, bayar QRIS <span id="priceTxt">Rp 150.000</span> lalu tunggu verifikasi Founder. Jika disetujui, role jadi Partner & otomatis bisa buka toko + masuk grup partner.</p>
         <button type="submit" class="btn-submit">Kirim Pendaftaran Partner</button>
       </form>
       <p id="msg" style="margin-top:10px;font-weight:800;color:#111"></p>
@@ -138,9 +139,34 @@
     document.getElementById('adultFields').classList.add('hid');
     document.getElementById('minorFields').classList.remove('hid');
   };
+  // v2.0.28: harga & kuota partner diatur founder
+  var HARGA=150000, SLOT=null;
+  function rp(n){return 'Rp '+Number(n).toLocaleString('id-ID')}
+  function tglId(t){return new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}
+  (async function(){
+    try{
+      SLOT=await NDRoles.partnerSlotInfo();
+      HARGA=SLOT.harga;
+      document.getElementById('priceTag').textContent='Biaya daftar '+rp(HARGA);
+      document.getElementById('priceTxt').textContent=rp(HARGA);
+      var box=document.getElementById('slotBox'), f=document.getElementById('formPartner');
+      if(SLOT.enabled){
+        box.style.display='block';
+        if(!SLOT.open){
+          box.textContent='Pendaftaran Partner sedang penuh ('+SLOT.used+'/'+SLOT.max+'). Dibuka lagi pada '+tglId(SLOT.next)+'.';
+          f.style.display='none';
+        }else{
+          box.textContent='Kuota Partner tersisa '+(SLOT.max-SLOT.used)+' dari '+SLOT.max+'. Siklus ini berakhir '+tglId(SLOT.next)+'.';
+        }
+      }
+    }catch(e){}
+  })();
   document.getElementById('formPartner').onsubmit=async function(e){
     e.preventDefault();
     var msg=document.getElementById('msg');
+    try{ SLOT=await NDRoles.partnerSlotInfo(); }catch(er){}
+    if(SLOT&&!SLOT.open){msg.textContent='Pendaftaran Partner sudah penuh. Coba lagi setelah '+tglId(SLOT.next)+'.';return}
+    HARGA=SLOT?SLOT.harga:HARGA;
     msg.textContent='Mengirim...';
     try{
       var user=null;
@@ -165,7 +191,7 @@
         alamat:document.getElementById('alamat').value,
         noPribadi:document.getElementById('noPribadi').value,
         ageType:age,
-        price:150000,
+        price:HARGA,
         agreed:true
       };
       if(age==='adult'){
@@ -186,8 +212,8 @@
         idents:payload, ktpUrl:payload.ktpUrl||'', faceKtpUrl:payload.faceKtpUrl||''
       });
       var id=await NDRoles.submitApplication('partner',payload);
-      msg.textContent='Terikirim! ID: '+id+'. Bayar Rp 150.000 lalu tunggu verifikasi Founder.';
-      setTimeout(function(){location.href='pembayaran.html?type=partner&app='+encodeURIComponent(id)+'&amount=150000'},800);
+      msg.textContent='Terikirim! ID: '+id+'. Bayar '+rp(HARGA)+' lalu tunggu verifikasi Founder.';
+      setTimeout(function(){location.href='pembayaran.html?type=partner&app='+encodeURIComponent(id)+'&amount='+HARGA},800);
     }catch(err){msg.textContent='Gagal: '+(err.message||err)}
   };
   </script>

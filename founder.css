@@ -1,0 +1,23 @@
+/* v2.0.28: gaya bersama semua halaman founder */
+.f-page{padding:14px;max-width:720px;margin:0 auto 110px}
+.f-card{background:#FFF5E0;border:2.5px solid #111;box-shadow:6px 6px 0 #111;border-radius:16px;padding:14px;margin-bottom:12px}
+.f-card h2,.f-card h3{margin:0 0 10px;font-weight:900;color:#111;font-size:16px}
+.f-card p.f-hint{font-size:12px;font-weight:700;margin:0 0 8px;color:#333}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#FFD600;border:2px solid #111;box-shadow:3px 3px 0 #111;border-radius:12px;padding:10px;font-weight:800;font-size:12px;color:#111}
+.stat b{display:block;font-size:16px;margin-top:4px}
+.f-btn{display:block;width:100%;text-align:left;padding:12px;margin:6px 0;background:#fff;border:2.5px solid #111;box-shadow:4px 4px 0 #111;border-radius:12px;font-weight:800;color:#111;text-decoration:none;box-sizing:border-box}
+.f-btn i{width:22px}
+.f-btn.yellow{background:#FFD600;text-align:center}
+.f-group{font-size:11px;font-weight:900;letter-spacing:.12em;margin:18px 4px 6px;color:#111}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f-grid .f-btn{margin:0}
+@media (min-width:720px){.f-grid{grid-template-columns:1fr 1fr 1fr}}
+input,textarea,select{width:100%;padding:10px;border:2.5px solid #111;border-radius:10px;box-shadow:3px 3px 0 #111;box-sizing:border-box;font-weight:600;margin:4px 0 8px;font-family:inherit;background:#fff}
+label.f-lbl{display:block;font-size:11px;font-weight:800;margin-top:6px}
+.lock{text-align:center;padding:40px 16px}
+.row-app{border:2px solid #111;border-radius:12px;padding:10px;margin:8px 0;background:#fff}
+.row-app button,.f-card button{margin:4px 4px 0 0;padding:8px 12px;border:2px solid #111;border-radius:10px;font-weight:800;box-shadow:2px 2px 0 #111;background:#FFD600;cursor:pointer;font-family:inherit}
+.row-app button.rej{background:#ffcdd2}
+.f-msg{font-weight:800;font-size:12px;margin:6px 0 0}
+.f-back{display:inline-block;margin:6px 0 4px;font-weight:800;font-size:12px;color:#111}
