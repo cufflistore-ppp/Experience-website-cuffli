@@ -51,8 +51,11 @@
   }
   function showStruk(status, alasan) {
     var o = readOrder() || {};
-    var paket = o.paket || params.get('paket') || 'Order';
-    var total = o.total || params.get('total') || 'Rp 0';
+    var paket = (typeof NDOrderLabel !== 'undefined' ? NDOrderLabel.text(o || { kode: kode }) : (o.paket || params.get('paket') || 'Order'));
+    var jenis = (typeof NDOrderLabel !== 'undefined' ? NDOrderLabel.label(o || { kode: kode }) : '');
+    var nominal = Number(o.finalAmount != null ? o.finalAmount : (o.amount != null ? o.amount : (o.harga != null ? o.harga : o.total)));
+    var total = isFinite(nominal) && nominal > 0 ? 'Rp ' + nominal.toLocaleString('id-ID') : (params.get('total') || 'Rp 0');
+    var masa = Number(o.hari) > 0 ? (o.hari + ' hari') : '';
     var waktu = new Date().toLocaleString('id-ID');
     var box = document.getElementById('ndStruk');
     if (!box) {
@@ -69,7 +72,9 @@
         '<div class="nd-struk-dash"></div>' +
         '<div class="nd-struk-row"><span>TRX</span><b>' + kode + '</b></div>' +
         '<div class="nd-struk-row"><span>Waktu</span><b>' + waktu + '</b></div>' +
+        (jenis ? '<div class="nd-struk-row"><span>Jenis</span><b>' + jenis + '</b></div>' : '') +
         '<div class="nd-struk-row"><span>Paket</span><b>' + paket + '</b></div>' +
+        (masa ? '<div class="nd-struk-row"><span>Masa aktif</span><b>' + masa + '</b></div>' : '') +
         '<div class="nd-struk-row"><span>Total</span><b>' + total + '</b></div>' +
         '<div class="nd-struk-dash"></div>' +
         '<div class="nd-struk-status nd-st-' + status.toLowerCase().replace(/[^a-z]/g, '') + '">' + status + '</div>' +

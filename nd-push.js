@@ -36,7 +36,7 @@
     var reg = await navigator.serviceWorker.register('firebase-messaging-sw.js');
     var vapid = null;
     try { vapid = (await firebase.database().ref('nd_settings/push/vapidKey').once('value')).val(); } catch (e) {}
-    if (!vapid) throw new Error('Kunci VAPID belum diisi founder (nd_settings/push/vapidKey).');
+    if (!vapid) { console.warn('VAPID kosong: isi nd_settings/push/vapidKey'); throw new Error('Notifikasi HP belum tersedia. Hubungi admin.'); }
     var messaging = firebase.messaging();
     var token = await messaging.getToken({ vapidKey: vapid, serviceWorkerRegistration: reg });
     if (!token) throw new Error('Token notifikasi tidak didapat');

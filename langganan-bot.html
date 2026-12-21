@@ -33,6 +33,11 @@
     .lb-card h3 { font-size: 17px; color: #111; margin: 0 0 6px; }
     .lb-card p { font-size: 13px; color: #111; margin: 4px 0; font-weight: 600; }
     .lb-price { font-size: 22px; font-weight: 900; color: #111; margin: 8px 0; }
+    .pk-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+    .pk-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 2.5px solid #111; border-radius: 12px; background: #FFFDF6; box-shadow: 2px 2px 0 #111; }
+    .pk-row b { font-size: 14px; font-weight: 900; }
+    .pk-row span { font-size: 13px; font-weight: 800; white-space: nowrap; }
+    .pk-row button { padding: 8px 12px; border: 2.5px solid #111; border-radius: 10px; background: #FFD600; font: 900 12px "Courier New", monospace; color: #111; cursor: pointer; box-shadow: 2px 2px 0 #111; }
     .lb-btn {
       display: block; width: 100%; text-align: center; padding: 11px; border: 2.5px solid #111;
       border-radius: 12px; background: #FFD600; color: #111; font-weight: 900; font-size: 14px;
@@ -84,18 +89,16 @@
 
     <div class="lb-card">
       <h3><i class="fa-brands fa-whatsapp"></i> Layanan Bot WA</h3>
-      <p>Bot WhatsApp untuk JPM / Jaga. Aktif 30 hari setelah pembayaran di-ACC founder.</p>
-      <div class="lb-price" id="priceWa">Memuat harga...</div>
+      <p>Bot WhatsApp, paket bulanan. Aktif setelah pembayaran di-ACC founder.</p>
+      <div class="pk-list" id="listWa"><div class="lb-price">Memuat harga...</div></div>
       <div class="lb-status" id="statusWa"></div>
-      <button type="button" class="lb-btn" data-plan="wa" id="buyWa">Beli Layanan Bot WA</button>
     </div>
 
     <div class="lb-card">
       <h3><i class="fa-brands fa-telegram"></i> Layanan Bot Telegram</h3>
-      <p>Bot Telegram. Aktif 30 hari setelah pembayaran di-ACC founder.</p>
-      <div class="lb-price" id="priceTg">Memuat harga...</div>
+      <p>Bot Telegram. Pilih durasi, aktif setelah pembayaran di-ACC founder.</p>
+      <div class="pk-list" id="listTg"><div class="lb-price">Memuat harga...</div></div>
       <div class="lb-status" id="statusTg"></div>
-      <button type="button" class="lb-btn" data-plan="tg" id="buyTg">Beli Layanan Bot Telegram</button>
     </div>
 
     <div class="lb-card">
@@ -138,13 +141,14 @@
   <script src="auth.js"></script>
   <script src="nd-db.js"></script>
   <script>window.NDBOT_NOGATE = true;</script>
+  <script src="paket-bot.js"></script>
   <script src="bot-gate.js"></script>
   <script>
     var PLAN = {
       wa: { judul: 'Layanan Bot WA', kind: 'botsub_wa' },
       tg: { judul: 'Layanan Bot Telegram', kind: 'botsub_tg' }
     };
-    var PRICES = {};
+    var PAKET_DB = null;
     var CUR = {};
     var TAB_OF = { layanan: 1, jalankan: 1 };
     function rupiah(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
@@ -275,30 +279,43 @@
     document.getElementById('tgSave').onclick = saveTg;
     document.getElementById('tgTest').onclick = testTg;
 
-    async function loadPrices() {
-      var v = {};
-      try { v = (await NDDB.get('nd_settings/paket_bot')) || {}; } catch (e) {}
-      PRICES = v;
-      document.getElementById('priceWa').textContent = v.wa && v.wa.harga ? rupiah(v.wa.harga) + ' / 30 hari' : 'Harga belum diatur founder';
-      document.getElementById('priceTg').textContent = v.tg && v.tg.harga ? rupiah(v.tg.harga) + ' / 30 hari' : 'Harga belum diatur founder';
+    function renderList(kind, elId) {
+      var el = document.getElementById(elId);
+      var items = NDPAKET.list(kind, PAKET_DB);
+      el.innerHTML = items.map(function (p) {
+        return '<div class="pk-row"><div><b>' + p.label + '</b></div>' +
+          '<div style="display:flex;align-items:center;gap:8px"><span>' + rupiah(p.harga) + '</span>' +
+          '<button type="button" data-kind="' + kind + '" data-id="' + p.id + '">Beli</button></div></div>';
+      }).join('');
+      el.querySelectorAll('button[data-id]').forEach(function (btn) {
+        btn.onclick = function () { order(kind, btn.getAttribute('data-id')); };
+      });
     }
 
-    async function order(plan) {
+    async function loadPrices() {
+      try { PAKET_DB = (await NDDB.get('nd_settings/paket_bot')) || null; } catch (e) { PAKET_DB = null; }
+      renderList('wa', 'listWa');
+      renderList('tg', 'listTg');
+    }
+
+    async function order(kind, paketId) {
       var user = firebase.auth().currentUser;
       if (!user) { location.href = 'login.html?next=' + encodeURIComponent('langganan-bot.html#layanan'); return; }
-      var p = PLAN[plan];
-      var harga = PRICES[plan] && PRICES[plan].harga;
-      if (!harga) { setMsg('Harga layanan ini belum diatur founder. Hubungi founder dulu.'); return; }
+      var plan = kind === 'wa' ? PLAN.wa : PLAN.tg;
+      var pk = NDPAKET.find(kind, paketId, PAKET_DB);
+      if (!pk || !pk.harga) { setMsg('Harga paket ini belum tersedia. Hubungi founder dulu.'); return; }
+      var namaBot = kind === 'wa' ? 'Bot WA' : 'Bot Telegram';
+      var judul = namaBot + ' · ' + pk.label;
       var kode = 'NSB-' + (Math.random().toString(36) + '000000').slice(2, 8).toUpperCase();
       try {
         await VoxyyOrders.addOrder({
-          kode: kode, judul: p.judul, paket: p.judul, kind: p.kind, uid: user.uid,
-          harga: Number(harga), amount: Number(harga), status: 'Belum Bayar', acc: false,
-          createdAt: Date.now()
+          kode: kode, judul: judul, paket: judul, kind: plan.kind, uid: user.uid,
+          paketId: pk.id, hari: pk.hari, harga: pk.harga, amount: pk.harga,
+          status: 'Belum Bayar', acc: false, createdAt: Date.now()
         });
-        setMsg('Pesanan ' + kode + ' dibuat. Bayar lalu kirim bukti ke founder, layanan aktif setelah di-ACC.');
+        setMsg('Pesanan ' + kode + ' dibuat (' + judul + '). Bayar lalu kirim bukti ke founder, layanan aktif setelah di-ACC.');
         var wa = (await NDDB.get('nd_settings/kontak/wa')) || '6285124697215';
-        var txt = encodeURIComponent('Halo, saya mau bayar ' + p.judul + ' kode ' + kode);
+        var txt = encodeURIComponent('Halo, saya mau bayar ' + judul + ' kode ' + kode);
         setTimeout(function () { location.href = 'https://wa.me/' + wa + '?text=' + txt; }, 900);
       } catch (e) {
         setMsg('Gagal membuat pesanan: ' + (e.message || e));
@@ -307,9 +324,6 @@
 
     document.querySelectorAll('.lb-tab').forEach(function (b) {
       b.onclick = function () { showTab(b.getAttribute('data-tab')); };
-    });
-    document.querySelectorAll('[data-plan]').forEach(function (b) {
-      b.onclick = function () { order(b.getAttribute('data-plan')); };
     });
 
     NDSub.watch(function (data) { CUR = data || {}; renderAll(); renderBanner(); });

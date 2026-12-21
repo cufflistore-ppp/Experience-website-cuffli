@@ -759,3 +759,7 @@ html body img, html body video { -webkit-user-drag: none; user-select: none; -we
 /* Maskot penelusuran: di DALAM kotak cari, sisi kiri */
 html body .nd-search .nd-search-mascot { width: 38px; height: 38px; object-fit: contain; flex: 0 0 auto; margin: -4px 2px -4px -6px; pointer-events: none; }
 html body .nd-search-row .nd-search-mascot { width: 38px; height: 38px; }
+
+/* Mascot detektif di KANAN search bar (di luar kotak) */
+html body .nd-search-row .nd-search-mascot { width: 56px !important; height: 56px !important; margin: 0 !important; pointer-events: none; }
+html body .nd-search-row .nd-search-mascot { width: 72px !important; height: 72px !important; }
