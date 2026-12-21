@@ -16,7 +16,7 @@
   };
 
   function refId() {
-    return 'ND-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000) + String(Date.now()).slice(-3);
+    return 'ND-' + (Math.random().toString(36) + '000000').slice(2, 8).toUpperCase();
   }
 
   /**

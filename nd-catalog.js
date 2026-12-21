@@ -49,11 +49,29 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   // Produk langsung tampil di beranda (#homeProd)
+  // v2.0.0: filter chip (Free Fire, ML, PUBG, FC Mobile, Flash Sale)
+  var CAT_RX = {
+    ff: /free\s?fire|\bff\b/i,
+    ml: /mobile\s?legends|\bml\b|mlbb/i,
+    pubg: /pubg/i,
+    fc: /fc\s?mobile/i
+  };
+  function matchCat(p, cat) {
+    if (!cat || cat === 'all') return true;
+    if (cat === 'flash') return !!(p.id && flashOf(p.id));
+    var t = [p.judul, p.kategori, p.label, p.deskripsi].join(' ');
+    return !!(CAT_RX[cat] && CAT_RX[cat].test(t));
+  }
+  window.ndHomeCat = window.ndHomeCat || 'all';
   function renderHome() {
     var el = document.getElementById('homeProd');
     if (!el || typeof produkDigital === 'undefined') return;
-    if (!produkDigital.length) { el.innerHTML = ''; return; }
-    el.innerHTML = produkDigital.map(function (p) {
+    var list = produkDigital.filter(function (p) { return matchCat(p, window.ndHomeCat); });
+    if (!list.length) {
+      el.innerHTML = '<div class="hp-empty">' + (window.ndHomeCat === 'flash' ? 'Belum ada flash sale aktif.' : 'Belum ada produk di kategori ini.') + '</div>';
+      return;
+    }
+    el.innerHTML = list.map(function (p) {
       var f = p.id ? flashOf(p.id) : null;
       var price = f ? f.harga : p.harga;
       var hasVar = Array.isArray(p.variants) && p.variants.length;
@@ -80,5 +98,12 @@
   }
 
   window.NDCatalog = { flashOf: flashOf, renderHome: renderHome };
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest && e.target.closest('.nd-chip[data-cat]');
+    if (!c) return;
+    window.ndHomeCat = c.getAttribute('data-cat');
+    document.querySelectorAll('.nd-chip').forEach(function (x) { x.classList.toggle('is-on', x === c); });
+    renderHome();
+  });
   document.addEventListener('DOMContentLoaded', function () { renderHome(); setTimeout(listen, 0); });
 })();

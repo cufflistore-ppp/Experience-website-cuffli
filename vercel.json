@@ -3,8 +3,20 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/p/:name",
+      "destination": "/api/page?name=:name"
+    },
+    {
+      "source": "/produk/:id",
+      "destination": "/api/produk?id=:id"
+    },
+    {
       "source": "/__/auth/:path*",
       "destination": "https://nailongjoki.firebaseapp.com/__/auth/:path*"
+    },
+    {
+      "source": "/__/firebase/:path*",
+      "destination": "https://nailongjoki.firebaseapp.com/__/firebase/:path*"
     }
   ]
 }

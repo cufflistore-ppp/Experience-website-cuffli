@@ -56,7 +56,9 @@ async function activateOrder(o){
   }
   if(kind==='botsub_wa'||kind==='botsub_tg'){
     var k=kind==='botsub_wa'?'wa':'tg';
-    await db.ref('nd_users/'+o.uid+'/botSub/'+k).set({until:now+30*86400000,paidAt:now,orderKode:o.kode||''});
+    var cur=(await db.ref('nd_users/'+o.uid+'/botSub/'+k).once('value')).val()||{};
+    var base=Math.max(now,Number(cur.until)||0);
+    await db.ref('nd_users/'+o.uid+'/botSub/'+k).set({until:base+30*86400000,paidAt:now,orderKode:o.kode||''});
   }else if(kind==='role_partner'){
     await NDRoles.setRole(o.uid, 'partner', {storeEnabled:true,groupJoined:true,roleOrderKode:o.kode||''});
   }
@@ -78,6 +80,7 @@ async function loadAcc(){
       var key=b.getAttribute('data-acc');
       var ord=(await NDF.get('orders/'+key))||{};
       await NDF.update('orders/'+key,{acc:true,accAt:Date.now(),accBy:user?user.uid:''});
+      if(window.NDPush) NDPush.notifyOrder(key,'ACC');
       try{ await activateOrder(ord); }catch(e){ alert('ACC tersimpan, tapi aktivasi gagal: '+(e.message||e)); }
       loadAcc();
     };

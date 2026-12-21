@@ -127,49 +127,14 @@ Wa.me/628…
 
       <div class="form-section" id="addonSection" style="display:none!important;">
         <h4><span class="step">2</span> Tambahan / Prioritas</h4>
-        <div class="addon" onclick="toggleAddon(this, 500)">
-          <span>+ 15 jam</span>
-          <span class="addon-price">+Rp 500</span>
-          <button class="btn-pilih" type="button">Pilih</button>
-        </div>
-        <div class="addon" onclick="toggleAddon(this, 1000)">
-          <span>+ 1 hari</span>
-          <span class="addon-price">+Rp 1.000</span>
-          <button class="btn-pilih" type="button">Pilih</button>
-        </div>
-        <div class="addon" onclick="toggleAddon(this, 2000)">
-          <span>+ 2 hari</span>
-          <span class="addon-price">+Rp 2.000</span>
-          <button class="btn-pilih" type="button">Pilih</button>
-        </div>
-        <div class="addon" onclick="toggleAddon(this, 3000)">
-          <span>+ 3 hari</span>
-          <span class="addon-price">+Rp 3.000</span>
-          <button class="btn-pilih" type="button">Pilih</button>
-        </div>
-        <div class="addon" onclick="toggleAddon(this, 5000)">
-          <span>+ 5 hari</span>
-          <span class="addon-price">+Rp 5.000</span>
-          <button class="btn-pilih" type="button">Pilih</button>
-        </div>
-        <div class="addon" onclick="toggleAddon(this, 6000)">
-          <span>+ 6 hari</span>
-          <span class="addon-price">+Rp 6.000</span>
-          <button class="btn-pilih" type="button">Pilih</button>
-        </div>
-        <div class="addon" onclick="toggleAddon(this, 7000)">
-          <span>+ 1 minggu</span>
-          <span class="addon-price">+Rp 7.000</span>
-          <button class="btn-pilih" type="button">Pilih</button>
-        </div>
-        <div class="addon" onclick="toggleAddon(this, 15000)">
-          <span>+ 1 bulan</span>
-          <span class="addon-price">+Rp 15.000</span>
-          <button class="btn-pilih" type="button">Pilih</button>
-        </div>
-        <div class="addon" onclick="toggleAddon(this, 15000)">
+        <div class="addon" onclick="toggleAddon(this, 15000)" data-label="Prioritas antrian">
           <span>Prioritas Antrian</span>
           <span class="addon-price">+Rp 15.000</span>
+          <button class="btn-pilih" type="button">Pilih</button>
+        </div>
+        <div class="addon" onclick="toggleAddon(this, 25000)" data-label="Format tampil di website">
+          <span>Format tampil di website (hilang saat waktu habis)</span>
+          <span class="addon-price">+Rp 25.000</span>
           <button class="btn-pilih" type="button">Pilih</button>
         </div>
       </div>
@@ -388,6 +353,8 @@ Wa.me/628…
           else if (/1\s*hari/i.test(label)) durasi = "1 hari";
           else if (/2\s*hari/i.test(label)) durasi = "2 hari";
           else if (/3\s*hari/i.test(label)) durasi = "3 hari";
+          else if (/4\s*hari/i.test(label)) durasi = "4 hari";
+          else if (/2\s*minggu/i.test(label)) durasi = "2 minggu";
           else if (/5\s*hari/i.test(label)) durasi = "5 hari";
           else if (/6\s*hari/i.test(label)) durasi = "6 hari";
 
@@ -460,7 +427,7 @@ Wa.me/628…
 - *Mc/Admin* : ${mc}
 😶PEMBERITAHUAN : GUNAKAN JASA ADMIN / MC AGAR TERHINDAR DARI PENIPUAN`;
 
-        const kode = (typeof generateOrderCode === "function" ? generateOrderCode() : ("ND-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000) + String(Date.now()).slice(-3)));
+        const kode = (typeof generateOrderCode === "function" ? generateOrderCode("NJ") : ("NJ-" + (Math.random().toString(36) + "000000").slice(2, 8).toUpperCase()));
 
         if (btn) {
           btn.disabled = true;

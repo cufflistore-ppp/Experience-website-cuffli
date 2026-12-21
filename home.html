@@ -51,16 +51,28 @@
     <video class="banner-full" src="welcome-nailong.mp4" autoplay muted loop playsinline poster="banner-poster.jpg"></video>
   </div>
 
-  <form class="nd-search" action="digital.html" method="get" role="search">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <input type="search" name="q" placeholder="Cari produk atau layanan..." autocomplete="off">
-  </form>
-  <section id="homeProd" class="hp-grid" aria-label="Produk"></section>
+  <div class="nd-search-row">
+    <form class="nd-search" action="digital.html" method="get" role="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="search" name="q" placeholder="Cari produk atau layanan..." autocomplete="off">
+    </form>
+    <img class="nd-search-mascot nd-nodl" src="nd-mascot-search.png" alt="" draggable="false">
+  </div>
+  <div class="nd-chips" id="ndChips" role="tablist" aria-label="Kategori produk">
+    <button type="button" class="nd-chip is-on" data-cat="all">Semua</button>
+    <button type="button" class="nd-chip" data-cat="ff">Free Fire</button>
+    <button type="button" class="nd-chip" data-cat="ml">Mobile Legends</button>
+    <button type="button" class="nd-chip" data-cat="pubg">PUBG</button>
+    <button type="button" class="nd-chip" data-cat="fc">FC Mobile</button>
+    <button type="button" class="nd-chip" data-cat="flash"><i class="fa-solid fa-bolt"></i> Flash Sale</button>
+  </div>
   <section class="hm-grid hm-slim" aria-label="Menu layanan">
     <a class="hm-card" href="jasweb.html"><span class="hm-ic"><i class="fa-solid fa-globe"></i></span><span class="hm-txt"><b>JASWEB</b><small>Jasa pembuatan website</small></span><i class="fa-solid fa-chevron-right hm-go"></i></a>
     <a class="hm-card" href="partner-resmi.html"><span class="hm-ic"><i class="fa-solid fa-handshake"></i></span><span class="hm-txt"><b>PARTNER RESMI NAILONG DIGITAL</b><small>Daftar jadi partner</small></span><i class="fa-solid fa-chevron-right hm-go"></i></a>
     <a class="hm-card" href="buyer-manen.html"><span class="hm-ic"><i class="fa-solid fa-user-tag"></i></span><span class="hm-txt"><b>BUYER JOKI MANEN NAILONG DIGITAL</b><small>Daftar buyer</small></span><i class="fa-solid fa-chevron-right hm-go"></i></a>
   </section>
+  <section id="homeProd" class="hp-grid" aria-label="Produk"></section>
+
   <nav class="bottom-nav nd-nav"></nav>
 
   <script src="produk.js"></script>

@@ -1,4 +1,4 @@
-const JOKI_CATALOG_VER = "8";
+const JOKI_CATALOG_VER = "9";
 
 (function(){
   try {
@@ -12,107 +12,127 @@ const JOKI_CATALOG_VER = "8";
 
 
 const paketJoki = [
-  
   {
-    id: 2,
+    id: 1,
     label: "1 HARI",
     judul: "Joki 1 Hari",
-    deskripsi: "1.000 · 1 hari + SW + share all GB",
-    harga: 1000,
+    deskripsi: "3.000 \u00b7 1 hari",
+    harga: 3000,
+    durasiHari: 1,
     fitur: [
-      "1 hari + SW + share all GB",
-      "Order langsung di web",
+      "Share SW",
+      "Tebar 1 grup",
+      "Status dapat dipantau"
+    ]
+  },
+  {
+    id: 2,
+    label: "2 HARI",
+    judul: "Joki 2 Hari",
+    deskripsi: "6.000 \u00b7 2 hari",
+    harga: 6000,
+    durasiHari: 2,
+    fitur: [
+      "Share SW",
+      "Tebar 2 grup",
       "Status dapat dipantau"
     ]
   },
   {
     id: 3,
-    label: "2 HARI",
-    judul: "Joki 2 Hari",
-    deskripsi: "2.000 · 2 hari + SW + share all GB",
-    harga: 2000,
+    label: "3 HARI",
+    judul: "Joki 3 Hari",
+    deskripsi: "9.000 \u00b7 3 hari",
+    harga: 9000,
+    durasiHari: 3,
     fitur: [
-      "2 hari + SW + share all GB",
-      "Order langsung di web",
+      "Share SW",
+      "Tebar 3 grup",
       "Status dapat dipantau"
     ]
   },
   {
     id: 4,
-    label: "3 HARI",
-    judul: "Joki 3 Hari",
-    deskripsi: "3.000 · 3 hari + SW + share all GB",
-    harga: 3000,
+    label: "4 HARI",
+    judul: "Joki 4 Hari",
+    deskripsi: "12.000 \u00b7 4 hari",
+    harga: 12000,
+    durasiHari: 4,
     fitur: [
-      "3 hari + SW + share all GB",
-      "Order langsung di web",
-      "Status dapat dipantau"
+      "Share SW",
+      "Tebar 4 grup",
+      "Status dapat dipantau",
+      "Share ke Saluran WhatsApp Joki"
     ]
   },
   {
     id: 5,
     label: "5 HARI",
     judul: "Joki 5 Hari",
-    deskripsi: "5.000 · 5 hari + SW + share all GB",
-    harga: 5000,
+    deskripsi: "15.000 \u00b7 5 hari",
+    harga: 15000,
+    durasiHari: 5,
     fitur: [
-      "5 hari + SW + share all GB",
-      "Order langsung di web",
-      "Status dapat dipantau"
+      "Share SW",
+      "Tebar 5 grup",
+      "Status dapat dipantau",
+      "Share ke Saluran WhatsApp Joki"
     ]
   },
   {
     id: 6,
     label: "6 HARI",
     judul: "Joki 6 Hari",
-    deskripsi: "6.000 · 6 hari + SW + share all GB",
-    harga: 6000,
+    deskripsi: "18.000 \u00b7 6 hari",
+    harga: 18000,
+    durasiHari: 6,
     fitur: [
-      "6 hari + SW + share all GB",
-      "Order langsung di web",
-      "Status dapat dipantau"
+      "Share SW",
+      "Tebar 6 grup",
+      "Status dapat dipantau",
+      "Share ke Saluran WhatsApp Joki"
     ]
   },
   {
     id: 7,
     label: "1 MINGGU",
     judul: "Joki 1 Minggu",
-    deskripsi: "7.000 · 1 minggu + SW + share all GB + tempel link website khusus buyer mingguan",
-    harga: 7000,
+    deskripsi: "21.000 \u00b7 1 minggu",
+    harga: 21000,
+    durasiHari: 7,
     fitur: [
-      "1 minggu + SW + share all GB",
-      "Tempel link website khusus buyer mingguan",
-      "Order langsung di web",
-      "Status dapat dipantau"
+      "Share SW",
+      "Tebar 7 grup",
+      "Status dapat dipantau",
+      "Share ke Saluran WhatsApp Joki"
     ]
   },
   {
     id: 8,
-    label: "1 BULAN",
-    badge: "Hot",
-    judul: "Joki 1 Bulan",
-    deskripsi: "15.000 · 1 bulan + SW + share all GB + tempel link website khusus buyer bulanan + story Instagram",
-    harga: 15000,
+    label: "2 MINGGU",
+    judul: "Joki 2 Minggu",
+    deskripsi: "42.000 \u00b7 2 minggu",
+    harga: 42000,
+    durasiHari: 14,
     fitur: [
-      "1 bulan + SW + share all GB",
-      "Tempel link website khusus buyer bulanan",
-      "Story Instagram",
-      "Order langsung di web",
-      "Status dapat dipantau"
+      "Share SW",
+      "Tebar 27 grup",
+      "Status dapat dipantau",
+      "Share ke Saluran WhatsApp Joki"
     ]
   },
   {
     id: 9,
-    label: "PERMANEN",
-    judul: "Joki Permanen",
-    deskripsi: "30.000 · permanen + tempel link website khusus buyer permanen + story TikTok + story Instagram + SW tebar sampai pensi JB",
-    harga: 30000,
+    label: "1 BULAN",
+    judul: "Joki 1 Bulan",
+    deskripsi: "76.000 \u00b7 1 bulan",
+    harga: 76000,
+    durasiHari: 30,
     fitur: [
-      "Permanen + tempel link website khusus buyer permanen",
-      "Story TikTok + Story Instagram",
-      "SW tebar sampai pensi JB",
-      "Order langsung di web",
-      "Status dapat dipantau"
+      "Share SW",
+      "Tebar semua grup",
+      "Status dapat dipantau",
+      "Share ke Saluran WhatsApp Joki"
     ]
   }
 ];
@@ -130,7 +150,7 @@ function renderPaketJoki() {
       ? `<span class="paket-badge ${p.badge === "Hot" ? "badge-hot" : "badge-laris"}">${p.badge}</span>`
       : "";
     return `
-    <div class="paket-card">
+    <div class="paket-card" style="cursor:pointer" onclick="location.href='joki-format.html?id=${p.id}'">
       <div class="paket-label-row">
         <div class="paket-label">${p.label}</div>
         ${badgeHtml}

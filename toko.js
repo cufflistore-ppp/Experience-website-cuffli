@@ -551,6 +551,7 @@
     if (d) {
       try {
         await d.ref('product_chats/' + key.replace(/[.#$/\[\]]/g, '_')).push(all[key][all[key].length - 1]);
+        if (window.NDPush) NDPush.notify('founder', 'Chat produk baru', String((all[key][all[key].length - 1] || {}).text || '').slice(0, 120), 'founder.html');
       } catch (e) {}
     }
     return { ok: true };

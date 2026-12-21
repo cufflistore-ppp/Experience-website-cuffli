@@ -4,13 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <title>Ruangan Founder · Ruangan Founder</title>
+  <title>Ruangan Founder · Dashboard</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="founder.css">
   <link rel="stylesheet" href="nd-v2.css">
   <script src="theme.js"></script>
   <script src="nd-clean-url.js"></script>
+  <style>
+    /* v2.0.0: dashboard founder */
+    .fd-hero{background:#FFD600;border:2.5px solid #111;box-shadow:5px 5px 0 #111;border-radius:16px;padding:14px;margin-bottom:12px}
+    .fd-hero small{font-weight:800;font-size:11px;letter-spacing:.08em}
+    .fd-hero b{display:block;font-size:24px;margin-top:4px;font-weight:900}
+    .fd-hero .fd-sub{font-size:12px;font-weight:700;margin-top:6px}
+    .fd-kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+    .fd-kpi .stat{background:#fff}
+    .fd-kpi .stat b{font-size:15px}
+    .fd-tbl{width:100%;border-collapse:collapse;font-size:12px;font-weight:700}
+    .fd-tbl td,.fd-tbl th{border-bottom:2px dashed #111;padding:7px 4px;text-align:left}
+    .fd-tbl th{font-weight:900}
+    .fd-tbl td.r,.fd-tbl th.r{text-align:right}
+    .fd-badge{display:inline-block;border:2px solid #111;border-radius:8px;padding:1px 6px;font-size:10px;font-weight:900;background:#fff}
+    .fd-badge.ok{background:#C8F7C5}.fd-badge.pend{background:#FFD600}.fd-badge.bad{background:#FFCDD2}
+    .fd-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .fd-form input{flex:1 1 120px;min-width:0}
+    .fd-form button{flex:0 0 auto}
+    .fd-del{background:#FFCDD2;border:2px solid #111;border-radius:8px;padding:2px 8px;font-weight:900;cursor:pointer;font-size:11px}
+    .fd-empty{font-size:12px;font-weight:700;color:#555;text-align:center;padding:8px}
+  </style>
 </head>
 <body>
   <header class="header header-logo-only">
@@ -20,54 +41,91 @@
     </div></div>
   </header>
   <main class="f-page">
-    <a class="f-back" href="founder.html"><i class="fa-solid fa-arrow-left"></i> Ruangan Founder</a>
-    <h2 style="font-weight:900;margin:4px 0 10px;font-size:20px">Ruangan Founder</h2>
-    <div class="lock" id="lock" style="display:none"><i class="fa-solid fa-lock" style="font-size:40px"></i><p style="font-weight:800">Memuat...</p></div>
+    <a class="f-back" href="home.html"><i class="fa-solid fa-arrow-left"></i> Kembali ke Home</a>
+    <h2 style="font-weight:900;margin:4px 0 10px;font-size:20px">Dashboard Founder</h2>
+    <div class="lock" id="lock"><i class="fa-solid fa-lock" style="font-size:40px"></i><p style="font-weight:800">Memuat...</p></div>
     <div id="panel" style="display:none">
 
-    <div class="f-card">
-      <h2><i class="fa-solid fa-gauge-high"></i> Ringkasan data</h2>
-      <div class="stat-grid">
-        <div class="stat">Pesanan & joki kontak<b id="cntOrders">0</b></div>
-        <div class="stat">Bukti TF<b id="cntBukti">0</b></div>
-        <div class="stat">Hasil Jaspost<b id="cntJp">0</b></div>
-        <div class="stat">Laporan<b id="cntLap">0</b></div>
+      <div class="fd-hero">
+        <small>KEUNTUNGAN BERSIH (OMZET - PENGELUARAN)</small>
+        <b id="fdProfit">Rp 0</b>
+        <div class="fd-sub" id="fdProfitSub">Belum ada data</div>
       </div>
-    </div>
-    <div class="f-group">PESANAN</div>
-    <div class="f-grid">
-      <a class="f-btn" href="founder-format"><i class="fa-solid fa-clipboard-list"></i> Format Joki Masuk</a>
-      <a class="f-btn" href="founder-acc"><i class="fa-solid fa-circle-check"></i> ACC Pesanan</a>
-      <a class="f-btn" href="founder-lihat.html?n=orders"><i class="fa-solid fa-cart-shopping"></i> Semua Pesanan</a>
-      <a class="f-btn" href="founder-lihat.html?n=bukti_tf"><i class="fa-solid fa-receipt"></i> Bukti TF</a>
-      <a class="f-btn" href="founder-lihat.html?n=jaspost"><i class="fa-solid fa-file-lines"></i> Hasil Jaspost</a>
-      <a class="f-btn" href="founder-lihat.html?n=laporan"><i class="fa-solid fa-flag"></i> Laporan</a>
-    </div>
-    <div class="f-group">TOKO & PRODUK</div>
-    <div class="f-grid">
-      <a class="f-btn" href="founder-produk"><i class="fa-solid fa-box-open"></i> Produk Digital</a>
-      <a class="f-btn" href="founder-flash"><i class="fa-solid fa-bolt"></i> Flash Sale</a>
-      <a class="f-btn" href="founder-jasweb"><i class="fa-solid fa-globe"></i> Jasa Web</a>
-      <a class="f-btn" href="founder-partner"><i class="fa-solid fa-handshake"></i> Partner Resmi (daftar)</a>
-      <a class="f-btn" href="founder-buyer"><i class="fa-solid fa-user-check"></i> Buyer Joki Manen</a>
-    </div>
-    <div class="f-group">HARGA & PARTNER</div>
-    <div class="f-grid">
-      <a class="f-btn" href="founder-daftar-partner"><i class="fa-solid fa-user-plus"></i> Daftar Partner: harga & kuota</a>
-      <a class="f-btn" href="founder-harga"><i class="fa-solid fa-tags"></i> Harga Sewabot & Reaction</a>
-      <a class="f-btn" href="founder-keuangan"><i class="fa-solid fa-chart-line"></i> Keuangan</a>
-    </div>
-    <div class="f-group">REACTION</div>
-    <div class="f-grid">
-      <a class="f-btn" href="founder-reaction"><i class="fa-solid fa-server"></i> API & permintaan Reaction</a>
-    </div>
-    <div class="f-group">AKUN & SISTEM</div>
-    <div class="f-grid">
-      <a class="f-btn" href="founder-owner"><i class="fa-solid fa-user-shield"></i> Owner</a>
-      <a class="f-btn" href="founder-blacklist"><i class="fa-solid fa-ban"></i> Blacklist</a>
-      <a class="f-btn" href="founder-kontak"><i class="fa-solid fa-address-book"></i> Kontak WA & Midtrans</a>
-      <a class="f-btn" href="founder-maintenance"><i class="fa-solid fa-wrench"></i> Maintenance</a>
-    </div>
+
+      <div class="fd-kpi">
+        <div class="stat">Omzet total<b id="fdOmzet">Rp 0</b></div>
+        <div class="stat">Omzet hari ini<b id="fdToday">Rp 0</b></div>
+        <div class="stat">Omzet bulan ini<b id="fdMonth">Rp 0</b></div>
+        <div class="stat">Pengeluaran<b id="fdExp">Rp 0</b></div>
+        <div class="stat">Total pesanan<b id="fdCount">0</b></div>
+        <div class="stat">Menunggu bayar / proses<b id="fdPending">0</b></div>
+      </div>
+
+      <div class="f-card">
+        <h3><i class="fa-solid fa-chart-pie"></i> Alokasi keuntungan</h3>
+        <table class="fd-tbl">
+          <tr><th>Pos</th><th class="r">%</th><th class="r">Nominal</th></tr>
+          <tr><td>Ops website & real life</td><td class="r" id="fdPOps">40%</td><td class="r" id="fdVOps">Rp 0</td></tr>
+          <tr><td>Tabungan umroh</td><td class="r" id="fdPUm">30%</td><td class="r" id="fdVUm">Rp 0</td></tr>
+          <tr><td>Beli barang kesukaan</td><td class="r" id="fdPWi">30%</td><td class="r" id="fdVWi">Rp 0</td></tr>
+        </table>
+        <p class="f-hint" style="margin-top:8px">Persentase diatur di menu Keuangan.</p>
+      </div>
+
+      <div class="f-card">
+        <h3><i class="fa-solid fa-layer-group"></i> Omzet per kategori</h3>
+        <table class="fd-tbl" id="fdCat"><tr><td colspan="3" class="fd-empty">Belum ada data</td></tr></table>
+      </div>
+
+      <div class="f-card">
+        <h3><i class="fa-solid fa-file-invoice-dollar"></i> Catat pengeluaran</h3>
+        <div class="fd-form">
+          <input id="fdExpKet" placeholder="Keterangan (mis. server, domain)" maxlength="60">
+          <input id="fdExpAmt" type="number" placeholder="Nominal" min="0">
+          <button type="button" class="f-btn yellow" id="fdExpAdd" style="width:auto;margin:0;padding:10px 14px">Tambah</button>
+        </div>
+        <div id="fdExpList" style="margin-top:10px"></div>
+      </div>
+
+      <div class="f-card">
+        <h3><i class="fa-solid fa-clock-rotate-left"></i> Pesanan terbaru</h3>
+        <table class="fd-tbl" id="fdRecent"><tr><td class="fd-empty">Belum ada pesanan</td></tr></table>
+      </div>
+
+      <div class="f-group">PESANAN</div>
+      <div class="f-grid">
+        <a class="f-btn" href="founder-format"><i class="fa-solid fa-clipboard-list"></i> Format Joki Masuk</a>
+        <a class="f-btn" href="founder-acc"><i class="fa-solid fa-circle-check"></i> ACC Pesanan</a>
+        <a class="f-btn" href="founder-lihat.html?n=orders"><i class="fa-solid fa-cart-shopping"></i> Semua Pesanan</a>
+        <a class="f-btn" href="founder-lihat.html?n=bukti_tf"><i class="fa-solid fa-receipt"></i> Bukti TF</a>
+        <a class="f-btn" href="founder-lihat.html?n=jaspost"><i class="fa-solid fa-file-lines"></i> Hasil Jaspost</a>
+        <a class="f-btn" href="founder-lihat.html?n=laporan"><i class="fa-solid fa-flag"></i> Laporan</a>
+      </div>
+      <div class="f-group">TOKO & PRODUK</div>
+      <div class="f-grid">
+        <a class="f-btn" href="founder-produk"><i class="fa-solid fa-box-open"></i> Produk Digital</a>
+        <a class="f-btn" href="founder-flash"><i class="fa-solid fa-bolt"></i> Flash Sale</a>
+        <a class="f-btn" href="founder-jasweb"><i class="fa-solid fa-globe"></i> Jasa Web</a>
+        <a class="f-btn" href="founder-partner"><i class="fa-solid fa-handshake"></i> Partner Resmi (daftar)</a>
+        <a class="f-btn" href="founder-buyer"><i class="fa-solid fa-user-check"></i> Buyer Joki Manen</a>
+      </div>
+      <div class="f-group">HARGA & PARTNER</div>
+      <div class="f-grid">
+        <a class="f-btn" href="founder-daftar-partner"><i class="fa-solid fa-user-plus"></i> Daftar Partner: harga & kuota</a>
+        <a class="f-btn" href="founder-harga"><i class="fa-solid fa-tags"></i> Harga Sewabot & Reaction</a>
+        <a class="f-btn" href="founder-keuangan"><i class="fa-solid fa-chart-line"></i> Keuangan</a>
+      </div>
+      <div class="f-group">REACTION</div>
+      <div class="f-grid">
+        <a class="f-btn" href="founder-reaction"><i class="fa-solid fa-server"></i> API & permintaan Reaction</a>
+      </div>
+      <div class="f-group">AKUN & SISTEM</div>
+      <div class="f-grid">
+        <a class="f-btn" href="founder-owner"><i class="fa-solid fa-user-shield"></i> Owner</a>
+        <a class="f-btn" href="founder-blacklist"><i class="fa-solid fa-ban"></i> Blacklist</a>
+        <a class="f-btn" href="founder-kontak"><i class="fa-solid fa-address-book"></i> Kontak WA & Midtrans</a>
+        <a class="f-btn" href="founder-maintenance"><i class="fa-solid fa-wrench"></i> Maintenance</a>
+      </div>
     </div>
   </main>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -80,13 +138,128 @@
   <script src="founder-menu.js"></script>
   <script src="founder-shell.js"></script>
   <script>
+  (function () {
+    var ORD = {}, FIN = {};
+    function rp(n) { return NDF.rupiah(n); }
+    function esc(v) { return NDF.esc(v); }
+    function amountOf(o) {
+      var n = Number(o.finalAmount) || Number(String(o.total || '').replace(/[^\d]/g, '')) || 0;
+      return n;
+    }
+    // sudah dibayar / sedang diproses = masuk omzet
+    function isPaid(o) {
+      var s = String(o.status || '').toLowerCase();
+      return /sukses|selesai|proses|verifikasi|lunas|paid/.test(s);
+    }
+    function isPending(o) {
+      var s = String(o.status || '').toLowerCase();
+      return /belum|menunggu|pending/.test(s);
+    }
+    function catOf(o) {
+      var k = String(o.kind || '').toLowerCase(), p = String(o.paket || '').toLowerCase();
+      if (k === 'joki' || /joki|kontak/.test(p)) return 'Joki kontak';
+      if (k.indexOf('botsub') === 0 || /bot/.test(p)) return 'Sewabot';
+      if (k === 'coins' || /reaction/.test(k + p)) return 'Reaction';
+      if (/partner/.test(p) || k === 'partner') return 'Partner';
+      if (/rental/.test(p) || k === 'rental') return 'Rental';
+      return 'Produk digital & lainnya';
+    }
+    function badge(o) {
+      var s = String(o.status || '-');
+      var cls = isPaid(o) ? 'ok' : (isPending(o) ? 'pend' : 'bad');
+      return '<span class="fd-badge ' + cls + '">' + esc(s) + '</span>';
+    }
+    function render() {
+      var list = Object.keys(ORD).map(function (k) { return Object.assign({ _k: k }, ORD[k] || {}); });
+      var now = new Date();
+      var dayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      var monStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+      var omzet = 0, today = 0, month = 0, pending = 0, cat = {};
+      list.forEach(function (o) {
+        var a = amountOf(o);
+        if (isPending(o)) pending++;
+        if (!isPaid(o)) return;
+        omzet += a;
+        var t = Number(o.createdAt) || 0;
+        if (t >= dayStart) today += a;
+        if (t >= monStart) month += a;
+        var c = catOf(o);
+        cat[c] = cat[c] || { n: 0, sum: 0 };
+        cat[c].n++; cat[c].sum += a;
+      });
+      var exps = FIN.expenses || {};
+      var expTotal = 0;
+      var expRows = Object.keys(exps).map(function (k) { return Object.assign({ _k: k }, exps[k]); })
+        .sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+      expRows.forEach(function (e) { expTotal += Number(e.amount) || 0; });
+      var profit = omzet - expTotal;
+      var pOps = Number(FIN.pctOps); if (isNaN(pOps) || FIN.pctOps == null) pOps = 40;
+      var pUm = Number(FIN.pctUmroh); if (isNaN(pUm) || FIN.pctUmroh == null) pUm = 30;
+      var pWi = Number(FIN.pctWish); if (isNaN(pWi) || FIN.pctWish == null) pWi = 30;
+      var base = Math.max(0, profit);
 
-NDF.gate(function () {
-  [['orders','cntOrders'],['bukti_tf','cntBukti'],['jaspost','cntJp'],['laporan','cntLap']].forEach(function (x) {
-    NDF.on(x[0], function (v) { document.getElementById(x[1]).textContent = Object.keys(v || {}).length; });
-  });
-});
+      document.getElementById('fdProfit').textContent = rp(profit);
+      document.getElementById('fdProfitSub').textContent = profit < 0 ? 'Pengeluaran lebih besar dari omzet' : 'Dihitung dari pesanan yang sudah dibayar/diproses';
+      document.getElementById('fdOmzet').textContent = rp(omzet);
+      document.getElementById('fdToday').textContent = rp(today);
+      document.getElementById('fdMonth').textContent = rp(month);
+      document.getElementById('fdExp').textContent = rp(expTotal);
+      document.getElementById('fdCount').textContent = list.length;
+      document.getElementById('fdPending').textContent = pending;
+      document.getElementById('fdPOps').textContent = pOps + '%';
+      document.getElementById('fdPUm').textContent = pUm + '%';
+      document.getElementById('fdPWi').textContent = pWi + '%';
+      document.getElementById('fdVOps').textContent = rp(base * pOps / 100);
+      document.getElementById('fdVUm').textContent = rp(base * pUm / 100);
+      document.getElementById('fdVWi').textContent = rp(base * pWi / 100);
 
+      var cats = Object.keys(cat).sort(function (a, b) { return cat[b].sum - cat[a].sum; });
+      document.getElementById('fdCat').innerHTML = cats.length
+        ? '<tr><th>Kategori</th><th class="r">Order</th><th class="r">Omzet</th></tr>' + cats.map(function (c) {
+            return '<tr><td>' + esc(c) + '</td><td class="r">' + cat[c].n + '</td><td class="r">' + rp(cat[c].sum) + '</td></tr>';
+          }).join('')
+        : '<tr><td class="fd-empty">Belum ada data</td></tr>';
+
+      document.getElementById('fdExpList').innerHTML = expRows.length
+        ? expRows.map(function (e) {
+            return '<div class="row-app" style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+              '<div style="font-size:12px;font-weight:700">' + esc(e.ket || '-') + '<br><span style="font-weight:900">' + rp(e.amount) + '</span></div>' +
+              '<button type="button" class="fd-del" data-del="' + esc(e._k) + '">Hapus</button></div>';
+          }).join('')
+        : '<div class="fd-empty">Belum ada pengeluaran dicatat</div>';
+
+      var recent = list.slice().sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); }).slice(0, 8);
+      document.getElementById('fdRecent').innerHTML = recent.length
+        ? recent.map(function (o) {
+            return '<tr><td>' + esc(o.kode || o._k) + '<br><span style="font-weight:600">' + esc(o.paket || catOf(o)) + '</span></td>' +
+              '<td class="r">' + rp(amountOf(o)) + '<br>' + badge(o) + '</td></tr>';
+          }).join('')
+        : '<tr><td class="fd-empty">Belum ada pesanan</td></tr>';
+    }
+
+    document.getElementById('fdExpAdd').onclick = function () {
+      var ket = document.getElementById('fdExpKet').value.trim();
+      var amt = Number(document.getElementById('fdExpAmt').value) || 0;
+      if (!ket || amt <= 0) { alert('Isi keterangan dan nominal pengeluaran.'); return; }
+      firebase.database().ref('nd_finance/expenses').push({ ket: ket.slice(0, 60), amount: amt, at: Date.now() })
+        .then(function () {
+          document.getElementById('fdExpKet').value = '';
+          document.getElementById('fdExpAmt').value = '';
+        })
+        .catch(function (e) { alert('Gagal menyimpan: ' + (e && e.message || e)); });
+    };
+    document.getElementById('fdExpList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-del]');
+      if (!b) return;
+      if (!confirm('Hapus pengeluaran ini?')) return;
+      firebase.database().ref('nd_finance/expenses/' + b.getAttribute('data-del')).remove();
+    });
+
+    NDF.gate(function () {
+      NDF.on('orders', function (v) { ORD = v || {}; render(); });
+      NDF.on('nd_finance', function (v) { FIN = v || {}; render(); });
+    });
+  })();
   </script>
   <script src="nd-db.js"></script>
   <script src="nd-maintenance.js"></script>

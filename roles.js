@@ -324,7 +324,6 @@
     var wantName = patch.name != null && String(patch.name).trim() && String(patch.name).trim() !== String(cur.name || '');
     var wantPhoto = patch.photo != null && String(patch.photo).trim() && String(patch.photo).trim() !== String(cur.photo || '');
     if (wantName || wantPhoto) {
-      if (changes >= 3) throw new Error('Batas ganti profil sudah 3x. Tidak bisa ganti lagi.');
       changes += 1;
     }
     var data = {

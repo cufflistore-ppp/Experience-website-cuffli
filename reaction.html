@@ -87,6 +87,7 @@
     </div>
   </header>
 
+  <p style="padding:10px 16px 0;margin:0;max-width:920px;margin-left:auto;margin-right:auto"><a href="home.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Kembali</a></p>
   <div class="rx-wrap">
     <div class="rx-card rx-coin">
       <span class="rx-tag">COIN GRATIS</span>
@@ -167,6 +168,7 @@
       if (rxBalance === null || rxBalance < RX_COST) { setMsg('Coins kamu belum cukup (butuh ' + RX_COST + ' coin). Beli coin di bawah.'); return; }
       var key = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       NDDB.db().ref('nd_reaction_req/' + key).set({ uid: user.uid, link: link, emoji: emo, cost: RX_COST, status: 'menunggu', createdAt: Date.now() })
+        .then(function () { if (window.NDPush) NDPush.notify('founder', 'Reaction baru', 'Permintaan reaction masuk', 'founder-reaction.html'); })
         .then(function () { setMsg('Permintaan terkirim. Coin dipotong saat permintaan diproses.'); })
         .catch(function (e) { setMsg('Gagal kirim: ' + (e.message || e)); });
     };
@@ -285,5 +287,6 @@
   <script src="nav.js"></script>
   <script src="nd-maintenance.js"></script>
   <script src="nd-light.js"></script>
+<script src="header-bar.js"></script>
 </body>
 </html>

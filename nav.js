@@ -2,7 +2,7 @@
  * Nav bawah (7 menu) + footer versi v2.0.0 + skeleton saat pindah halaman.
  */
 (function () {
-  var VERSION = 'v2.0.28';
+  var VERSION = 'v2.0.0';
   var ITEMS = [
     { href: 'botwa.html',   icon: 'fa-solid fa-robot',      label: 'Sewabot',     key: 'sewabot' },
     { href: 'joki.html',    icon: 'fa-solid fa-shield-halved',  label: 'Joki kontak', key: 'joki' },
@@ -92,6 +92,22 @@
     profile: '<div class="nd-skel-hero"><div class="nd-skel-bar nd-skel-circle nd-skel-circle-xl"></div><div class="nd-skel-line nd-skel-h nd-skel-center"></div><div class="nd-skel-line nd-skel-short nd-skel-center"></div></div>' +
       '<div class="nd-skel-bar nd-skel-card-wide"></div><div class="nd-skel-bar nd-skel-card-wide nd-skel-card-sm"></div>'
   };
+  var SKEL_KEY = 'nd_skel_n:';
+  function skelCount() {
+    try {
+      var v = parseInt(localStorage.getItem(SKEL_KEY + location.pathname), 10);
+      if (v > 0) return Math.min(8, Math.max(2, v));
+    } catch (e) {}
+    return 4;
+  }
+  function saveSkelCount() {
+    try {
+      var sel = '#homeProd > *, #ndList > *, .hp-grid > *, .produk-grid > *, .grid > *, .card-grid > *, .list > *';
+      var n = 0;
+      document.querySelectorAll(sel).forEach(function (el) { if (el.offsetHeight > 20) n++; });
+      if (n > 0) localStorage.setItem(SKEL_KEY + location.pathname, String(n));
+    } catch (e) {}
+  }
   function showSkeleton() {
     if (document.getElementById('ndSkeleton')) return;
     var sk = document.createElement('div');
@@ -103,6 +119,12 @@
     sk.innerHTML =
       '<div class="nd-skel-inner">' + SK.head + (SK[lay] || SK.grid) + '</div>' +
       '<div class="nd-skel-nav"></div>';
+    // v2.0.0: jumlah kartu shimmer mengikuti jumlah produk terakhir yang tampil (produk baru otomatis ikut)
+    var grid = sk.querySelector('.nd-skel-grid');
+    if (grid) {
+      var n = skelCount();
+      grid.innerHTML = new Array(n + 1).join('<div class="nd-skel-card"><div class="nd-skel-img"></div><div class="nd-skel-line"></div><div class="nd-skel-line nd-skel-short"></div></div>');
+    }
     document.body.appendChild(sk);
   }
 
@@ -116,7 +138,7 @@
   function initialSkeleton() {
     showSkeleton();
     var t0 = Date.now();
-    var done = function () { setTimeout(hideSkeleton, Math.max(0, 650 - (Date.now() - t0))); };
+    var done = function () { setTimeout(hideSkeleton, Math.max(0, 650 - (Date.now() - t0))); setTimeout(saveSkelCount, 2500); };
     if (document.readyState === 'complete') done(); else window.addEventListener('load', done);
     setTimeout(hideSkeleton, 4000);
   }
@@ -142,4 +164,71 @@
     bindNavSkeleton();
     initialSkeleton();
   });
+})();
+
+/* v2.0.0: tombol upload yang rapi (bukan tulisan "Choose file / Pilih file" bawaan browser).
+ * Input file yang terlihat dibungkus tombol "Pilih foto" / "Pilih video" + nama file yang dipilih.
+ * Input yang disembunyikan sendiri (display:none / hidden) tidak diubah. */
+(function () {
+  function labelFor(input) {
+    var acc = (input.getAttribute('accept') || '').toLowerCase();
+    if (acc.indexOf('video') >= 0 && acc.indexOf('image') < 0) return 'Pilih video';
+    if (acc.indexOf('video') >= 0) return 'Pilih foto / video';
+    if (acc.indexOf('pdf') >= 0) return 'Pilih berkas';
+    return 'Pilih foto';
+  }
+  function enhance() {
+    var inputs = document.querySelectorAll('input[type="file"]');
+    Array.prototype.forEach.call(inputs, function (input) {
+      if (input.dataset.ndUpload === '1') return;
+      if (input.hidden || (input.style && input.style.display === 'none')) return;
+      if (input.closest && input.closest('label')) return;
+      input.dataset.ndUpload = '1';
+      var wrap = document.createElement('label');
+      wrap.className = 'nd-file-btn';
+      var txt = document.createElement('span');
+      txt.textContent = labelFor(input);
+      var ic = document.createElement('i');
+      ic.className = /video/i.test(input.getAttribute('accept') || '') ? 'fa-solid fa-video' : 'fa-solid fa-camera';
+      input.classList.add('nd-file-raw');
+      input.parentNode.insertBefore(wrap, input);
+      wrap.appendChild(ic);
+      wrap.appendChild(txt);
+      wrap.appendChild(input);
+      input.addEventListener('change', function () {
+        var f = input.files && input.files[0];
+        txt.textContent = f ? (f.name.length > 28 ? f.name.slice(0, 25) + '…' : f.name) : labelFor(input);
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhance);
+  else enhance();
+  // halaman yang merender form belakangan
+  setTimeout(enhance, 800);
+})();
+
+/* v2.0.0: modul notifikasi HP dimuat di semua halaman */
+(function () {
+  if (window.NDPush) return;
+  var s = document.createElement('script');
+  s.src = 'nd-push.js';
+  document.head.appendChild(s);
+})();
+
+/* v2.0.0: gambar tidak bisa di-download / di-drag / tekan lama untuk simpan (pencegah, bukan pengaman penuh) */
+(function () {
+  document.addEventListener('contextmenu', function (e) {
+    if (e.target && (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO')) e.preventDefault();
+  }, true);
+  document.addEventListener('dragstart', function (e) {
+    if (e.target && (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO')) e.preventDefault();
+  }, true);
+})();
+
+/* v2.0.0: animasi sukses / proses */
+(function () {
+  if (window.NDFx) return;
+  var s = document.createElement('script');
+  s.src = 'nd-fx.js';
+  document.head.appendChild(s);
 })();

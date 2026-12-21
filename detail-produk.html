@@ -212,7 +212,7 @@
       const payHref = "pembayaran.html?paket=" + encodeURIComponent(item.judul || "Produk") + "&total=" + encodeURIComponent(String(priceNum));
 
       const toko = item.toko || item.store || "Nailong Digital";
-      const shareUrl = location.origin + location.pathname.replace(/[^\/]*$/, "") + "detail-produk.html?id=" + encodeURIComponent(item.id);
+      const shareUrl = location.origin + "/produk/" + encodeURIComponent(item.id); // link bagus: preview foto & judul produk
       const waText = encodeURIComponent("Halo, saya mau tanya produk: " + item.judul);
 
       el.innerHTML = `
@@ -248,13 +248,7 @@
           <p id="detMsg" style="font-size:12px;font-weight:700;margin-top:8px;color:#111;"></p>
         </div>
 
-        <div class="info-box" style="margin-top:16px;">
-          <h4>Bedanya dengan Joki?</h4>
-          <p style="font-size:12px;color:#111;">
-            <b>Produk Digital</b> = file / jasa sekali beli, dikirim setelah bayar.<br>
-            <b>Joki Kontak</b> = layanan push kontak berdurasi (1 hari, 2 hari, dst).
-          </p>
-        </div>
+        
 `;
       bindDetailActions(item, shareUrl);
     }
@@ -275,5 +269,6 @@
 <script src="nd-db.js"></script>
 <script src="nd-maintenance.js"></script>
 <script src="nd-light.js"></script>
+<script src="header-bar.js"></script>
 </body>
 </html>

@@ -662,3 +662,96 @@ html body .guest-card h3 { color: #111 !important; font-weight: 800 !important; 
 html body .guest-card p { color: #333 !important; }
 html body .guest-card .guest-icon { width: 64px; height: 64px; border-radius: 50%; background: #FFD600 !important; border: 2.5px solid #111; box-shadow: 3px 3px 0 #111; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; color: #111 !important; font-size: 26px; }
 html body .login-hint { background: #FFFDF6 !important; color: #111 !important; border: 2px solid #111 !important; border-radius: 14px !important; box-shadow: 3px 3px 0 #111; }
+
+/* ===== v2.0.0 (revisi): panah penunjuk lama di bawah nav dihapus ===== */
+html body .nav-indicator, html body #navIndicator, html body .bottom-nav .nav-indicator { display: none !important; }
+/* ===== v2.0.0 (revisi): kolom pencarian Home dibuat lebih kecil ===== */
+html body form.nd-search { width: min(100%, 440px) !important; max-width: 440px !important; margin: 14px auto !important; }
+
+/* ===== v2.0.0: profil Akun — foto dengan ikon kamera, nama + konfirmasi ===== */
+html body .nd-av-wrap { position: relative; display: inline-block; cursor: pointer; flex: 0 0 auto; }
+html body .nd-av-cam {
+  position: absolute; right: -4px; bottom: -4px; width: 30px; height: 30px; border-radius: 50%;
+  background: #FFD600; border: 2.5px solid #111; box-shadow: 2px 2px 0 #111;
+  display: flex; align-items: center; justify-content: center; font-size: 13px; color: #111;
+}
+html body .nd-name-row { display: flex; gap: 8px; align-items: stretch; }
+html body .nd-name-row input { flex: 1 1 auto; min-width: 0; }
+html body .nd-name-ok {
+  flex: 0 0 auto; padding: 0 12px; background: #FFD600; color: #111; border: 2.5px solid #111;
+  border-radius: 12px; box-shadow: 3px 3px 0 #111; font-weight: 900; cursor: pointer; font-family: inherit; font-size: 12px;
+}
+html body .nd-hint { font-size: 11px; color: #555; line-height: 1.45; margin: 8px 0 0; }
+
+/* ===== v2.0.0: struk TRX (gagal / dibatalkan / telat bayar) ===== */
+html body .nd-struk { margin: 12px 0; }
+html body .nd-struk-paper {
+  background: #FFFDF6; border: 2.5px solid #111; border-radius: 4px; box-shadow: 5px 5px 0 #111;
+  padding: 18px 16px; font-family: "Courier New", monospace; color: #111; max-width: 420px; margin: 0 auto;
+}
+html body .nd-struk-head { text-align: center; font-size: 17px; font-weight: 900; letter-spacing: 1px; }
+html body .nd-struk-sub { text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 2px; margin-top: 2px; }
+html body .nd-struk-dash { border-top: 2px dashed #111; margin: 10px 0; }
+html body .nd-struk-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; margin: 4px 0; }
+html body .nd-struk-row span { color: #555; }
+html body .nd-struk-row b { text-align: right; word-break: break-all; }
+html body .nd-struk-status {
+  display: inline-block; margin: 2px auto 8px; padding: 6px 12px; border: 2.5px solid #111; border-radius: 8px;
+  font-weight: 900; font-size: 13px; text-align: center; width: 100%; box-sizing: border-box; background: #FFD600;
+}
+html body .nd-struk-status.nd-st-dibatalkan { background: #ECECEC; }
+html body .nd-struk-note { font-size: 12px; line-height: 1.5; margin: 6px 0 0; text-align: center; }
+html body .nd-struk-foot { text-align: center; font-size: 11px; color: #555; }
+html body .nd-struk-actions { display: flex; gap: 10px; margin: 12px auto 0; max-width: 420px; }
+html body .nd-struk-actions a { flex: 1; text-align: center; text-decoration: none; }
+
+/* ===== v2.0.0: testimoni tampil sebagai struk ===== */
+html body .ch-card.ch-struk {
+  background: #FFFDF6 !important; border: 2.5px solid #111 !important; border-radius: 4px !important;
+  box-shadow: 4px 4px 0 #111 !important; font-family: "Courier New", monospace !important; color: #111 !important;
+  padding: 14px 14px !important; max-width: 420px; margin: 12px auto !important;
+}
+html body .ch-struk-head { text-align: center; font-size: 15px; font-weight: 900; letter-spacing: 1px; }
+html body .ch-struk-sub { text-align: center; font-size: 10px; font-weight: 800; letter-spacing: 2px; color: #555; }
+html body .ch-struk-dash { border-top: 2px dashed #111; margin: 8px 0; }
+html body .ch-struk-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; margin: 3px 0; }
+html body .ch-struk-row span { color: #555; }
+html body .ch-struk-row b { text-align: right; word-break: break-all; font-weight: 800; }
+html body .ch-struk-status { text-align: center; font-weight: 900; font-size: 13px; padding: 6px; border: 2.5px solid #111; border-radius: 8px; background: #FFD600; }
+html body .ch-struk-status.batal { background: #ECECEC; }
+html body .ch-struk-status.gagal { background: #FFCDD2; }
+html body .ch-struk-status.ok { background: #C8F7C5; }
+
+/* ===== v2.0.0: tombol upload foto / video yang rapi ===== */
+html body .nd-file-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; overflow: hidden;
+  width: 100%; box-sizing: border-box; margin: 6px 0 10px; padding: 12px 14px; cursor: pointer;
+  background: #FFD600; color: #111; border: 2.5px solid #111; border-radius: 12px; box-shadow: 3px 3px 0 #111;
+  font-weight: 900; font-size: 13px; font-family: inherit;
+}
+html body .nd-file-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body .nd-file-btn input.nd-file-raw { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; font-size: 0; }
+
+/* ===== v2.0.0: menu bawah — tombol aktif tidak lagi membesar / bergeser ===== */
+html body .bottom-nav.nd-nav .nav-item,
+html body .bottom-nav.nd-nav .nav-item.active { transform: none !important; background: transparent !important; box-shadow: none !important; }
+html body .bottom-nav.nd-nav .nav-item::before,
+html body .bottom-nav.nd-nav .nav-item::after,
+html body .bottom-nav.nd-nav .nav-icon-wrap::before,
+html body .bottom-nav.nd-nav .nav-icon-wrap::after { content: none !important; display: none !important; }
+html body .bottom-nav.nd-nav .nav-item.active .nav-icon-wrap { width: 40px !important; height: 40px !important; transform: none !important; margin: 0 auto !important; }
+
+/* ===== v2.0.0: beranda — pencarian + maskot di kanan, chip kategori, produk ===== */
+html body .nd-search-row { display: flex; align-items: center; gap: 10px; max-width: 920px; margin: 14px auto 0; padding: 0 16px; box-sizing: border-box; }
+html body .nd-search-row .nd-search { flex: 1 1 auto; width: auto !important; max-width: none !important; margin: 0 !important; min-width: 0; }
+html body .nd-search-mascot { width: 64px; height: 64px; object-fit: contain; flex: 0 0 auto; }
+html body .nd-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; max-width: 920px; margin: 12px auto 0; padding: 4px 16px 6px; box-sizing: border-box; }
+html body .nd-chips::-webkit-scrollbar { display: none; }
+html body .nd-chip {
+  flex: 0 0 auto; background: #FFFDF6; color: #111; border: 2.5px solid #111; border-radius: 999px;
+  box-shadow: 3px 3px 0 #111; padding: 8px 14px; font: 800 12px "Courier New", monospace; cursor: pointer; white-space: nowrap;
+}
+html body .nd-chip.is-on { background: #FFD600; }
+html body .hp-empty { grid-column: 1 / -1; text-align: center; font-weight: 800; font-size: 13px; color: #555; padding: 18px 8px; }
+/* gambar tidak bisa di-drag / disalin / di-download */
+html body img, html body video { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }

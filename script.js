@@ -4,12 +4,10 @@ function formatRupiah(n) {
   return "Rp " + Number(n).toLocaleString("id-ID");
 }
 
-/** Kode order: ND-{TAHUN}-{xxxx} — tahun otomatis (2026 → 2027 dst) */
-function generateOrderCode() {
-  var year = new Date().getFullYear();
-  var rand = Math.floor(1000 + Math.random() * 9000);
-  var timePart = String(Date.now()).slice(-3);
-  return "ND-" + year + "-" + rand + timePart;
+/** Kode order: PREFIX-KODEACAK (tanpa tahun). NJ = joki, ND = produk/rental/reaction/jasweb, NSB = sewabot, NPKO = push kontak otomatis */
+function generateOrderCode(prefix) {
+  var rand = (Math.random().toString(36) + "000000").slice(2, 8).toUpperCase();
+  return (prefix || "ND") + "-" + rand;
 }
 window.generateOrderCode = generateOrderCode;
 
@@ -134,6 +132,8 @@ function openOrder(hari) {
 
 function toggleAddon(el, price) {
   el.classList.toggle("selected");
+  // v2.0.29: catat tambahan yang dipilih supaya ikut tersimpan di order
+  window.jokiAddons = Array.from(document.querySelectorAll(".addon.selected")).map(function (x) { return x.getAttribute("data-label") || (x.querySelector("span") || {}).textContent || ""; });
   if (el.classList.contains("selected")) {
     addonTotal += price;
     el.querySelector(".btn-pilih").textContent = "Dipilih";
@@ -231,7 +231,7 @@ async function buatPesanan() {
   }
 
   const total = document.getElementById("totalHarga")?.textContent || "Rp 5.000";
-  const kode = (typeof generateOrderCode === "function" ? generateOrderCode() : ("ND-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000) + String(Date.now()).slice(-3)));
+  const kode = (typeof generateOrderCode === "function" ? generateOrderCode("NJ") : ("NJ-" + (Math.random().toString(36) + "000000").slice(2, 8).toUpperCase()));
 
   let order = {
     kode,
@@ -245,8 +245,14 @@ async function buatPesanan() {
   };
 
   order.createdAt = Date.now();
+  order.kind = "joki"; // v2.0.0: order dari halaman Joki → tampil di Antrian + Riwayat
   order.finalAmount = Number(String(total).replace(/[^\d]/g, "")) || 0;
   if (window.jokiDurasi) order.durasi = window.jokiDurasi;
+  if (window.jokiAddons && window.jokiAddons.length) {
+    order.tambahan = window.jokiAddons.slice();
+    order.formatWeb = window.jokiAddons.indexOf("Format tampil di website") >= 0;
+    order.prioritas = window.jokiAddons.indexOf("Prioritas antrian") >= 0;
+  }
 
   if (window.VoxyyOrders && typeof window.VoxyyOrders.addOrder === "function") {
     await window.VoxyyOrders.addOrder(order);
@@ -256,6 +262,7 @@ async function buatPesanan() {
     localStorage.setItem("voxyy_orders", JSON.stringify(orders));
   }
   if (kode) localStorage.setItem("voxyy_saved_kode", kode);
+  if (window.NDPush) NDPush.notify("founder", "Order joki baru", kode + " · " + (order.paket || "Joki"), "founder-format.html");
 
   const namaEl = document.getElementById("nama");
   const waEl = document.getElementById("wa");

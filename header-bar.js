@@ -62,7 +62,7 @@
       drawer.innerHTML =
         '<div class="side-brand">' +
           '<div class="side-brand-row"><img src="nd-logo-gold.jpg" class="side-brand-logo" alt="ND">' +
-          '<div style="flex:1;min-width:0"><div class="side-brand-name">NAILONG DIGITAL <span class="side-dot"></span></div><div class="side-brand-ver">v2.0.28</div></div>' +
+          '<div style="flex:1;min-width:0"><div class="side-brand-name">NAILONG DIGITAL <span class="side-dot"></span></div><div class="side-brand-ver">v2.0.0</div></div>' +
           '<button type="button" class="side-close" id="sideClose">&times;</button></div>' +
           '<div class="side-brand-sub">Sewabot, Joki, Produk Digital &amp; Jasweb</div>' +
           '<p class="side-brand-desc">Pusat layanan digital. Order online, bayar QRIS atau saldo, pantau status realtime.</p>' +
@@ -91,9 +91,7 @@
         '<a href="buka-toko.html"><i class="fa-solid fa-store"></i><span>Buka / Kelola Toko</span></a>' +
         '<a href="keranjang.html"><i class="fa-solid fa-cart-shopping"></i><span>Keranjang</span></a>' +
         '<div class="side-section">PRODUK & JASA</div>' +
-        '<a href="digital.html"><i class="fa-solid fa-box"></i><span>Produk Digital</span></a>' +
         '<a href="riwayat.html"><i class="fa-solid fa-clock-rotate-left"></i><span>Riwayat</span></a>' +
-        '<a href="akun-jual.html"><i class="fa-solid fa-gamepad"></i><span>Akun Game</span></a>' +
         '<a href="pesan.html?type=jaspost"><i class="fa-solid fa-pen"></i><span>Jasa Post</span></a>' +
 
         '<div class="side-section">PARTNER</div>' +'<a href="daftar-partner.html"><i class="fa-solid fa-handshake"></i><span>Daftar Partner</span></a>' +'<a href="blacklist.html"><i class="fa-solid fa-ban"></i><span>Blacklist</span></a>' +'<a href="buyer-manen.html"><i class="fa-solid fa-book"></i><span>Buyer Manen</span></a>' +'<a href="ajukan-fitur.html"><i class="fa-solid fa-lightbulb"></i><span>Ajukan Fitur</span></a>' +'<div class="side-section">BANTUAN</div>' +

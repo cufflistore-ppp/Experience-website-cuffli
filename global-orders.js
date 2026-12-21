@@ -4,7 +4,7 @@
  */
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyDiAAbFjwGp-1YpW9IE_6Hc68pilFsoBrU",
-  authDomain: "nailongjoki.firebaseapp.com",
+  authDomain: (function () { var h = location.hostname || ""; return (h && h !== "localhost" && !/^\d+\.\d+\.\d+\.\d+$/.test(h)) ? h : "nailongjoki.firebaseapp.com"; })(),
   databaseURL: "https://nailongjoki-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "nailongjoki",
   storageBucket: "nailongjoki.firebasestorage.app",
