@@ -26,7 +26,7 @@
     <div id="panel" style="display:none">
 
     <div class="f-card">
-      <p class="f-hint">ACC = pesanan sudah dibayar/dicek. Hadiah Perak dan coin langsung masuk ke akun pembeli.</p>
+      <p class="f-hint">ACC = pesanan sudah dibayar/dicek. Coin langsung masuk ke akun pembeli.</p>
       <div id="listAcc">Memuat...</div>
     </div>
     </div>
@@ -47,9 +47,6 @@ async function activateOrder(o){
   var kind=String(o.kind||'');
   var now=Date.now();
   var db=firebase.database();
-  if(o.reward&&Number(o.reward)>0){
-    await db.ref('nd_users/'+o.uid+'/perak').transaction(function(v){return (Number(v)||0)+Number(o.reward);});
-  }
   if(kind==='coins'&&Number(o.coins)>0){
     await db.ref('nd_users/'+o.uid+'/coins').transaction(function(v){return (Number(v)||0)+Number(o.coins);});
     return;

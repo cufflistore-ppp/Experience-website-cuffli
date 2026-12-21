@@ -102,6 +102,39 @@
   }
 
   /** Panggil saat order dibuat / sukses */
+  // v2.0.0: email disensor (ro***@gmail.com)
+  function maskEmail(e) {
+    e = String(e || '');
+    if (!e) return '-';
+    var parts = e.split('@');
+    if (parts.length < 2) return maskName(e);
+    var u = parts[0];
+    return (u.length <= 2 ? u.charAt(0) + '*' : u.substring(0, 2) + '***') + '@' + parts[1];
+  }
+
+  // v2.0.0: transaksi gagal / dibatalkan / telat bayar juga tampil sebagai struk di testimoni
+  function postOrderResult(order, user, status) {
+    if (!order) return;
+    var feed = loadFeed();
+    var id = 'trx_' + (order.kode || Date.now()) + '_' + String(status);
+    if (feed.some(function (p) { return p.id === id; })) return;
+    feed.unshift({
+      id: id,
+      type: 'trx_gagal',
+      status: status,
+      uid: user ? uidFromUser(user) : null,
+      name: (user && (user.displayName || user.email)) || order.nama || 'Customer',
+      email: (user && user.email) || '',
+      photo: '',
+      product: order.paket || 'Order',
+      amount: order.total || '',
+      orderTag: order.kode || '',
+      text: '',
+      at: Date.now()
+    });
+    saveFeed(feed);
+  }
+
   function postOrderTestimoni(order, user) {
     if (!order) return;
     var name = (user && (user.displayName || user.email)) || order.nama || order.storeName || 'Customer';
@@ -126,6 +159,8 @@
       amount: total,
       tfPhoto: tfPhoto,
       trxCount: trxCount,
+      email: (user && user.email) || order.email || '',
+      status: 'BERHASIL',
       text: (storeName ? storeName + ' · ' : '') + 'Order berhasil · ' + paket + (total ? ' · ' + total : ''),
       orderTag: order.kode || order.id || '',
       at: Date.now()
@@ -241,6 +276,31 @@
       return;
     }
     container.innerHTML = feed.map(function (p) {
+      // v2.0.0: transaksi tampil sebagai struk (tanpa foto profil, nama & email disensor)
+      if (p.type === 'order' || p.type === 'partner_trx' || p.type === 'trx_gagal') {
+        var stTxt = p.status || (p.type === 'trx_gagal' ? 'GAGAL' : 'BERHASIL');
+        var stCls = stTxt === 'BERHASIL' ? 'ok' : (stTxt.indexOf('DIBATAL') === 0 ? 'batal' : 'gagal');
+        var tm = '';
+        try { tm = new Date(p.at).toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) {}
+        var row = function (k, v) { return '<div class="ch-struk-row"><span>' + k + '</span><b>' + escapeHtml(String(v || '-')) + '</b></div>'; };
+        return (
+          '<div class="ch-card ch-struk">' +
+            '<div class="ch-struk-head">STRUK TESTIMONI</div>' +
+            '<div class="ch-struk-sub">NAILONG DIGITAL</div>' +
+            '<div class="ch-struk-dash"></div>' +
+            row('Nama', maskName(p.name)) +
+            row('Email', maskEmail(p.email)) +
+            (p.storeName ? row('Toko', p.storeName) : '') +
+            row('TRX', p.orderTag) +
+            row('Paket', p.product) +
+            row('Total', p.amount) +
+            row('Waktu', tm) +
+            (p.tfVideo ? '<video class="ch-tf" src="' + String(p.tfVideo).replace(/"/g,'') + '" controls playsinline preload="metadata"></video>' : '') +
+            '<div class="ch-struk-dash"></div>' +
+            '<div class="ch-struk-status ' + stCls + '">' + escapeHtml(stTxt) + '</div>' +
+          '</div>'
+        );
+      }
       var isAdm = p.role === 'admin';
       var initial = (p.name || 'U').charAt(0).toUpperCase();
       var avHtml = p.photo
@@ -269,6 +329,7 @@
             (p.product ? '<div><b>Produk:</b> ' + escapeHtml(String(p.product)) + '</div>' : '') +
             (p.amount ? '<div><b>Nominal:</b> ' + escapeHtml(String(p.amount)) + '</div>' : '') +
             (p.tfPhoto ? '<img class="ch-tf" src="' + String(p.tfPhoto).replace(/"/g,'') + '" alt="Bukti TF" loading="lazy">' : '') +
+            (p.tfVideo ? '<video class="ch-tf" src="' + String(p.tfVideo).replace(/"/g,'') + '" controls playsinline preload="metadata"></video>' : '') +
           '</div>') : '') + tag +
         '</div>'
       );
@@ -321,6 +382,7 @@
   window.NailongChannel = {
     joinOnRegister: joinOnRegister,
     postOrderTestimoni: postOrderTestimoni,
+    postOrderResult: postOrderResult,
     postMessage: postMessage,
     canChat: canChat,
     isVerified: isVerified,

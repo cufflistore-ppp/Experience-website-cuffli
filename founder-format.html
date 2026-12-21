@@ -69,7 +69,7 @@ function fjRender(all){
   el.querySelectorAll('[data-fj-st]').forEach(function(b){
     b.onclick=async function(){
       var k=b.getAttribute('data-fj-k'), st=b.getAttribute('data-fj-st');
-      try{ var up={status:st}; up['status'+st+'At']=Date.now(); await NDF.update('orders/'+k, up); }
+      try{ var up={status:st}; up['status'+st+'At']=Date.now(); await NDF.update('orders/'+k, up); if(window.NDPush) NDPush.notifyOrder(k, st); }
       catch(e){ alert('Gagal ubah status: '+(e.message||e)); }
     };
   });
