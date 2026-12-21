@@ -1,126 +1,58 @@
-const HOME_CATALOG_VER = "4";
+/**
+ * Preview link produk (Open Graph) — dipanggil lewat rewrite /produk/:id di vercel.json.
+ * Domain diambil dari request, jadi link tetap benar walaupun domain web diganti.
+ * Data produk dibaca dari nd_produk (RTDB, read publik).
+ */
+const DB_URL = process.env.FIREBASE_DATABASE_URL || 'https://nailongjoki-default-rtdb.asia-southeast1.firebasedatabase.app';
 
-const produk = [
-  {
-    id: 1,
-    judul: "Jasa Bikin Website 1 html",
-    harga: 5000,
-    status: "TERSEDIA",
-    img: "logo.png",
-    deskripsi: "Bayar QRIS dulu. Setelah transfer, konfirmasi ke admin WhatsApp.",
-    fitur: ["Harga Rp 5.000", "Bayar langsung QRIS", "Konfirmasi via WhatsApp"]
-  },
-  {
-    id: 2,
-    judul: "Jasa Bikin Website 1 html + 1 js",
-    harga: 10000,
-    status: "TERSEDIA",
-    img: "logo.png",
-    deskripsi: "Bayar QRIS dulu. Setelah transfer, konfirmasi ke admin WhatsApp.",
-    fitur: ["Harga Rp 10.000", "Bayar langsung QRIS", "Konfirmasi via WhatsApp"]
-  },
-  {
-    id: 3,
-    judul: "Jasa Bikin Website 1 html + 1 js + 1 css",
-    harga: 15000,
-    status: "TERSEDIA",
-    img: "logo.png",
-    deskripsi: "Bayar QRIS dulu. Setelah transfer, konfirmasi ke admin WhatsApp.",
-    fitur: ["Harga Rp 15.000", "Bayar langsung QRIS", "Konfirmasi via WhatsApp"]
-},
-  {
-    id: 4,
-    judul: "Jasa Bikin Website 2 html + 2 js + 1 css",
-    harga: 25000,
-    status: "TERSEDIA",
-    img: "logo.png",
-    deskripsi: "Bayar QRIS dulu. Setelah transfer, konfirmasi ke admin WhatsApp.",
-    fitur: ["Harga Rp 35.000", "Bayar langsung QRIS", "Konfirmasi via WhatsApp"]
-  },
-  {
-    id: 5,
-    judul: "Jasa Bikin Website Jb",
-    harga: 80000,
-    status: "TERSEDIA",
-    img: "logo.png",
-    deskripsi: "Bayar QRIS dulu. Setelah transfer, konfirmasi ke admin WhatsApp.",
-    fitur: ["Harga Rp 35.000", "Bayar langsung QRIS", "Konfirmasi via WhatsApp"]
-  },
-  {
-    id: 6,
-    judul: "Jasa Bikin Website Seperti Nailong",
-    harga: 70000,
-    status: "TERSEDIA",
-    img: "logo.png",
-    deskripsi: "Bayar QRIS dulu. Setelah transfer, konfirmasi ke admin WhatsApp.",
-    fitur: ["Harga Rp 70.000", "Bayar langsung QRIS", "Konfirmasi via WhatsApp"]
-  }
-];
-
-function formatRpProduk(n) {
-  return "Rp " + Number(n).toLocaleString("id-ID");
-}
-
-function renderProduk() {
-  const grid = document.getElementById("produkGrid");
-  if (!grid) return;
-
-  try {
-    if (localStorage.getItem("voxyy_produk_ver") !== HOME_CATALOG_VER) {
-      localStorage.removeItem("voxyy_produk");
-      localStorage.setItem("voxyy_produk_ver", HOME_CATALOG_VER);
-    }
-    const saved = localStorage.getItem("voxyy_produk");
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length) {
-        produk.length = 0;
-        parsed.forEach(p => produk.push(p));
-      }
-    }
-  } catch (e) {}
-
-  grid.innerHTML = produk.map(p => {
-    const href = "pembayaran.html?paket=" + encodeURIComponent(p.judul) + "&total=" + encodeURIComponent(String(p.harga));
-    const link = (p.link || p.url || "").trim();
-    // Jika ada link website → tampilkan iframe asli, bukan foto biasa
-    let mediaHtml;
-    if (link && /^https?:\/\//i.test(link)) {
-      mediaHtml = `
-        <div class="produk-web-preview">
-          <iframe src="${link.replace(/"/g, "&quot;")}" title="${(p.judul || "").replace(/"/g, "&quot;")}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
-          <a href="${link.replace(/"/g, "&quot;")}" target="_blank" rel="noopener" class="produk-web-open" title="Buka website"><i class="fa-solid fa-up-right-from-square"></i></a>
-        </div>`;
-    } else {
-      mediaHtml = `<img src="${p.img || "logo.png"}" alt="${(p.judul || "").replace(/"/g, "&quot;")}" onerror="this.src='logo.png'">`;
-    }
-    return `
-    <div class="produk-card produk-card-glass">
-      ${mediaHtml}
-      <div class="produk-info">
-        <small style="color:#FF6F00;font-size:10px;">${p.status || "TERSEDIA"}</small>
-        <h4>${p.judul}</h4>
-        <div class="harga">${formatRpProduk(p.harga)}</div>
-        <a href="${href}" class="btn">Bayar Sekarang</a>
-      </div>
-    </div>`;
-  }).join("");
-}
-
-function tambahProduk(data) {
-  const id = produk.length ? Math.max(...produk.map(p => p.id)) + 1 : 1;
-  produk.push({
-    id,
-    judul: data.judul || "Produk Baru",
-    harga: data.harga || 10000,
-    status: data.status || "TERSEDIA",
-    img: data.img || "logo.png",
-    link: data.link || data.url || "",
-    deskripsi: data.deskripsi || "",
-    fitur: data.fitur || ["Bayar langsung QRIS"]
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
   });
-  localStorage.setItem("voxyy_produk", JSON.stringify(produk));
-  renderProduk();
 }
 
-document.addEventListener("DOMContentLoaded", renderProduk);
+module.exports = async function handler(req, res) {
+  const id = String((req.query && req.query.id) || '').trim();
+  const host = req.headers['x-forwarded-host'] || req.headers.host || 'localhost';
+  const proto = req.headers['x-forwarded-proto'] || 'https';
+  const base = proto + '://' + host;
+  const target = base + '/detail-produk.html?id=' + encodeURIComponent(id);
+
+  let item = null;
+  if (/^[\w-]{1,80}$/.test(id)) {
+    try {
+      const r = await fetch(DB_URL + '/nd_produk/' + encodeURIComponent(id) + '.json');
+      if (r.ok) item = await r.json();
+    } catch (e) { item = null; }
+  }
+
+  const judul = (item && item.judul) || 'Produk Nailong Digital';
+  const harga = item && item.harga ? 'Rp ' + Number(String(item.harga).replace(/[^\d]/g, '') || 0).toLocaleString('id-ID') : '';
+  const desc = [harga, (item && item.deskripsi) || 'Order online, bayar QRIS atau saldo.'].filter(Boolean).join(' · ').slice(0, 200);
+  let img = (item && item.img) || '';
+  if (!/^https?:\/\//i.test(img)) img = base + '/og-nailong-2026.jpg';
+
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=300');
+  res.status(200).send(`<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(judul)} · Nailong Digital</title>
+<meta name="description" content="${esc(desc)}">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Nailong Digital">
+<meta property="og:title" content="${esc(judul)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(target)}">
+<meta property="og:image" content="${esc(img)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(judul)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${esc(img)}">
+<meta http-equiv="refresh" content="0;url=${esc(target)}">
+</head><body><a href="${esc(target)}">Buka produk</a>
+<script>location.replace(${JSON.stringify(target)});</script>
+</body></html>`);
+};

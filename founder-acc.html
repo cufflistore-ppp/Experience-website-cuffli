@@ -55,7 +55,8 @@ async function activateOrder(o){
     var k=kind==='botsub_wa'?'wa':'tg';
     var cur=(await db.ref('nd_users/'+o.uid+'/botSub/'+k).once('value')).val()||{};
     var base=Math.max(now,Number(cur.until)||0);
-    await db.ref('nd_users/'+o.uid+'/botSub/'+k).set({until:base+30*86400000,paidAt:now,orderKode:o.kode||''});
+    var days=Number(o.hari)>0?Number(o.hari):30;
+    await db.ref('nd_users/'+o.uid+'/botSub/'+k).set({until:base+days*86400000,paidAt:now,orderKode:o.kode||''});
   }else if(kind==='role_partner'){
     await NDRoles.setRole(o.uid, 'partner', {storeEnabled:true,groupJoined:true,roleOrderKode:o.kode||''});
   }

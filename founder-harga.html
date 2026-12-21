@@ -26,11 +26,10 @@
     <div id="panel" style="display:none">
 
     <div class="f-card">
-      <h3><i class="fa-brands fa-whatsapp"></i> Harga Sewabot (per 30 hari)</h3>
-      <label class="f-lbl">Paket Sewabot WA (Rp)</label>
-      <input id="hbWa" type="number" inputmode="numeric" min="0">
-      <label class="f-lbl">Paket Sewabot Telegram (Rp)</label>
-      <input id="hbTg" type="number" inputmode="numeric" min="0">
+      <h3><i class="fa-brands fa-whatsapp"></i> Harga Sewabot WA (bulanan)</h3>
+      <div id="pkWa"></div>
+      <h3 style="margin-top:14px"><i class="fa-brands fa-telegram"></i> Harga Sewabot Telegram (per durasi)</h3>
+      <div id="pkTg"></div>
       <button type="button" id="hbSave" class="f-btn yellow">Simpan harga Sewabot</button>
       <p id="hbMsg" class="f-msg"></p>
     </div>
@@ -52,12 +51,21 @@
   <script src="nav.js"></script>
   <script src="founder-menu.js"></script>
   <script src="founder-shell.js"></script>
+  <script src="paket-bot.js"></script>
   <script>
 
+var PK_DB=null;
+function drawPaket(kind, elId){
+  var el=document.getElementById(elId);
+  el.innerHTML=NDPAKET.list(kind,PK_DB).map(function(p){
+    return '<div class="f-lbl" style="margin-top:8px">'+NDF.esc(p.label)+' ('+p.hari+' hari)</div>'+
+      '<input type="number" inputmode="numeric" min="0" data-kind="'+kind+'" data-id="'+p.id+'" value="'+p.harga+'">';
+  }).join('');
+}
 NDF.gate(async function () {
-  var pb=(await NDF.get('nd_settings/paket_bot'))||{};
-  document.getElementById('hbWa').value=(pb.wa&&pb.wa.harga)||'';
-  document.getElementById('hbTg').value=(pb.tg&&pb.tg.harga)||'';
+  PK_DB=(await NDF.get('nd_settings/paket_bot'))||{};
+  drawPaket('wa','pkWa');
+  drawPaket('tg','pkTg');
   var rp=(await NDF.get('nd_settings/reaction_paket'))||{};
   document.getElementById('rxPerCoin').value=rp.perCoin!=null?rp.perCoin:60;
 });
@@ -65,8 +73,11 @@ document.getElementById('hbSave').onclick=async function(){
   var msg=document.getElementById('hbMsg');
   try{
     var cur=(await NDF.get('nd_settings/paket_bot'))||{};
-    cur.wa=Object.assign({},cur.wa||{},{harga:Number(document.getElementById('hbWa').value)||0});
-    cur.tg=Object.assign({},cur.tg||{},{harga:Number(document.getElementById('hbTg').value)||0});
+    ['wa','tg'].forEach(function(kind){ cur[kind]=cur[kind]||{}; cur[kind].paket=cur[kind].paket||{}; });
+    document.querySelectorAll('#panel input[data-kind]').forEach(function(inp){
+      var k=inp.getAttribute('data-kind'), id=inp.getAttribute('data-id');
+      cur[k].paket[id]={harga:Math.max(0,Number(inp.value)||0)};
+    });
     await NDF.set('nd_settings/paket_bot',cur);
     msg.textContent='Harga Sewabot tersimpan.';
   }catch(e){ msg.textContent='Gagal: '+(e.message||e); }
