@@ -46,11 +46,14 @@
   </header>
   <div class="p"><div class="c">
     <h2><i class="fa-solid fa-camera"></i> Kirim Testimoni TRX (WA)</h2>
-    <p style="font-size:12px;font-weight:700;color:#555;margin:0 0 8px">Khusus Partner / Paid Promote. Isi nominal, produk, dan foto bukti TF — masuk ke Channel Testimoni.</p>
+    <p style="font-size:12px;font-weight:700;color:#555;margin:0 0 8px">Khusus Partner. Isi nominal, produk, dan foto bukti TF — masuk ke Channel Testimoni.</p>
     <label>Nama toko</label><input id="storeName">
     <label>Produk yang dibeli</label><input id="product" required>
     <label>Nominal (Rp)</label><input id="amount" type="number" required placeholder="50000">
-    <label>URL foto bukti TF</label><input id="tfPhoto" required placeholder="https://...">
+    <label>Bukti TF (foto atau video)</label>
+    <input id="mediaFile" type="file" accept="image/*,video/*">
+    <p style="font-size:11px;color:#555;margin:0 0 6px">Foto akan dikecilkan otomatis. Video maks 3 MB.</p>
+    <label>Atau tempel URL foto (opsional)</label><input id="tfPhoto" placeholder="https://...">
     <label>Catatan (opsional)</label><textarea id="note" rows="2"></textarea>
     <button type="button" id="send">Kirim ke Testimoni</button>
     <p id="msg" style="font-weight:800;margin-top:10px;color:#111"></p>
@@ -66,6 +69,33 @@
   <script src="nav.js"></script>
   <script src="header-bar.js"></script>
   <script>
+  function readMedia(f) {
+    return new Promise(function (resolve, reject) {
+      if (!f) return resolve({});
+      if (/^video\//.test(f.type)) {
+        if (f.size > 3 * 1024 * 1024) return reject(new Error('Video terlalu besar (maks 3 MB). Kompres dulu.'));
+        var r = new FileReader();
+        r.onload = function () { resolve({ video: r.result }); };
+        r.onerror = function () { reject(new Error('Video gagal dibaca')); };
+        return r.readAsDataURL(f);
+      }
+      if (!/^image\//.test(f.type)) return reject(new Error('File harus foto atau video'));
+      var rd = new FileReader();
+      rd.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var max = 1024, k = Math.min(1, max / Math.max(img.width, img.height));
+          var c = document.createElement('canvas');
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          resolve({ image: c.toDataURL('image/jpeg', 0.85) });
+        };
+        img.onerror = function () { reject(new Error('Foto tidak bisa dibaca')); };
+        img.src = rd.result;
+      };
+      rd.readAsDataURL(f);
+    });
+  }
   document.getElementById('send').onclick = async function () {
     var msg = document.getElementById('msg');
     msg.textContent = 'Mengirim...';
@@ -74,10 +104,12 @@
       if (!user) { msg.textContent = 'Login dulu'; return; }
       var prof = await NDRoles.ensureUserProfile(user);
       if (prof.role !== 'partner' && prof.role !== 'paid_promote' && prof.role !== 'founder') {
-        msg.textContent = 'Hanya Partner / Paid Promote'; return;
+        msg.textContent = 'Hanya Partner'; return;
       }
       var amount = Number(document.getElementById('amount').value) || 0;
       var amountStr = 'Rp ' + amount.toLocaleString('id-ID');
+      // v2.0.0: bukti TF bisa foto (dikecilkan) atau video (maks 3 MB), disimpan langsung di testimoni
+      var media = await readMedia(document.getElementById('mediaFile').files[0]);
       var payload = {
         uid: user.uid,
         name: prof.name || user.displayName || '',
@@ -86,7 +118,8 @@
         role: prof.role,
         product: document.getElementById('product').value,
         amount: amountStr,
-        tfPhoto: document.getElementById('tfPhoto').value,
+        tfPhoto: media.image || document.getElementById('tfPhoto').value || '',
+        tfVideo: media.video || '',
         trxCount: Number(prof.trxCount || 0) + 1,
         note: document.getElementById('note').value,
         source: 'wa_manual'
@@ -99,6 +132,7 @@
           storeName: payload.storeName,
           sellerRole: payload.role,
           tfPhoto: payload.tfPhoto,
+          tfVideo: payload.tfVideo,
           photo: payload.photo,
           trxCount: payload.trxCount,
           uid: user.uid

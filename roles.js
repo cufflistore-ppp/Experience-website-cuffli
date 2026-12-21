@@ -9,7 +9,7 @@
     founder: { label: 'Founder', color: '#111' },
     owner: { label: 'Owner', color: '#111' },
     partner: { label: 'Partner', color: '#FF8C00' },
-    paid_promote: { label: 'Paid Promote', color: '#FFD600' },
+    paid_promote: { label: 'Partner', color: '#FFD600' },
     buyer_sultan: { label: 'Buyer Sultan', color: '#c9a227' },
     pengunjung: { label: 'Pengunjung', color: '#555' }
   };

@@ -153,7 +153,7 @@
 
   <div class="pay-container">
     <div class="pay-card">
-      <h2>Bayar via Wijaya Pay (QRIS)</h2>
+      <h2>Bayar</h2>
       <p style="font-size:13px;color:#aaa;">Order kamu sudah dibuat</p>
       
       <div class="kode" id="kodeOrder">ND-0000</div>
@@ -161,18 +161,17 @@
       <div class="total-bayar" id="totalBayar">Rp 0</div>
       <div class="rincian" id="rincianBayar" style="display:none;"></div>
 
-      <!-- Wijaya Pay Gateway (tanpa foto QRIS statis) -->
-      <div class="qris-box-big" id="qrisContainer" style="background:#ffffff;border:2.5px solid #111;border-radius:14px;box-shadow:5px 5px 0 #111;aspect-ratio:1/1;width:100%;max-width:340px;margin:12px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#111;">
-        <i class="fa-solid fa-qrcode" style="font-size:42px;color:#FFC107;margin-bottom:10px;"></i>
+      <!-- QRIS Midtrans: QR tampil langsung di website -->
+      <div class="qris-box-big" id="qrisContainer" style="background:#ffffff;border:2.5px solid #111;border-radius:14px;box-shadow:5px 5px 0 #111;aspect-ratio:1/1;width:100%;max-width:340px;margin:12px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#111;padding:14px;box-sizing:border-box;">
+        <i class="fa-solid fa-qrcode" id="qrisIcon" style="font-size:42px;color:#FFC107;margin-bottom:10px;"></i>
         <div id="wijayaStatus" style="color:#111;font-size:13px;font-weight:600;text-align:center;line-height:1.5;">
-          Menyiapkan pembayaran Wijaya Pay…
+          Menyiapkan pembayaran…
         </div>
-        <a id="wijayaPayLink" href="#" target="_blank" rel="noopener" style="display:none;margin-top:14px;background:linear-gradient(90deg,#FFC107,#FF8F00);color:#0a0e18;padding:12px 20px;border-radius:12px;font-weight:800;text-decoration:none;font-size:14px;">
-          <i class="fa-solid fa-external-link"></i> Bayar via Wijaya Pay
-        </a>
-        <img id="qrisImg" src="" alt="QRIS Dinamis" style="display:none;max-width:100%;margin-top:12px;border-radius:8px;">
+        <img id="qrisImg" src="" alt="QRIS pembayaran" style="display:none;width:100%;max-width:300px;margin-top:6px;">
+        <div id="qrisTimer" style="display:none;color:#111;font-size:13px;font-weight:800;margin-top:8px;"></div>
+        <button type="button" id="btnBayarSnap" style="display:none;margin-top:12px;background:#FFD600;color:#111;border:2.5px solid #111;border-radius:12px;box-shadow:2px 2px 0 #111;padding:11px 16px;font-weight:900;font-family:'Courier New',monospace;font-size:14px;cursor:pointer;">Pilih Metode Pembayaran</button>
       </div>
-      <p class="qris-label">Wijaya Pay · QRIS</p>
+      <p class="qris-label">Pilih metode bayar · BRI, BNI, BSI, SeaBank, QRIS, GoPay, DANA, ShopeePay</p>
 <button class="btn-konfirmasi" id="btnKonfirmasi" onclick="konfirmasiPembayaran()">
          Saya Sudah Bayar</button>
         <button type="button" class="btn-topup" id="btnCancelOrder" style="width:100%;margin-top:10px;background:#3d1a1a;color:#ff8a80;border:1px solid #ff8a8055;">Batalkan Transaksi
@@ -180,7 +179,7 @@
 
       <div class="status-box" id="statusBox">
         ✅ Konfirmasi terkirim.<br>
-        <b>Pembayaran via WijayaPay</b> — status dipantau otomatis. Hubungi admin bila perlu.<br>
+        <b>Pembayaran</b> — status dipantau otomatis. Hubungi admin bila perlu.<br>
         <a href="https://wa.me/6285124697215?text=Halo%20admin%20Nailong%2C%20saya%20sudah%20TF%20order" target="_blank" rel="noopener"
            style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#25d366;color:#111111;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;">
           <i class="fa-brands fa-whatsapp"></i> Hubungi Admin WhatsApp
@@ -194,6 +193,17 @@
   </div>
 
   
+
+  <div id="ndPayModal" hidden style="position:fixed;inset:0;background:rgba(17,17,17,.45);z-index:9000;display:flex;align-items:flex-end;justify-content:center;">
+    <div style="background:#FFFDF6;border:2.5px solid #111;border-radius:18px 18px 0 0;box-shadow:0 -4px 0 #111;width:100%;max-width:520px;max-height:88vh;overflow:auto;padding:16px;box-sizing:border-box;font-family:'Courier New',monospace;color:#111;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <b id="ndPayTitle" style="font-size:16px;">Pilih Metode Pembayaran</b>
+        <button type="button" id="ndPayClose" aria-label="Tutup" style="border:2.5px solid #111;border-radius:10px;background:#FFFDF6;font-weight:900;width:36px;height:36px;cursor:pointer;box-shadow:2px 2px 0 #111;">✕</button>
+      </div>
+      <div id="ndPayList" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;"></div>
+      <div id="ndPayDetail" hidden style="margin-top:12px;"></div>
+    </div>
+  </div>
 
   <nav class="bottom-nav nav-5">
     <a href="botwa.html" class="nav-item" data-nav="botwa">
@@ -241,7 +251,8 @@
       const paketEarly = (paramsEarly.get("paket") || "").trim();
       if (paketEarly && !paramsEarly.get("kode")) {
         const totalNum = parseInt(String(paramsEarly.get("total") || "0").replace(/[^\d]/g, ""), 10) || 0;
-        const kode = (typeof generateOrderCode === "function" ? generateOrderCode() : ("ND-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000) + String(Date.now()).slice(-3)));
+        const pfxKode = /push/i.test(paketEarly) ? "NPKO" : (/bot/i.test(paketEarly) ? "NSB" : (/joki|kontak/i.test(paketEarly) && !/produk|rental|apk/i.test(paketEarly) ? "NJ" : "ND"));
+        const kode = (typeof generateOrderCode === "function" ? generateOrderCode(pfxKode) : (pfxKode + "-" + (Math.random().toString(36) + "000000").slice(2, 8).toUpperCase()));
         const isWebsite = /website/i.test(paketEarly);
         const cuPay = await (async () => { try { if (!window.firebase || !firebase.auth) return null; const fa = firebase.auth(); if (fa.currentUser) return fa.currentUser; return await new Promise(res => { const un = fa.onAuthStateChanged(u => { un(); res(u || null); }); setTimeout(() => res(fa.currentUser || null), 3000); }); } catch (e) { return null; } })();
         const order = {
@@ -326,7 +337,25 @@
         || Number(String(order.total).replace(/[^\d]/g, ""))
         || 0;
 
-      document.getElementById("totalBayar").textContent = formatRupiah(totalNum);
+      // v2.0.0: biaya admin acak 0–100 (maks 100), tetap sama selama transaksi ini
+      const adminFee = getAdminFee(order.kode);
+      document.getElementById("totalBayar").textContent = formatRupiah(totalNum + adminFee);
+      if (!document.getElementById("ndAdminFeeRow")) {
+        const fr = document.createElement("div");
+        fr.id = "ndAdminFeeRow";
+        fr.style.cssText = "font-size:12px;font-weight:800;color:#111;margin:-4px 0 8px;";
+        document.getElementById("totalBayar").insertAdjacentElement("afterend", fr);
+      }
+      document.getElementById("ndAdminFeeRow").textContent = "Termasuk biaya admin " + formatRupiah(adminFee);
+    }
+
+    function getAdminFee(kode) {
+      try {
+        const k = "nd_fee_" + (kode || "x");
+        let v = localStorage.getItem(k);
+        if (v === null) { v = String(Math.floor(Math.random() * 101)); localStorage.setItem(k, v); }
+        return Math.min(100, Math.max(0, Number(v) || 0));
+      } catch (e) { return 0; }
     }
 
     async function konfirmasiPembayaran() {
@@ -336,7 +365,7 @@
 
       const order = currentOrder || {};
       const fileInput = null;
-      const finalAmt = order.finalAmount || Number(String(order.total).replace(/[^\d]/g, "")) || 0;
+      const finalAmt = (order.finalAmount || Number(String(order.total).replace(/[^\d]/g, "")) || 0) + getAdminFee(order.kode);
 
       // Simpan bukti TF ke panel admin (bukan Telegram)
       try {
@@ -385,6 +414,7 @@
 
       document.getElementById("statusBox").classList.add("show");
       btn.innerHTML = ' Konfirmasi Terkirim';
+      if (window.NDFx) NDFx.success('Pembayaran terkirim', 'Admin akan memverifikasi pembayaranmu.', 2000);
 
       // Setelah konfirmasi → link WA admin (auto-buka hanya untuk produk digital)
       const waText = encodeURIComponent(
@@ -398,10 +428,19 @@
       const isDigital =
         paramsNow.get("digital") === "1" ||
         /apk|badak|bioskop|digital|partner|member|vip|reseller/i.test(String(order.paket || ""));
-      const isJoki = /joki|kontak|jam/i.test(String(order.paket || "")) && !isDigital
+      const isJoki = order.kind === "joki" || (/joki|kontak|jam/i.test(String(order.paket || "")) && !isDigital)
         || paramsNow.get("type") === "joki"
         || /joki/i.test(String(order.type || ""));
 
+      if (!isJoki && document.getElementById("statusBox") && !document.getElementById("btnToRiwayat")) {
+        var rb = document.createElement("a");
+        rb.id = "btnToRiwayat";
+        rb.href = "riwayat.html";
+        rb.className = "btn-pesan";
+        rb.style.cssText = "display:block;text-align:center;margin-top:12px;";
+        rb.innerHTML = '<i class="fa-solid fa-clock-rotate-left"></i> Lihat Riwayat';
+        document.getElementById("statusBox").appendChild(rb);
+      }
       if (isJoki) {
         // Sembunyikan tombol WA di status box untuk joki (opsional tetap ada link riwayat)
         if (waBtn) {
@@ -434,7 +473,7 @@
       b.onclick = function() {
         try {
           var params = new URLSearchParams(location.search);
-          var kode = params.get("kode") || ("ND-" + new Date().getFullYear() + "-X");
+          var kode = params.get("kode") || "ND-X";
           var orders = JSON.parse(localStorage.getItem("voxyy_orders") || "[]");
           var idx = orders.findIndex(function(o){ return o.kode === kode; });
           if (idx >= 0) {
@@ -444,7 +483,7 @@
           }
           localStorage.setItem("voxyy_orders", JSON.stringify(orders));
         } catch(e) {}
-        location.href = "riwayat.html";
+        if (window.ndShowStruk) window.ndShowStruk("DIBATALKAN", "Transaksi dibatalkan oleh kamu."); else location.href = "riwayat.html";
       };
     });
   </script>
@@ -455,54 +494,171 @@
 
   <script src="ui-enhance.js"></script>
 
-  <script src="wijayapay.js"></script>
   <script>
-    // Integrasi Wijaya Pay — tanpa foto QRIS statis
-    document.addEventListener('DOMContentLoaded', async function() {
-      var statusEl = document.getElementById('wijayaStatus');
-      var linkEl = document.getElementById('wijayaPayLink');
-      var imgEl = document.getElementById('qrisImg');
-      try {
-        var params = new URLSearchParams(location.search);
-        var total = parseInt(String(params.get('total') || '0').replace(/[^\d]/g, ''), 10) || 0;
-        var paket = params.get('paket') || 'Order Nailong Digital';
-        if (total <= 0) {
-          if (statusEl) statusEl.textContent = 'Nominal tidak valid.';
-          return;
-        }
-        if (!window.WijayaPay) {
-          if (statusEl) statusEl.innerHTML = 'Gateway Wijaya Pay belum dimuat.<br><small>Pastikan wijayapay.js terpasang.</small>';
-          return;
-        }
-        var result = await WijayaPay.createQris({ nominal: total, desc: paket });
-        var payUrl = result.payment_url || result.qris_url || result.checkout_url || '';
-        var qrisImg = result.qris_image || result.qr_image || result.qr_url || '';
+    // QRIS Midtrans langsung di halaman, tanpa popup dan tanpa pilihan metode bayar.
+    // ===== Popup pembayaran buatan sendiri. Uang tetap masuk ke Midtrans (Core API). =====
+    // c = warna brand (perkiraan). Kalau ada file pay-logos/<k>.png, logo itu tampil di atas nama.
+    var ND_METHODS = [
+      { k: 'bri', l: 'BRI VA', c: '#00529C' }, { k: 'bni', l: 'BNI VA', c: '#F15A22' },
+      { k: 'bsi', l: 'BSI VA', c: '#00A19A' }, { k: 'seabank', l: 'SeaBank VA', c: '#0A7BC2' },
+      { k: 'qris', l: 'QRIS', c: '#C8102E' }, { k: 'gopay', l: 'GoPay', c: '#00AED6' },
+      { k: 'shopeepay', l: 'ShopeePay', c: '#EE4D2D' }, { k: 'dana', l: 'DANA', c: '#108EE9' }
+    ];
+    var ndKode = '';
+    function ndRp(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
+    function ndEl(id) { return document.getElementById(id); }
 
-        if (payUrl && linkEl) {
-          linkEl.href = payUrl;
-          linkEl.style.display = 'inline-flex';
-          linkEl.style.alignItems = 'center';
-          linkEl.style.gap = '8px';
-          if (statusEl) statusEl.textContent = 'Klik tombol di bawah untuk bayar via Wijaya Pay';
-        }
-        if (qrisImg && imgEl) {
-          imgEl.src = qrisImg;
-          imgEl.style.display = 'block';
-          if (statusEl) statusEl.textContent = 'Scan QRIS Wijaya Pay di bawah';
-        }
-        if (!payUrl && !qrisImg) {
-          if (statusEl) {
-            statusEl.innerHTML = 'Order siap · Ref <b style="color:#FFC107">' + (result.ref_id || '-') + '</b><br>' +
-              '<small style="color:#555555">Isi <b>merchantCode</b> & <b>apiKey</b> di <code>wijayapay.js</code> atau set <code>proxyUrl</code> agar QRIS dinamis muncul otomatis.</small>';
+    function ndPayOpen() {
+      ndEl('ndPayModal').hidden = false;
+      ndShowList();
+    }
+    function ndPayClose() { ndEl('ndPayModal').hidden = true; }
+    function ndShowList() {
+      ndEl('ndPayTitle').textContent = 'Pilih Metode Pembayaran';
+      ndEl('ndPayDetail').hidden = true;
+      ndEl('ndPayDetail').innerHTML = '';
+      var list = ndEl('ndPayList');
+      list.hidden = false;
+      list.innerHTML = '';
+      ND_METHODS.forEach(function (m) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'nd-keep-dark';
+        b.style.cssText = 'display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:78px;padding:10px 8px;border:2.5px solid #111;border-radius:12px;background:#FFFDF6;color:#111;font:900 13px "Courier New",monospace;box-shadow:3px 3px 0 #111;cursor:pointer;';
+        var t = document.createElement('span');
+        t.textContent = m.l;
+        var img = document.createElement('img');
+        img.src = 'pay-logos/' + m.k + '.png';
+        img.alt = m.l;
+        img.style.cssText = 'max-height:44px;max-width:88%;object-fit:contain;display:none;';
+        // Ada logo: tampilkan logo saja. Tidak ada: tampilkan nama.
+        img.onload = function () { img.style.display = 'block'; t.style.display = 'none'; };
+        b.appendChild(img);
+        b.appendChild(t);
+        b.onclick = function () { ndPayCharge(m.k, m.l); };
+        list.appendChild(b);
+      });
+    }
+    function ndNote(t) {
+      var d = document.createElement('div');
+      d.style.cssText = 'font-size:13px;font-weight:700;margin-top:8px;line-height:1.5;';
+      d.textContent = t;
+      return d;
+    }
+    function ndBtn(label, onclick, alt) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.style.cssText = 'display:block;width:100%;margin-top:10px;padding:11px;border:2.5px solid #111;border-radius:12px;background:' + (alt ? '#FFFDF6' : '#FFD600') + ';color:#111;font:900 14px "Courier New",monospace;box-shadow:2px 2px 0 #111;cursor:pointer;box-sizing:border-box;';
+      b.onclick = onclick;
+      return b;
+    }
+    function ndPayCharge(method, label) {
+      ndEl('ndPayTitle').textContent = label;
+      ndEl('ndPayList').hidden = true;
+      var det = ndEl('ndPayDetail');
+      det.hidden = false;
+      det.innerHTML = '';
+      det.appendChild(ndNote('Menyiapkan pembayaran ' + label + '…'));
+      var user = firebase.auth().currentUser;
+      if (!user) { det.innerHTML = ''; det.appendChild(ndNote('Silakan login dulu.')); return; }
+      user.getIdToken().then(function (tok) {
+        return fetch('/api/midtrans-charge', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok },
+          body: JSON.stringify({ kode: ndKode, method: method, fee: (typeof getAdminFee === 'function' ? getAdminFee(ndKode) : 0) })
+        });
+      }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          det.innerHTML = '';
+          if (!res.ok || !res.j.ok) {
+            det.appendChild(ndNote((res.j && res.j.error) || 'Gagal membuat pembayaran. Coba metode lain.'));
+            det.appendChild(ndBtn('Pilih metode lain', ndShowList, true));
+            return;
           }
-        }
-        // Simpan ref gateway ke order (opsional)
-        try {
-          if (result.ref_id) sessionStorage.setItem('nailong_wp_ref', result.ref_id);
-        } catch (e) {}
-      } catch (e) {
-        console.warn('WijayaPay', e);
-        if (statusEl) statusEl.textContent = 'Gagal menyiapkan pembayaran: ' + (e.message || e);
+          ndRenderDetail(res.j, label);
+        })
+        .catch(function (e) {
+          det.innerHTML = '';
+          det.appendChild(ndNote('Gagal: ' + (e.message || e)));
+          det.appendChild(ndBtn('Pilih metode lain', ndShowList, true));
+        });
+    }
+    function ndRenderDetail(j, label) {
+      var det = ndEl('ndPayDetail');
+      det.innerHTML = '';
+      det.appendChild(ndNote('Total: ' + ndRp(j.amount)));
+      if (j.expiry_time) det.appendChild(ndNote('Bayar sebelum ' + String(j.expiry_time).slice(11, 16) + ' WIB'));
+      if (j.va && j.va.number) {
+        var box = document.createElement('div');
+        box.style.cssText = 'margin-top:10px;padding:12px;border:2.5px solid #111;border-radius:12px;background:#fff;text-align:center;';
+        box.innerHTML = '<div style="font-size:12px;font-weight:700;">Nomor Virtual Account ' + j.va.bank + '</div>';
+        var num = document.createElement('div');
+        num.style.cssText = 'font-size:20px;font-weight:900;letter-spacing:1px;margin-top:6px;word-break:break-all;';
+        num.textContent = j.va.number;
+        box.appendChild(num);
+        box.appendChild(ndBtn('Salin nomor', function () {
+          try { navigator.clipboard.writeText(j.va.number); this.textContent = 'Tersalin ✓'; } catch (e) {}
+        }, true));
+        det.appendChild(box);
+        det.appendChild(ndNote('Transfer tepat sebesar ' + ndRp(j.amount) + ' ke nomor di atas. Status akan berubah otomatis.'));
+      }
+      if (j.qr_url) {
+        var img = document.createElement('img');
+        img.src = j.qr_url;
+        img.alt = 'QRIS';
+        img.style.cssText = 'display:block;width:100%;max-width:280px;margin:10px auto 0;border:2.5px solid #111;border-radius:12px;background:#fff;';
+        det.appendChild(img);
+        det.appendChild(ndNote('Scan QR ini dengan aplikasi bank atau e-wallet kamu.'));
+      }
+      if (j.deeplink_url) {
+        var a = document.createElement('a');
+        a.href = j.deeplink_url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'Buka aplikasi ' + label;
+        a.style.cssText = 'display:block;text-align:center;margin-top:10px;padding:11px;border:2.5px solid #111;border-radius:12px;background:#FFD600;color:#111;font:900 14px "Courier New",monospace;box-shadow:2px 2px 0 #111;text-decoration:none;box-sizing:border-box;';
+        det.appendChild(a);
+      }
+      if (!j.va && !j.qr_url && !j.deeplink_url) {
+        det.appendChild(ndNote('Pembayaran dibuat, tapi tampilan belum tersedia. Hubungi admin.'));
+      }
+      det.appendChild(ndBtn('Ganti metode', ndShowList, true));
+    }
+
+    // Tombol di kartu: siap dibuka setelah login dan kode pesanan ada.
+    function ndQrisStart(kode) {
+      ndKode = kode;
+      var statusEl = document.getElementById('wijayaStatus');
+      var btn = document.getElementById('btnBayarSnap');
+      var iconEl = document.getElementById('qrisIcon');
+      statusEl.textContent = 'Pilih metode bayar dulu, lalu detail pembayaranmu akan tampil di sini.';
+      iconEl.style.display = 'none';
+      btn.style.display = 'inline-block';
+      btn.onclick = ndPayOpen;
+      // Pilih metode dulu: popup langsung terbuka saat halaman dibuka.
+      ndPayOpen();
+    }
+    document.getElementById('ndPayClose').onclick = ndPayClose;
+    document.getElementById('ndPayModal').addEventListener('click', function (e) { if (e.target === this) ndPayClose(); });
+    document.addEventListener('DOMContentLoaded', function () {
+      var params = new URLSearchParams(location.search);
+      var kode = params.get('kode') || '';
+      var total = parseInt(String(params.get('total') || '0').replace(/[^\d]/g, ''), 10) || 0;
+      var statusEl = document.getElementById('wijayaStatus');
+      if (!kode || total <= 0) { statusEl.textContent = 'Nominal atau kode pesanan tidak valid.'; return; }
+      if (!window.firebase || !firebase.auth) { statusEl.textContent = 'Gagal memuat login. Muat ulang halaman.'; return; }
+      firebase.auth().onAuthStateChanged(function (u) { if (u) ndQrisStart(kode); });
+      // Begitu webhook Midtrans menandai lunas, tampilkan sukses.
+      if (window.NDDB && NDDB.db) {
+        NDDB.db().ref('orders/' + kode.replace(/[.#$\[\]\/]/g, '_') + '/status').on('value', function (snap) {
+          var st = String(snap.val() || '').toLowerCase();
+          if (st === 'paid') {
+            statusEl.textContent = 'Pembayaran diterima. Terima kasih!';
+            document.getElementById('qrisImg').style.display = 'none';
+            if (window.NDFx) NDFx.success('Pembayaran diterima', 'Pesanan ' + kode + ' sudah lunas.', 1800);
+          }
+        });
       }
     });
   </script>
@@ -530,7 +686,7 @@
           }
           localStorage.setItem('voxyy_orders', JSON.stringify(orders));
         } catch(e){}
-        location.href = 'riwayat.html';
+        if (window.ndShowStruk) window.ndShowStruk('DIBATALKAN', 'Transaksi dibatalkan oleh kamu.'); else location.href = 'riwayat.html';
       };
     });
 </script>

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="id"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Kontak Partner / Paid Promote · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
+<title>Kontak Partner · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</title>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nailong Digital">
-  <meta property="og:title" content="Kontak Partner / Paid Promote · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻">
+  <meta property="og:title" content="Kontak Partner · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻">
   <meta property="og:description" content="Nailong Digital menyediakan Sewabot, Joki, Produk Digital &amp; Jasweb terpercaya. Order online, bayar QRIS atau saldo.">
   <meta property="og:url" content="https://experience-website-cuffli.vercel.app/kontak-partner">
   <meta property="og:image" content="https://experience-website-cuffli.vercel.app/og-nailong-2026.jpg">
@@ -13,7 +13,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Kontak Partner / Paid Promote · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻">
+  <meta name="twitter:title" content="Kontak Partner · 𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻">
   <meta name="twitter:description" content="Nailong Digital menyediakan Sewabot, Joki, Produk Digital &amp; Jasweb terpercaya. Order online, bayar QRIS atau saldo.">
   <meta name="twitter:image" content="https://experience-website-cuffli.vercel.app/og-nailong-2026.jpg">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -36,7 +36,7 @@ button.sv{width:100%;margin-top:12px;padding:12px;background:#FFD600;border:2.5p
 <header class="header header-logo-only"><div class="brand brand-centered"><div class="logo-text-wrap">
 <img src="nd-logo-gold.jpg" class="logo-full" alt="ND"><div class="nd-brand-text">𝙽𝙰𝙸𝙻𝙾𝙽𝙶 𝙳𝙸𝙶𝙸𝚃𝙰𝙻</div>
 </div></div></header>
-<div class="p"><div class="c"><h2>Kontak Partner / Paid Promote</h2><div id="body">Memuat...</div></div></div>
+<div class="p"><div class="c"><h2>Kontak Partner</h2><div id="body">Memuat...</div></div></div>
 <nav class="bottom-nav nav-5"></nav>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -87,7 +87,7 @@ document.addEventListener("DOMContentLoaded", async function() {
     var rows = Object.keys(all).map(function(k){return all[k];}).filter(function(u){return u.role==="partner"||u.role==="paid_promote";});
     body.innerHTML = rows.length ? rows.map(function(u){
       return '<div style="border:2px solid #111;border-radius:12px;padding:10px;margin:8px 0;font-weight:700;background:#fff">'+(u.name||"-")+" · "+u.role+"<br>WA: "+((u.idents&&u.idents.noPribadi)||u.wa||"-")+" · "+(u.email||"")+"</div>";
-    }).join("") : '<p style="font-weight:700">Belum ada partner / paid promote aktif</p>';
+    }).join("") : '<p style="font-weight:700">Belum ada partner aktif</p>';
   }
 });
 </script><script src="nd-db.js"></script>

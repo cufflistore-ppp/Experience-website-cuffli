@@ -29,33 +29,33 @@
     var changes = Number((profile && profile.profileChangeCount) || 0);
     var left = Math.max(0, 3 - changes);
     var canStore = role === 'partner' || role === 'founder';
-    var canGrup = role === 'paid_promote';
+    var canGrup = false;
     var isFounder = role === 'founder';
     var canEdit = left > 0;
 
+    var ndEsc = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+    // v2.0.0: foto & nama bisa diganti kapan saja (tanpa batas), langsung tersimpan permanen
     var card = el(
       '<div id="ndRoleCard" class="nd-role-wrap">' +
         '<div class="nd-stadium-card">' +
-          '<img class="nd-st-avatar" id="ndAvPreview" src="' + photo + '" alt="" onerror="this.src=\'nd-logo-gold.jpg\'">' +
+          '<label class="nd-av-wrap" for="ndEditPhotoFile" title="Ganti foto profil">' +
+            '<img class="nd-st-avatar" id="ndAvPreview" src="' + ndEsc(photo) + '" alt="" onerror="this.src=\'nd-logo-gold.jpg\'">' +
+            '<span class="nd-av-cam"><i class="fa-solid fa-camera"></i></span>' +
+          '</label>' +
           '<div class="nd-st-info">' +
-            '<div class="nd-st-name" id="ndNameView">' + name + '</div>' +
-            '<div class="nd-st-id">ID: ' + idp + '</div>' +
-            '<div class="nd-st-role">Role: <b>' + label + '</b></div>' +
-            '<div class="nd-st-limit">Sisa ganti profil: <b>' + left + '/3</b></div>' +
+            '<div class="nd-st-name" id="ndNameView">' + ndEsc(name) + '</div>' +
+            '<div class="nd-st-id">ID: ' + ndEsc(idp) + '</div>' +
+            '<div class="nd-st-role">Role: <b>' + ndEsc(label) + '</b></div>' +
           '</div>' +
         '</div>' +
         '<div class="nd-edit-box">' +
-          '<label>Ganti nama</label>' +
-          '<input id="ndEditName" maxlength="40" value="' + String(name).replace(/"/g, '&quot;') + '" ' + (canEdit ? '' : 'disabled') + '>' +
-          '<label>Logo / foto profil</label>' +
-          '<label for="ndEditPhotoFile" class="nd-upload-btn" style="display:block;text-align:center;padding:10px;border:2.5px solid #111;border-radius:12px;background:#FFFDF6;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 #111;margin:6px 0">' +
-            '<i class="fa-solid fa-image"></i> Pilih foto dari HP' +
-          '</label>' +
-          '<div style="display:none!important"><input type="file" id="ndEditPhotoFile" accept="image/*" ' + (canEdit ? '' : 'disabled') + '></div>' +
-          '<input id="ndEditPhoto" placeholder="atau tempel URL foto (https://...)" value="' + String(photo).replace(/"/g, '&quot;').slice(0, 300) + '" ' + (canEdit ? '' : 'disabled') + '>' +
-          '<button type="button" class="nd-role-btn accent" id="ndSaveProfile" ' + (canEdit ? '' : 'disabled') + '>' +
-            (canEdit ? '<i class="fa-solid fa-floppy-disk"></i> Simpan profil (' + left + 'x tersisa)' : '<i class="fa-solid fa-lock"></i> Limit 3x sudah habis') +
-          '</button>' +
+          '<label>Nama profil</label>' +
+          '<div class="nd-name-row">' +
+            '<input id="ndEditName" maxlength="40" value="' + ndEsc(name) + '">' +
+            '<button type="button" class="nd-name-ok" id="ndSaveName"><i class="fa-solid fa-check"></i> Konfirmasi</button>' +
+          '</div>' +
+          '<p class="nd-hint">Ketuk foto profil untuk pilih foto dari galeri. Foto dan nama langsung tersimpan dan bisa diubah lagi kapan saja.</p>' +
+          '<input type="file" id="ndEditPhotoFile" accept="image/*" style="display:none">' +
           '<p id="ndEditMsg" style="font-size:12px;font-weight:700;margin:6px 0 0;color:#111"></p>' +
         '</div>' +
         '<div class="nd-role-actions">' +
@@ -76,6 +76,7 @@
           '<a class="nd-role-btn ghost" href="blacklist.html"><i class="fa-solid fa-ban"></i> Blacklist Partner/PP</a>' +
           '<a class="nd-role-btn ghost" href="buyer-manen.html"><i class="fa-solid fa-book"></i> Buyer Manen</a>' +
           '<a class="nd-role-btn ghost" href="channel.html"><i class="fa-solid fa-comments"></i> Channel Testimoni</a>' +
+          '<button type="button" class="nd-role-btn accent" id="ndPushBtn"><i class="fa-solid fa-bell"></i> Aktifkan notifikasi HP</button>' +
           '<button type="button" class="nd-role-btn" id="ndLogoutBtn" style="width:100%;background:#ffcdd2;border:2.5px solid #111;box-shadow:4px 4px 0 #111;border-radius:14px;font-weight:900;padding:12px;cursor:pointer;color:#111;">' +
             '<i class="fa-solid fa-right-from-bracket"></i> Logout' +
           '</button>' +
@@ -86,8 +87,7 @@
     var first = host.firstChild;
     host.insertBefore(card, first);
 
-    // pilih foto dari HP -> kecilkan ke 256px JPEG (data URL) dan simpan lewat updateProfile
-    var pendingPhoto = null;
+    // foto dari galeri -> kecilkan ke 256px JPEG -> langsung simpan permanen
     var fileInput = document.getElementById('ndEditPhotoFile');
     if (fileInput) {
       fileInput.onchange = function () {
@@ -95,18 +95,21 @@
         var msg = document.getElementById('ndEditMsg');
         if (!f) return;
         if (!/^image\//.test(f.type)) { msg.textContent = 'File harus berupa gambar'; return; }
+        msg.textContent = 'Menyimpan foto...';
         var rd = new FileReader();
         rd.onload = function () {
           var img = new Image();
-          img.onload = function () {
+          img.onload = async function () {
             var max = 256, w = img.width, h = img.height, k = Math.min(1, max / Math.max(w, h));
             var c = document.createElement('canvas');
             c.width = Math.round(w * k); c.height = Math.round(h * k);
             c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-            pendingPhoto = c.toDataURL('image/jpeg', 0.85);
-            var pv = document.getElementById('ndAvPreview');
-            if (pv) pv.src = pendingPhoto;
-            msg.textContent = 'Foto siap disimpan. Tekan Simpan profil.';
+            var data = c.toDataURL('image/jpeg', 0.85);
+            try {
+              await NDRoles.updateProfile(user.uid, { photo: data });
+              msg.textContent = 'Foto profil tersimpan.';
+              setTimeout(boot, 400);
+            } catch (e) { msg.textContent = e.message || String(e); }
           };
           img.onerror = function () { msg.textContent = 'Foto tidak bisa dibaca'; };
           img.src = rd.result;
@@ -115,32 +118,38 @@
       };
     }
 
-    var btn = document.getElementById('ndSaveProfile');
-    if (btn) {
-      btn.onclick = async function () {
+    var nb = document.getElementById('ndSaveName');
+    if (nb) {
+      nb.onclick = async function () {
         var msg = document.getElementById('ndEditMsg');
-        msg.textContent = 'Menyimpan...';
+        var nm = document.getElementById('ndEditName').value.trim();
+        if (!nm) { msg.textContent = 'Nama tidak boleh kosong'; return; }
+        msg.textContent = 'Menyimpan nama...';
         try {
-          var updated = await NDRoles.updateProfile(user.uid, {
-            name: document.getElementById('ndEditName').value.trim(),
-            photo: pendingPhoto || document.getElementById('ndEditPhoto').value.trim()
-          });
-          msg.textContent = 'Tersimpan. Sisa: ' + Math.max(0, 3 - Number(updated.profileChangeCount || 0)) + '/3';
+          await NDRoles.updateProfile(user.uid, { name: nm });
+          msg.textContent = 'Nama tersimpan.';
           setTimeout(boot, 400);
-        } catch (e) {
-          msg.textContent = e.message || String(e);
-        }
+        } catch (e) { msg.textContent = e.message || String(e); }
       };
     }
+
+    var pb = document.getElementById('ndPushBtn');
+    if (pb) pb.onclick = async function () {
+      try { await NDPush.enable(); alert('Notifikasi HP aktif di perangkat ini.'); }
+      catch (e) { alert(e.message || String(e)); }
+    };
 
     var lo = document.getElementById('ndLogoutBtn');
     if (lo) {
       lo.onclick = async function () {
+        var done = window.NDFx ? NDFx.busy('Sedang logout...') : function () {};
         try {
           if (window.VoxyyAuth && VoxyyAuth.signOut) await VoxyyAuth.signOut();
           else if (firebase.auth) await firebase.auth().signOut();
         } catch (e) {}
         try { localStorage.removeItem('nailong_logged_in'); } catch (e) {}
+        done();
+        if (window.NDFx) NDFx.success('Berhasil logout', 'Sampai jumpa lagi!', 1400);
         removeCard();
         var g = document.getElementById('viewGuest');
         var l = document.getElementById('viewLoggedIn');

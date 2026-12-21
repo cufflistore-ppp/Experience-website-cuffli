@@ -288,5 +288,65 @@
   <script src="nd-maintenance.js"></script>
   <script src="nd-light.js"></script>
 <script src="header-bar.js"></script>
+  <script>
+  // Tombol mic di header: bicara jumlah coin (misal "dua puluh lima"), slider terisi otomatis.
+  (function () {
+    var WORDS = { nol:0, satu:1, se:1, dua:2, tiga:3, empat:4, lima:5, enam:6, tujuh:7, delapan:8, sembilan:9, sepuluh:10, sebelas:11 };
+    function parseIdNumber(t) {
+      t = String(t || '').toLowerCase().replace(/[.,]/g, '');
+      var digits = t.match(/\d+/);
+      if (digits) return parseInt(digits[0], 10);
+      var parts = t.split(/\s+/), total = 0, cur = 0, found = false;
+      parts.forEach(function (w) {
+        if (w === 'seratus') { cur = (cur || 1) * 100; found = true; }
+        else if (w === 'ratus') { cur = (cur || 1) * 100; found = true; }
+        else if (w === 'puluh') { cur = (cur || 1) * 10; found = true; }
+        else if (w === 'belas') { cur = (cur || 0) + 10; found = true; }
+        else if (w in WORDS) { cur += WORDS[w]; found = true; }
+      });
+      total += cur;
+      return found ? total : null;
+    }
+    function setCoin(n) {
+      var sl = document.getElementById('rxSlider');
+      if (!sl) return;
+      n = Math.min(250, Math.max(5, n));
+      sl.value = n;
+      sl.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    function addMic() {
+      var tools = document.querySelector('.header-tools');
+      if (!tools || tools.querySelector('#rxMic')) return !!tools;
+      var b = document.createElement('button');
+      b.id = 'rxMic';
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Bicara jumlah coin');
+      b.className = tools.querySelector('.btn-bell') ? tools.querySelector('.btn-bell').className : 'btn-bell';
+      b.innerHTML = '<i class="fa-solid fa-microphone"></i>';
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      b.onclick = function () {
+        if (!SR) { alert('Browser ini belum mendukung input suara. Geser slider saja.'); return; }
+        var r = new SR();
+        r.lang = 'id-ID';
+        r.interimResults = false;
+        r.maxAlternatives = 1;
+        b.style.background = '#FFD600';
+        r.onresult = function (e) {
+          var txt = e.results[0][0].transcript;
+          var n = parseIdNumber(txt);
+          if (n) setCoin(n); else alert('Tidak terbaca angkanya. Kamu bilang: "' + txt + '"');
+        };
+        r.onerror = function () { alert('Suara tidak terdengar. Coba lagi.'); };
+        r.onend = function () { b.style.background = ''; };
+        r.start();
+      };
+      var menu = tools.querySelector('.btn-hamburger-right, .btn-hamburger-left, .btn-menu');
+      tools.insertBefore(b, menu || null);
+      return true;
+    }
+    var tries = 0;
+    var t = setInterval(function () { if (addMic() || ++tries > 30) clearInterval(t); }, 150);
+  })();
+  </script>
 </body>
 </html>

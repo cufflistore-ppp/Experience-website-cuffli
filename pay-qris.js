@@ -21,7 +21,7 @@
         customerName: opts.customerName || 'Customer'
       });
     } else {
-      var id = 'ND-' + new Date().getFullYear() + '-' + Date.now().toString().slice(-8);
+      var id = 'ND-' + (Math.random().toString(36) + '000000').slice(2, 8).toUpperCase();
       result = { ref_id: id, nominal: nominal, desc: desc, needsConfig: true };
       try {
         var pending = JSON.parse(localStorage.getItem('nailong_pending_pay') || '[]');

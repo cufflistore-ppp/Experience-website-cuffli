@@ -1,7 +1,6 @@
 /*
  * Tambahan halaman pembayaran:
  * - timer 20 menit (lalu order kadaluarsa, tombol konfirmasi mati)
- * - hadiah Perak acak 0–500 per pesanan (disimpan di order, di-ACC founder)
  * - hapus tombol batal yang dobel
  */
 (function () {
@@ -42,15 +41,67 @@
 
   if (anchor) host.insertBefore(timerCard, anchor); else host.appendChild(timerCard);
 
+  // v2.0.0: struk TRX untuk transaksi gagal / dibatalkan / telat bayar (sukses tidak pakai struk)
+  function fmtRp(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
+  function readOrder() {
+    try {
+      var list = JSON.parse(localStorage.getItem('voxyy_orders') || '[]');
+      return list.find(function (o) { return o && o.kode === kode; }) || null;
+    } catch (e) { return null; }
+  }
+  function showStruk(status, alasan) {
+    var o = readOrder() || {};
+    var paket = o.paket || params.get('paket') || 'Order';
+    var total = o.total || params.get('total') || 'Rp 0';
+    var waktu = new Date().toLocaleString('id-ID');
+    var box = document.getElementById('ndStruk');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'ndStruk';
+      box.className = 'nd-struk';
+      var target = host.firstChild || host;
+      if (host.firstChild) host.insertBefore(box, host.firstChild); else host.appendChild(box);
+    }
+    box.innerHTML =
+      '<div class="nd-struk-paper">' +
+        '<div class="nd-struk-head">NAILONG DIGITAL</div>' +
+        '<div class="nd-struk-sub">STRUK TRANSAKSI</div>' +
+        '<div class="nd-struk-dash"></div>' +
+        '<div class="nd-struk-row"><span>TRX</span><b>' + kode + '</b></div>' +
+        '<div class="nd-struk-row"><span>Waktu</span><b>' + waktu + '</b></div>' +
+        '<div class="nd-struk-row"><span>Paket</span><b>' + paket + '</b></div>' +
+        '<div class="nd-struk-row"><span>Total</span><b>' + total + '</b></div>' +
+        '<div class="nd-struk-dash"></div>' +
+        '<div class="nd-struk-status nd-st-' + status.toLowerCase().replace(/[^a-z]/g, '') + '">' + status + '</div>' +
+        '<p class="nd-struk-note">' + alasan + '</p>' +
+        '<div class="nd-struk-dash"></div>' +
+        '<div class="nd-struk-foot">Terima kasih · Nailong Digital</div>' +
+      '</div>' +
+      '<div class="nd-struk-actions">' +
+        '<a href="riwayat.html" class="nd-pay-btn">Lihat Riwayat</a>' +
+        '<a href="home.html" class="nd-pay-btn">Kembali ke Home</a>' +
+      '</div>';
+    var tc = document.querySelector('.nd-pay-card');
+    if (tc) tc.style.display = 'none';
+    var k = document.getElementById('btnKonfirmasi');
+    if (k) { k.disabled = true; k.style.opacity = '.5'; }
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  window.ndShowStruk = function (status, alasan) {
+    expired = true;
+    if (status === 'DIBATALKAN') orderPatch({ status: 'Dibatalkan' });
+    showStruk(status, alasan);
+    try {
+      var u = (window.firebase && firebase.auth && firebase.auth().currentUser) || null;
+      if (window.NailongChannel && NailongChannel.postOrderResult) NailongChannel.postOrderResult(readOrder() || { kode: kode, paket: params.get('paket'), total: params.get('total') }, u, status);
+    } catch (e) {}
+  };
+
   var expired = false;
   function setExpired() {
     expired = true;
-    var cd = document.getElementById('ndPayCd');
-    cd.textContent = 'Waktu habis';
-    document.getElementById('ndPayNote').textContent = 'Pesanan kadaluarsa. Buat pesanan baru untuk membayar.';
-    var k = document.getElementById('btnKonfirmasi');
-    if (k) { k.disabled = true; k.style.opacity = '.5'; }
     orderPatch({ status: 'Kadaluarsa' });
+    window.ndShowStruk('GAGAL - TELAT BAYAR', 'Waktu pembayaran 20 menit sudah habis. Transaksi dibatalkan otomatis. Silakan buat pesanan baru.');
   }
   function tick() {
     if (expired) return;

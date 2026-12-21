@@ -755,3 +755,7 @@ html body .nd-chip.is-on { background: #FFD600; }
 html body .hp-empty { grid-column: 1 / -1; text-align: center; font-weight: 800; font-size: 13px; color: #555; padding: 18px 8px; }
 /* gambar tidak bisa di-drag / disalin / di-download */
 html body img, html body video { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+/* Maskot penelusuran: di DALAM kotak cari, sisi kiri */
+html body .nd-search .nd-search-mascot { width: 38px; height: 38px; object-fit: contain; flex: 0 0 auto; margin: -4px 2px -4px -6px; pointer-events: none; }
+html body .nd-search-row .nd-search-mascot { width: 38px; height: 38px; }
