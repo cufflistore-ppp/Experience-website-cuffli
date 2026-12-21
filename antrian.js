@@ -5,6 +5,13 @@ function isStatusSukses(status) {
   return s.includes("sukses") || s.includes("selesai");
 }
 
+// v2.0.0: hanya order Joki yang masuk antrian (produk & rental cukup di Riwayat)
+function isJokiOrder(o) {
+  if (!o) return false;
+  if (o.kind) return o.kind === "joki";
+  return /joki|kontak/i.test(String(o.paket || "")) && !/produk|rental|apk|bot/i.test(String(o.paket || ""));
+}
+
 function isStatusBelumSelesai(status) {
   return !isStatusSukses(status);
 }
@@ -50,7 +57,7 @@ function findOrderByKode(orders, kode) {
 
 function loadAntrianFromOrders(orders) {
   // Hanya tampilkan yang belum sukses/selesai (yang sukses sudah dihapus / disembunyikan)
-  const active = (orders || []).filter((o) => isStatusBelumSelesai(o && o.status));
+  const active = (orders || []).filter((o) => isJokiOrder(o) && isStatusBelumSelesai(o && o.status));
   return active.map((o, i) => ({
     no: i + 1,
     nama:
@@ -400,7 +407,7 @@ async function cekStatus() {
     showStatusModal(
       "Nomor Order Kosong",
       row("Info", "Masukkan nomor order terlebih dahulu.") +
-        row("Contoh", "<code>ND-2026-7129517</code>"),
+        row("Contoh", "<code>NJ-7K3P9Q</code>"),
       "⚠️"
     );
     return;
@@ -453,7 +460,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const inp = document.getElementById("searchOrder");
   if (inp) {
-    inp.placeholder = "ND-2026-xxxx";
+    inp.placeholder = "NJ-XXXXXX";
     inp.addEventListener("keydown", function (e) {
       if (e.key === "Enter") {
         e.preventDefault();
