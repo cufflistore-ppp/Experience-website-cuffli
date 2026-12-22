@@ -130,9 +130,11 @@ module.exports = async function handler(req, res) {
     headers: { 'Content-Type': 'application/json', Accept: 'application/json', Authorization: auth },
     body: JSON.stringify(payload)
   });
-  const m = (await mRes.json().catch(() => ({}))) || {};
+  const rawText = await mRes.text().catch(() => '');
+  let m = {};
+  try { m = JSON.parse(rawText) || {}; } catch (e) { m = {}; }
   if (!mRes.ok || (m.status_code && !/^2/.test(String(m.status_code)))) {
-    const msg = (m.validation_messages && m.validation_messages.join(', ')) || m.status_message || ('HTTP ' + mRes.status);
+    const msg = (m.validation_messages && m.validation_messages.join(', ')) || m.status_message || ('HTTP ' + mRes.status + ' dari ' + API_BASE + ' - ' + rawText.slice(0, 160));
     return res.status(502).json({ ok: false, error: 'Midtrans menolak metode ini: ' + msg });
   }
 
