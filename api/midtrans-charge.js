@@ -50,8 +50,11 @@ async function verifyCaller(idToken) {
   return u ? { uid: u.localId } : null;
 }
 
-function dbUrl(path) {
-  return DB_URL + '/' + path + '.json?auth=' + encodeURIComponent(process.env.FIREBASE_DB_SECRET || '');
+// Baca: tanpa login (rules membolehkan orders dan nd_settings dibaca publik).
+// Tulis: pakai token login pembeli, sehingga tidak perlu FIREBASE_DB_SECRET.
+function dbUrl(path, auth) {
+  const a = auth || process.env.FIREBASE_DB_SECRET || '';
+  return DB_URL + '/' + path + '.json' + (a ? '?auth=' + encodeURIComponent(a) : '');
 }
 
 function formatMidtransTime(d) {
@@ -65,8 +68,7 @@ module.exports = async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method tidak diizinkan' });
 
   const serverKey = process.env.MIDTRANS_SERVER_KEY;
-  const dbSecret = process.env.FIREBASE_DB_SECRET;
-  if (!serverKey || !dbSecret) return res.status(500).json({ ok: false, error: 'Env MIDTRANS_SERVER_KEY atau FIREBASE_DB_SECRET belum diset' });
+  if (!serverKey) return res.status(500).json({ ok: false, error: 'Env MIDTRANS_SERVER_KEY belum diset' });
 
   const idToken = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
   const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
@@ -151,7 +153,7 @@ module.exports = async function handler(req, res) {
   if (m.qr_string) out.qr_string = m.qr_string;
 
   // 5) Simpan referensi ke pesanan
-  await fetch(dbUrl('orders/' + kode), {
+  await fetch(dbUrl('orders/' + kode, idToken), {
     method: 'PATCH',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ midtransOrderId: orderId, payMethod: method, chargeCreatedAt: Date.now() })
